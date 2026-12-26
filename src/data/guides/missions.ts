@@ -305,6 +305,10 @@ export const missionsPage: SitePage = {
       label: "SixShore - 100% requirements",
       url: "https://sixshore.com/gta-6/guides/100-percent-completion/",
     },
+    {
+      label: "Leonida Hub - Save slots and first hours",
+      url: "https://leonidahub.org/en/news/gta-6-beginner-s-guide-10-things-to-do-in-your-first-hour-how-not-to-lose-money-and-what-each-chapter-unlocks",
+    },
   ],
   related: [
     {

@@ -277,5 +277,9 @@ export const jason: WikiEntry = {
       label: "GTA Wiki - Jason Duval",
       url: "https://gta.fandom.com/wiki/Jason_Duval",
     },
+    {
+      label: "Leonida Streets - Jason vs Lucia",
+      url: "https://leonidastreets.com/gta-6-jason-vs-lucia/",
+    },
   ],
 };

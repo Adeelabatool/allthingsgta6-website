@@ -271,6 +271,18 @@ export const gameplayPage: SitePage = {
       label: "GAMES.GG - Weapons and carry limits",
       url: "https://games.gg/grand-theft-auto-vi/guides/gta-6-weapons-list/",
     },
+    {
+      label: "SixShore - Travel, saving and settings",
+      url: "https://sixshore.com/gta-6/guides/beginner-tips/",
+    },
+    {
+      label: "GameSpot - Focus and fast travel",
+      url: "https://www.gamespot.com/articles/gta-6-tips-everything-i-wish-i-knew-before-i-started-playing/",
+    },
+    {
+      label: "Leonida Hub - Save slots and first hours",
+      url: "https://leonidahub.org/en/news/gta-6-beginner-s-guide-10-things-to-do-in-your-first-hour-how-not-to-lose-money-and-what-each-chapter-unlocks",
+    },
   ],
   related: [
     {

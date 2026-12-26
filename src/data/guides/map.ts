@@ -251,6 +251,10 @@ export const mapPage: SitePage = {
       label: "Gaming Dojo - 40 places compared, with confidence levels",
       url: "https://gamingdojo.net/guides/real-life-locations-miami-florida/",
     },
+    {
+      label: "SixShore - Travel, saving and settings",
+      url: "https://sixshore.com/gta-6/guides/beginner-tips/",
+    },
   ],
   related: [
     {

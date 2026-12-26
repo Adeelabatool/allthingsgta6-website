@@ -289,6 +289,14 @@ export const weaponsPage: SitePage = {
       label: "Mobalytics - Purchasable weapons",
       url: "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-weapons-list",
     },
+    {
+      label: "GTABase - Weapon loadouts",
+      url: "https://www.gtabase.com/gta-6/articles/gta-6-weapons-loadout-guide",
+    },
+    {
+      label: "Grand Theft Auto Wiki - Ammo and attachment prices",
+      url: "https://grandtheftautowiki.com/articles/gta-6-ammu-nation-gun-shop-guide",
+    },
   ],
   related: [
     {

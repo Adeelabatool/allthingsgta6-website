@@ -295,6 +295,14 @@ export const moneyPage: SitePage = {
       label: "GTA Playbook - Chapters and unlocks",
       url: "https://gtaplaybook.com/gta6/chapters/",
     },
+    {
+      label: "ViceDon - All 39 hideouts and safe codes",
+      url: "https://vicedon.com/gta-6-gang-hideouts/",
+    },
+    {
+      label: "Space4Games - Garages and prices",
+      url: "https://space4games.com/en/games-en/gta-6-buy-garage-all-garages-prices-guide/",
+    },
   ],
   related: [
     {

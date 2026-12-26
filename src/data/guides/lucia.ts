@@ -271,5 +271,9 @@ export const lucia: WikiEntry = {
       label: "Grand Theft Auto 6 Wiki - Lucia Caminos",
       url: "https://grandtheftauto6wiki.com/wiki/lucia-caminos/",
     },
+    {
+      label: "Leonida Streets - Jason vs Lucia",
+      url: "https://leonidastreets.com/gta-6-jason-vs-lucia/",
+    },
   ],
 };

@@ -296,6 +296,10 @@ export const charactersPage: SitePage = {
       label: "GAMES.GG - Is Jason an undercover cop?",
       url: "https://games.gg/grand-theft-auto-vi/guides/gta-6-is-jason-an-undercover-cop-his-army-backstory-explained/",
     },
+    {
+      label: "Leonida Streets - Jason vs Lucia",
+      url: "https://leonidastreets.com/gta-6-jason-vs-lucia/",
+    },
   ],
   related: [
     {

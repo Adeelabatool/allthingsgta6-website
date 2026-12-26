@@ -247,6 +247,10 @@ export const completionPage: SitePage = {
       label: "Red Bull - 100% checklist",
       url: "https://www.redbull.com/us-en/gta-6-100-percent-checklist",
     },
+    {
+      label: "Meta Forge - Hideouts and restocks",
+      url: "https://metaforge.app/gta-6/gta-6-gang-hideouts-locations",
+    },
   ],
   related: [
     {

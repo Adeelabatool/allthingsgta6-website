@@ -301,5 +301,13 @@ export const gangs: WikiEntry = {
       label: "Conquest Capped - Money and fences",
       url: "https://conquestcapped.com/guides/gta-6/make-money-fast/",
     },
+    {
+      label: "ViceDon - All 39 hideouts and safe codes",
+      url: "https://vicedon.com/gta-6-gang-hideouts/",
+    },
+    {
+      label: "Meta Forge - Hideouts and restocks",
+      url: "https://metaforge.app/gta-6/gta-6-gang-hideouts-locations",
+    },
   ],
 };

@@ -310,6 +310,18 @@ export const locationsPage: SitePage = {
       label: "Conquest Capped - Fences and jobs",
       url: "https://conquestcapped.com/guides/gta-6/make-money-fast/",
     },
+    {
+      label: "ViceDon - All 39 hideouts and safe codes",
+      url: "https://vicedon.com/gta-6-gang-hideouts/",
+    },
+    {
+      label: "Space4Games - Garages and prices",
+      url: "https://space4games.com/en/games-en/gta-6-buy-garage-all-garages-prices-guide/",
+    },
+    {
+      label: "SixShore - Travel, saving and settings",
+      url: "https://sixshore.com/gta-6/guides/beginner-tips/",
+    },
   ],
   related: [
     {

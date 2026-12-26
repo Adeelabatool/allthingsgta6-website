@@ -268,5 +268,17 @@ export const vsGta5: AnalysisArticle = {
       label: "GAMES.GG - GTA 6 Online status",
       url: "https://games.gg/grand-theft-auto-vi/guides/gta-6-online-release-date/",
     },
+    {
+      label: "SixShore - Travel, saving and settings",
+      url: "https://sixshore.com/gta-6/guides/beginner-tips/",
+    },
+    {
+      label: "Leonida Streets - Jason vs Lucia",
+      url: "https://leonidastreets.com/gta-6-jason-vs-lucia/",
+    },
+    {
+      label: "Space4Games - Garages and prices",
+      url: "https://space4games.com/en/games-en/gta-6-buy-garage-all-garages-prices-guide/",
+    },
   ],
 };

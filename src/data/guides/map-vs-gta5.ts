@@ -270,5 +270,9 @@ export const mapVsGta5: AnalysisArticle = {
       label: "OpenLeonida - Real-life locations",
       url: "https://openleonida.com/guides/gta-vi-locations-real-life/",
     },
+    {
+      label: "SixShore - Travel, saving and settings",
+      url: "https://sixshore.com/gta-6/guides/beginner-tips/",
+    },
   ],
 };

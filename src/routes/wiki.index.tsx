@@ -7,7 +7,7 @@ export const Route = createFileRoute("/wiki/")({
   head: () =>
     pageHead({
       path: "/wiki",
-      title: "GTA 6 Wiki — Characters, Map, Vehicles, Weapons",
+      title: "GTA 6 Wiki: Characters, Vice City, Gangs and Police",
       description:
         "The structured GTA 6 wiki: characters, map locations, vehicles, weapons, gangs and companies — encyclopedia-style, sourced and updated.",
       crumbs: [SECTION_CRUMBS.wiki],

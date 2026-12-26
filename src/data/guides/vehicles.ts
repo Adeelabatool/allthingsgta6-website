@@ -322,6 +322,18 @@ export const vehiclesPage: SitePage = {
       label: "SixShore - 100% requirements",
       url: "https://sixshore.com/gta-6/guides/100-percent-completion/",
     },
+    {
+      label: "Space4Games - Garages and prices",
+      url: "https://space4games.com/en/games-en/gta-6-buy-garage-all-garages-prices-guide/",
+    },
+    {
+      label: "GTA Zone - Registering cars and trackers",
+      url: "https://gta-zone.com/news/how-to-register-a-car-in-gta-6/",
+    },
+    {
+      label: "VICE - Every garage location",
+      url: "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/",
+    },
   ],
   related: [
     {

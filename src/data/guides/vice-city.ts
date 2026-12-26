@@ -305,5 +305,17 @@ export const viceCity: WikiEntry = {
       label: "Conquest Capped - Fences and Chapter 3 jobs",
       url: "https://conquestcapped.com/guides/gta-6/make-money-fast/",
     },
+    {
+      label: "ViceDon - All 39 hideouts and safe codes",
+      url: "https://vicedon.com/gta-6-gang-hideouts/",
+    },
+    {
+      label: "Space4Games - Garages and prices",
+      url: "https://space4games.com/en/games-en/gta-6-buy-garage-all-garages-prices-guide/",
+    },
+    {
+      label: "VICE - Every garage location",
+      url: "https://www.vice.com/en/article/gta-6-how-many-cars-can-you-own-garage-locations/",
+    },
   ],
 };
