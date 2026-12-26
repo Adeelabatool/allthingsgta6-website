@@ -214,6 +214,10 @@ export const lucia: WikiEntry = {
       q: "Is Lucia's actress the same person as her face model?",
       a: "The credits name Manni L. Perez for the role. We found no official statement about whose face was used.",
     },
+    {
+      q: "Did Lucia's actress win an award?",
+      a: "Yes. Manni L. Perez won Best Performance at The Game Awards 2026.",
+    },
   ],
   related: [
     {

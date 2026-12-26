@@ -58,26 +58,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AllThingsGTA6 — GTA 6 News, Wiki, Analysis & Tools" },
+      { title: "AllThingsGTA6: GTA 6 Guides, News and Tools" },
       {
         name: "description",
         content:
-          "The GTA 6 intelligence platform: real-time news, structured wiki, deep editorial analysis, and interactive tools for Grand Theft Auto VI.",
+          "Clear GTA 6 guides for missions, money, police and 100%, plus news and free tools. Every page lists its sources.",
       },
-      { property: "og:title", content: "AllThingsGTA6 — GTA 6 News, Wiki, Analysis & Tools" },
+      { property: "og:title", content: "AllThingsGTA6: GTA 6 Guides, News and Tools" },
       {
         property: "og:description",
         content:
-          "The GTA 6 intelligence platform: real-time news, structured wiki, deep editorial analysis, and interactive tools for Grand Theft Auto VI.",
+          "Clear GTA 6 guides for missions, money, police and 100%, plus news and free tools. Every page lists its sources.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "AllThingsGTA6" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AllThingsGTA6 — GTA 6 News, Wiki, Analysis & Tools" },
+      { name: "twitter:title", content: "AllThingsGTA6: GTA 6 Guides, News and Tools" },
       {
         name: "twitter:description",
         content:
-          "The GTA 6 intelligence platform: real-time news, structured wiki, deep editorial analysis, and interactive tools for Grand Theft Auto VI.",
+          "Clear GTA 6 guides for missions, money, police and 100%, plus news and free tools. Every page lists its sources.",
       },
       { property: "og:image", content: "https://allthingsgta6.com/og-cover.png" },
       { name: "twitter:image", content: "https://allthingsgta6.com/og-cover.png" },

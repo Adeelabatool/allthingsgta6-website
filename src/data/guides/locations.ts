@@ -261,6 +261,14 @@ export const locationsPage: SitePage = {
       q: "Can you go to Liberty City?",
       a: "No. It's mentioned as where [Lucia's](/wiki/characters/lucia) family came from, but you can't visit.",
     },
+    {
+      q: "Which town has the most gang hideouts?",
+      a: "Outside Vice City, it's Port Gellhorn, with five Kolt & Associates hideouts and one small front.",
+    },
+    {
+      q: "Can you fast travel between towns?",
+      a: "Not from the map. Take a taxi or a RydeMe and pay $100 extra to skip the ride.",
+    },
   ],
   evidence: [
     {

@@ -244,6 +244,10 @@ export const ultimatePage: SitePage = {
       q: "Does Ultimate include GTA+?",
       a: "No. GTA+ is a separate monthly subscription.",
     },
+    {
+      q: "Do you get a garage with Ultimate?",
+      a: "Yes, by reports. Paradise Garage in Grassrivers is listed as free for Ultimate owners from Chapter 2.",
+    },
   ],
   evidence: [
     {

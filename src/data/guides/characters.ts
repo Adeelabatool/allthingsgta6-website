@@ -256,6 +256,10 @@ export const charactersPage: SitePage = {
       q: "Who is the villain in GTA 6?",
       a: "Answering that would spoil the story, so we don't cover it here.",
     },
+    {
+      q: "Who is the best actor in GTA 6?",
+      a: "Manni L. Perez won Best Performance at The Game Awards in December 2026, for playing Lucia.",
+    },
   ],
   evidence: [
     {
