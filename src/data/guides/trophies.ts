@@ -3,7 +3,7 @@ import type { SitePage } from "@/data/pages";
 export const trophiesPage: SitePage = {
   path: "/gta-6-trophies",
   status: "scheduled",
-  publishAt: "2026-12-26T18:00:00Z",
+  publishAt: "2026-12-29T17:00:00Z",
   lastVerified: "2026-12-26",
   title: "GTA 6 Trophy Guide: All 55 Trophies and How to Get the Platinum",
   seoTitle: "GTA 6 Trophy Guide: All 55 Trophies and Platinum",

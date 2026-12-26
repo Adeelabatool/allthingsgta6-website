@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { SiteShell } from "@/components/SiteShell";
 import { NewsTicker } from "@/components/NewsTicker";
+import { isLinkTargetLive } from "@/lib/related";
 import { publicNews } from "@/data/news";
 import { publicWiki } from "@/data/wiki";
 import { publicAnalyses } from "@/data/analysis";
@@ -196,7 +197,7 @@ function Index() {
       {/* Start Here: the guides most readers search for */}
       <Section title="Start Here" subtitle="Guides for playing right now">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {START_HERE.map((g) => (
+          {START_HERE.filter((g) => isLinkTargetLive(g.href)).map((g) => (
             <a key={g.href} href={g.href} className="surface surface-hover p-5 block">
               <h3 className="font-bold text-lg leading-tight">{g.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{g.desc}</p>

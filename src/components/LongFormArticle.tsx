@@ -24,7 +24,11 @@ export function LongFormArticle({ page }: { page: SitePage }) {
         description={page.metaDescription}
         path={page.path}
         datePublished={publishedTimestamp({ ...page, date: page.lastVerified ?? "" })}
-        dateModified={page.lastVerified}
+        dateModified={
+          page.publishAt && page.publishAt > (page.lastVerified ?? "")
+            ? page.publishAt
+            : page.lastVerified
+        }
         sources={page.sources}
       />
       <article className="container-page py-10 max-w-3xl">

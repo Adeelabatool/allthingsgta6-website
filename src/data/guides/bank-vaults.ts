@@ -3,7 +3,7 @@ import type { SitePage } from "@/data/pages";
 export const bankVaultsPage: SitePage = {
   path: "/gta-6-bank-vaults",
   status: "scheduled",
-  publishAt: "2026-12-26T18:00:00Z",
+  publishAt: "2026-12-27T17:00:00Z",
   lastVerified: "2026-12-26",
   title: "GTA 6 Bank Vaults: All 8 Locations, Payouts and How to Open Them",
   seoTitle: "GTA 6 Bank Vaults: All 8 Locations and Payouts",

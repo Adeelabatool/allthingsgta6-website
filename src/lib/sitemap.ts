@@ -67,8 +67,11 @@ export interface SitemapUrl {
  * sitemap's W3C date form) so a timestamped publishAt reduces cleanly.
  */
 function lastmodOf(entry: { lastVerified?: string; publishAt?: string; date?: string }) {
-  const candidate = entry.lastVerified ?? entry.publishAt ?? entry.date;
-  return candidate ? candidate.slice(0, 10) : undefined;
+  const candidate = (entry.lastVerified ?? entry.publishAt ?? entry.date)?.slice(0, 10);
+  // A guide can be checked a few days before its scheduled day. The URL first
+  // existed on that day, so it can't have been modified earlier.
+  const published = entry.publishAt?.slice(0, 10);
+  return candidate && published && published > candidate ? published : candidate;
 }
 
 /** Every URL a crawler may see right now, in stable order. */

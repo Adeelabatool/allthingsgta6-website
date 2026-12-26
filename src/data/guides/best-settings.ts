@@ -3,7 +3,7 @@ import type { SitePage } from "@/data/pages";
 export const bestSettingsPage: SitePage = {
   path: "/gta-6-best-settings",
   status: "scheduled",
-  publishAt: "2026-12-26T18:00:00Z",
+  publishAt: "2026-12-30T17:00:00Z",
   lastVerified: "2026-12-26",
   title: "GTA 6 Best Settings for PS5 and Xbox: What to Change First",
   seoTitle: "GTA 6 Best Settings for PS5 and Xbox",

@@ -3,7 +3,7 @@ import type { SitePage } from "@/data/pages";
 export const jewelryStoresPage: SitePage = {
   path: "/gta-6-jewelry-stores",
   status: "scheduled",
-  publishAt: "2026-12-26T18:00:00Z",
+  publishAt: "2026-12-28T17:00:00Z",
   lastVerified: "2026-12-26",
   title: "GTA 6 Jewelry Stores: All 20 Locations, Payouts and Safe Codes",
   seoTitle: "GTA 6 Jewelry Stores: All 20 Locations and Codes",

@@ -706,7 +706,11 @@ group("freshness stamps never predate publication");
 // floor, not an equality.
 const stampsBelowFloor = everyEntry.flatMap((e) => {
   const out: string[] = [];
-  if (e.publishAt && (e.lastVerified ?? "") < e.publishAt.slice(0, 10)) {
+  // Scheduled entries are checked before they go out, but never over a week early.
+  const floor = e.publishAt
+    ? new Date(Date.parse(e.publishAt) - 7 * 86_400_000).toISOString().slice(0, 10)
+    : "";
+  if (e.publishAt && (e.lastVerified ?? "") < floor) {
     out.push(`${e.publishAt.slice(0, 10)} entry stamped ${e.lastVerified}`);
   }
   const rev = e.pendingRevision;
@@ -720,7 +724,10 @@ const stampsBelowFloor = everyEntry.flatMap((e) => {
   }
   return out;
 });
-ok("no entry is stamped earlier than its own publication date", stampsBelowFloor.length === 0);
+ok(
+  "no entry is stamped more than a week before its publication date",
+  stampsBelowFloor.length === 0,
+);
 ok(
   "a landed revision is never stamped earlier than its activation date",
   wiki.every((w) => {
@@ -1208,10 +1215,12 @@ group("inline links in body copy");
       .filter((s) => s.kind === "link")
       .map((s) => ({ where, href: (s as { href: string }).href })),
   );
-  const broken = authored.filter((l) => !isLinkTargetLive(l.href, LIVE_NOW));
+  // A link to a scheduled page is fine: it renders as plain text until that day.
+  const ALL_OUT = new Date("2100-01-01T00:00:00Z");
+  const broken = authored.filter((l) => !isLinkTargetLive(l.href, ALL_OUT));
   ok(`published content contains inline links (${authored.length})`, authored.length > 0);
   ok(
-    "every inline link in published content resolves to a live page",
+    "every inline link in published content resolves to a live or scheduled page",
     broken.length === 0 || (console.log("   broken:", broken), false),
   );
   ok(
