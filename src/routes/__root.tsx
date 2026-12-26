@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type JSX, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,6 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:image", content: "https://allthingsgta6.com/og-cover.png" },
       { name: "twitter:image", content: "https://allthingsgta6.com/og-cover.png" },
+      // impact.com site ownership check. Their tag uses "value", not "content".
+      {
+        name: "impact-site-verification",
+        value: "17beb805-32dd-4dda-8ce4-76efeda37213",
+      } as JSX.IntrinsicElements["meta"],
     ],
     // The favicon was undetectable because nothing declared one and no icon
     // asset existed to fall back on — a bare /favicon.ico request 404s on this
