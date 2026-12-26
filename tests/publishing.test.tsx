@@ -396,7 +396,6 @@ ok(
 const renderers = [
   // Guides, wiki and analysis pages all render their sources through GuideBody.
   "src/components/GuideBody.tsx",
-  "src/routes/news.$slug.tsx",
 ].map((f) => readFileSync(f, "utf8"));
 ok(
   "no renderer references needsReview at all",

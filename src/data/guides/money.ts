@@ -109,7 +109,7 @@ export const moneyPage: SitePage = {
     {
       heading: "The safest way to earn",
       body: [
-        "If you hate police chases, run the demolition derby. It's legal, you can repeat it, and a figure-eight win is reported at about $6,300. That's more than most store robberies, with no Heat.",
+        "If you hate police chases, run the demolition derby. It's legal, you can repeat it, and a figure-eight win is reported at about $6,300. That's more than most store robberies, with no Heat. See [where the races are](/gta-6-activities).",
         "Hunting is the other quiet option. Only Jason can sell to Bret, so switch to him first.",
       ],
     },

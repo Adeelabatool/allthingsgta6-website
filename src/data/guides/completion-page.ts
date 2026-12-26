@@ -20,7 +20,9 @@ export const completionPage: SitePage = {
     { heading: "Your 100% checklist", widget: "completion" },
     {
       heading: "What you can skip",
-      body: ["You don't need every collectible. These are the ones with the most room to spare:"],
+      body: [
+        "You don't need every collectible. These are the ones with the most room to spare. For locations, see [all activities](/gta-6-activities).",
+      ],
       table: {
         head: ["Item", "Needed", "In the game", "You can skip"],
         rows: [

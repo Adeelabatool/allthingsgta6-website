@@ -156,7 +156,7 @@ export const locationsPage: SitePage = {
         "Selling ordinary cars: Moses in Port Gellhorn, from Chapter 2.",
         "Selling drugs: Tyrone in La Perle, from Chapter 3.",
         "Selling jewelry and marked bills: Yasmani in Little Cuba, from Chapter 3.",
-        "Racing for money: Gellhorn Raceway, Boone Speedway and the Thrillbilly Mud Club.",
+        "Racing for money: Gellhorn Raceway, Boone Speedway and the Thrillbilly Mud Club. See [all activities](/gta-6-activities).",
         "Hiding from police on foot: woodland and bushes outside the city.",
       ],
       cta: {

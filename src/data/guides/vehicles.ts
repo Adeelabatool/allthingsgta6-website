@@ -149,7 +149,7 @@ export const vehiclesPage: SitePage = {
     {
       heading: "Ultimate Edition vehicles",
       body: [
-        "Rockstar's [Ultimate Edition](/gta-6-ultimate-edition) names the '95 Grotti Cheetah, the '67 Vapid Dominator Buggy, the '55 Vapid Stanier, a Ganado Retro Build, a Dinka Enduro, a Shitzu Squalo boat and a Crest kayak. None is needed to finish the story or reach 100%.",
+        "Rockstar's [Ultimate Edition](/gta-6-ultimate-edition) adds the '95 Grotti Cheetah, the '67 Vapid Dominator Buggy, a Ganado Retro Build, a Shitzu Squalo boat and extra vehicles at Jason's house. You don't need any of them to finish the story.",
       ],
     },
   ],

@@ -154,7 +154,7 @@ export const missionsPage: SitePage = {
         },
         {
           title: "Island Dreams (Chapter 1)",
-          text: "Starts Kenton's treasure dives. You need five of his seven sets for 100%.",
+          text: "Starts Kenton's [treasure dives](/gta-6-activities). You need five of his seven sets for 100%.",
         },
       ],
       cta: {

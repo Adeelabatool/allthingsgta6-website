@@ -99,7 +99,7 @@ export const gameplayPage: SitePage = {
     {
       heading: "Things to do outside missions",
       body: [
-        "The 100% checklist shows how much side content there is. These are some of the biggest activities:",
+        "The 100% checklist shows how much side content there is. These are some of the biggest [activities](/gta-6-activities):",
       ],
       table: {
         head: ["Activity", "How many"],
