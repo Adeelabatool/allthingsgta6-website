@@ -59,6 +59,50 @@ export const standardVsUltimate: AnalysisArticle = {
       },
     },
     {
+      heading: "What $20 buys you, item by item",
+      table: {
+        head: ["You get", "How useful is it?"],
+        rows: [
+          [
+            "Retro and custom vehicles",
+            "Nice to drive, but slower than the best cars you can steal",
+          ],
+          ["A second boat option", "Handy in the Keys during Chapter 1"],
+          [
+            "Hawk & Little Morgan revolvers",
+            "Strong early. The $1,800 Duke Mustang has the same damage",
+          ],
+          ["Extra mod shops", "Good if you customise cars often"],
+          ["Extra clothing, salon and tattoo shops", "Looks only"],
+        ],
+      },
+      after: [
+        "Put another way, the only item that changes a fight is the revolver, and you can match it in the game for $1,800 of in-game money.",
+      ],
+    },
+    {
+      heading: "Four players, four answers",
+      body: ["Find the one closest to you."],
+      table: {
+        head: ["Player", "Buy", "Why"],
+        rows: [
+          [
+            "Plays the story once, then moves on",
+            "Standard",
+            "You'd use the extras for a few hours",
+          ],
+          ["Wants the platinum trophy", "Standard", "Nothing in Ultimate is on the 100% list"],
+          ["Loves cars and photo mode", "Ultimate", "More cars, more parts and more styles"],
+          [
+            "Buying for a teenager or a friend",
+            "Standard",
+            "It comes in a box, and they can upgrade",
+          ],
+        ],
+      },
+      tip: "GTA 6 is rated for adults. Check the age rating in your country before you buy it for someone else.",
+    },
+    {
       heading: "Does Ultimate make the game easier?",
       body: [
         "A little, at the start. Free cars and a strong revolver save some early cash. But cars can be stolen for nothing, and good guns are cheap: four of the best value ones cost $3,600 in the game.",
@@ -70,6 +114,101 @@ export const standardVsUltimate: AnalysisArticle = {
         href: "/gta-6-money",
         label: "Money guide",
       },
+    },
+    {
+      heading: "Does Ultimate cost the same everywhere?",
+      body: [
+        "No. In the US and the eurozone, Ultimate is 25% more than Standard. In the UK it's almost 29% more, and in Brazil only 22%. So the same extras are a worse deal in London than in São Paulo.",
+      ],
+      table: {
+        head: ["Region", "Extra you pay", "How much more"],
+        rows: [
+          ["United States", "$20", "25%"],
+          ["United Kingdom", "£20", "28.6%"],
+          ["Canada", "C$30", "27.3%"],
+          ["Australia", "A$30", "23.1%"],
+          ["India", "₹1,500", "25%"],
+        ],
+      },
+      cta: {
+        title: "Find your country",
+        text: "All 14 regions with both prices.",
+        href: "/gta-6-price",
+        label: "Full price list",
+      },
+    },
+    {
+      heading: "What the first ten hours look like in each edition",
+      table: {
+        head: ["Moment", "Standard", "Ultimate"],
+        rows: [
+          ["Driving around the Keys", "Whatever you steal", "The same, plus the Ultimate vehicles"],
+          [
+            "First sidearm",
+            "The $700 Girardi ES9 is the best value",
+            "The Hawk & Little Morgan is included",
+          ],
+          ["First boat", "Borrow or steal one", "A Shitzu Squalo is included"],
+          ["First bank job, Chapter 3", "Same tools and same pay", "Same tools and same pay"],
+        ],
+      },
+      after: [
+        "The gap is widest in Chapter 1 and almost gone by Chapter 3. That's the pattern you'd expect from extras that can't be allowed to break the story.",
+      ],
+    },
+    {
+      heading: "How to upgrade if you change your mind",
+      steps: [
+        {
+          title: "Play Standard first",
+          text: "At least until you reach Vice City.",
+        },
+        {
+          title: "Open your console's store",
+          text: "Search for the Ultimate Edition Upgrade.",
+        },
+        {
+          title: "Check that it says $20",
+          text: "Or the price for your region.",
+        },
+        {
+          title: "Install it on the same account",
+          text: "Your save carries on as normal.",
+        },
+      ],
+    },
+    {
+      heading: "Mistakes to avoid when buying",
+      list: [
+        "Buying Ultimate for early access. There wasn't any, and the game is already out.",
+        "Buying Ultimate to get the GTA+ car. The Elegy only comes with the subscription.",
+        "Buying a second-hand box. The code inside works once.",
+        "Buying a PC key. There's no PC version, so it's a scam.",
+        "Paying more than $20 to upgrade. Use your console's own store.",
+      ],
+    },
+    {
+      heading: "One last check before you pay",
+      list: [
+        "Your console is a PS5 or Xbox Series X|S.",
+        "You have up to 212 GB free.",
+        "You're buying from the official store or a shop you trust.",
+      ],
+    },
+    {
+      heading: "Our verdict",
+      body: [
+        "Standard is the better buy for most people, and it isn't close. The whole game is in it, and the upgrade keeps your options open at no extra cost.",
+        "Ultimate makes sense for a clear kind of player: someone who already knows they'll spend evenings in the mod shop. If you had to think about whether that's you, it probably isn't.",
+        "This is our opinion, based on the published item list and in-game prices. We haven't tested both editions side by side.",
+      ],
+    },
+    {
+      heading: "What about GTA+?",
+      body: [
+        "GTA+ is separate from both editions. It costs $7.99 a month and adds a car, a garage in Crosstown, 10% more on car sales and 10% off at some shops.",
+        "Digital copies bought at launch came with one free month. If you have it, start it when you reach Chapter 3, because that's when the car can be claimed. Then decide if you want to keep paying.",
+      ],
     },
     {
       heading: "What you can still add later",
@@ -107,6 +246,14 @@ export const standardVsUltimate: AnalysisArticle = {
     {
       q: "Which edition is better for a gift?",
       a: "Standard, because it comes in a box. Make sure the person has a PS5 or Xbox Series console.",
+    },
+    {
+      q: "Does Standard have a smaller map?",
+      a: "No. The map, chapters and ending are the same.",
+    },
+    {
+      q: "Can you earn the Ultimate items in the game?",
+      a: "Not the named items. You can find other cars and guns that are just as good or better.",
     },
   ],
   related: [

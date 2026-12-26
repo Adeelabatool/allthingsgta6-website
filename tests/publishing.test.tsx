@@ -237,7 +237,8 @@ const knownPaths = new Set<string>([
   "/wiki",
   "/tools",
   "/about",
-  "/gta-6-news",
+  "/contact",
+  "/privacy",
   "/system-requirements",
   "/gta-6-release-date",
   "/gta-6-map",
@@ -679,10 +680,7 @@ ok(
   "no two entries share a publication day",
   new Set(everyScheduledDay).size === everyScheduledDay.length,
 );
-ok(
-  "the run still closes on Sep 30",
-  everyScheduledDay.includes(RUN_END),
-);
+ok("the run still closes on Sep 30", everyScheduledDay.includes(RUN_END));
 ok(
   "rest days are empty by intent, not by accident",
   [...REST_DAYS].every((d) => scheduledOn(d).length === 0),
@@ -1019,8 +1017,9 @@ ok(
     ),
 );
 ok(
-  "a page last checked in August still says August",
-  lastmodByLoc.get("/news/gta-6-news-august-2026")?.startsWith("2026-08") === true,
+  "a dated story carries its own last-checked date, not today's",
+  lastmodByLoc.get("/news/gta-6-news-august-2026") ===
+    news.find((n) => n.slug === "gta-6-news-august-2026")?.lastVerified,
 );
 ok(
   "a URL with no date on record carries no lastmod at all",
@@ -1036,9 +1035,7 @@ ok(
     const datedBlock = blocks.find((b) =>
       b.includes("<loc>https://allthingsgta6.com/news/gta-6-news-august-2026</loc>"),
     )!;
-    return (
-      !aboutBlock.includes("<lastmod>") && datedBlock.includes("<lastmod>2026-08")
-    );
+    return !aboutBlock.includes("<lastmod>") && datedBlock.includes("<lastmod>2026-12-26");
   })(),
 );
 
@@ -1077,7 +1074,8 @@ group("wiki datePublished: explicit date, landed revision, or nothing");
   wiki.push(sampleRevision);
   ok(
     "precondition: the sample has no publishAt and a revision dated 2026-09-09T13:00:00Z",
-    revised.publishAt === undefined && revised.pendingRevision?.publishAt === "2026-09-09T13:00:00Z",
+    revised.publishAt === undefined &&
+      revised.pendingRevision?.publishAt === "2026-09-09T13:00:00Z",
   );
   ok(
     "a revision whose date has passed supplies its day as datePublished",
@@ -1089,8 +1087,10 @@ group("wiki datePublished: explicit date, landed revision, or nothing");
   );
   ok(
     "a revision still in the future supplies no datePublished, even with lastVerified set",
-    wikiDatePublished({ ...revised, lastVerified: "2026-09-01" }, new Date("2026-09-09T12:59:59Z")) ===
-      "",
+    wikiDatePublished(
+      { ...revised, lastVerified: "2026-09-01" },
+      new Date("2026-09-09T12:59:59Z"),
+    ) === "",
   );
 
   wiki.pop();
@@ -1141,7 +1141,8 @@ group("wiki datePublished: explicit date, landed revision, or nothing");
 
 group("inline links in body copy");
 {
-  const html = (text: string, now?: Date) => renderToStaticMarkup(<InlineText text={text} now={now} />);
+  const html = (text: string, now?: Date) =>
+    renderToStaticMarkup(<InlineText text={text} now={now} />);
   const LIVE_NOW = new Date("2026-12-27T12:00:00Z");
 
   ok(
@@ -1153,27 +1154,47 @@ group("inline links in body copy");
         { kind: "text", text: " now." },
       ]),
   );
-  ok("plain text without markup is returned unchanged", html("No links here.") === "No links here.");
+  ok(
+    "plain text without markup is returned unchanged",
+    html("No links here.") === "No links here.",
+  );
   ok(
     "a live target renders as an anchor",
     html("See the [GTA 6 map](/gta-6-map).", LIVE_NOW).includes('<a href="/gta-6-map"') &&
       html("See the [GTA 6 map](/gta-6-map).", LIVE_NOW).includes(">GTA 6 map</a>"),
   );
   const draft = html("Read [the PC guide](/gta-6-pc-release-date).", LIVE_NOW);
-  ok("an unpublished target renders its anchor text without a link", !draft.includes("<a") && draft.includes("the PC guide"));
+  ok(
+    "an unpublished target renders its anchor text without a link",
+    !draft.includes("<a") && draft.includes("the PC guide"),
+  );
   const unknown = html("Read [a missing page](/does-not-exist).", LIVE_NOW);
-  ok("an unknown route renders as plain text, never a broken link", !unknown.includes("<a") && unknown.includes("a missing page"));
+  ok(
+    "an unknown route renders as plain text, never a broken link",
+    !unknown.includes("<a") && unknown.includes("a missing page"),
+  );
   const scheduled = html("See [GTA 6 online](/gta-6-online).", new Date("2026-09-01T00:00:00Z"));
   ok("a page that is not yet published at render time is not linked", !scheduled.includes("<a"));
   const external = html("Visit [elsewhere](https://example.com).", LIVE_NOW);
-  ok("external URLs are not parsed as links", !external.includes("<a") && external.includes("[elsewhere](https://example.com)"));
-  ok("markup is never left visible for a valid link", !html("[GTA 6 map](/gta-6-map)", LIVE_NOW).includes("]("));
-  ok("stripInlineLinks keeps the anchor text", stripInlineLinks("See [the map](/gta-6-map).") === "See the map.");
+  ok(
+    "external URLs are not parsed as links",
+    !external.includes("<a") && external.includes("[elsewhere](https://example.com)"),
+  );
+  ok(
+    "markup is never left visible for a valid link",
+    !html("[GTA 6 map](/gta-6-map)", LIVE_NOW).includes("]("),
+  );
+  ok(
+    "stripInlineLinks keeps the anchor text",
+    stripInlineLinks("See [the map](/gta-6-map).") === "See the map.",
+  );
 
   // Every inline link authored in published content must point at a live route,
   // so a typo or a retired page fails the build instead of shipping plain text.
   const live = <T extends { pendingRevision?: unknown }>(items: T[]) =>
-    items.filter((e) => isPubliclyVisible(e as Publishable, LIVE_NOW)).map((e) => resolveRevision(e as any, LIVE_NOW));
+    items
+      .filter((e) => isPubliclyVisible(e as Publishable, LIVE_NOW))
+      .map((e) => resolveRevision(e as any, LIVE_NOW));
   const bodies: { where: string; text: string }[] = [];
   const collect = (where: string, e: { intro?: string[]; sections?: { body?: string[] }[] }) => {
     for (const t of e.intro ?? []) bodies.push({ where, text: t });
@@ -1198,8 +1219,18 @@ group("inline links in body copy");
     "no inline link points back to its own page",
     authored.every((l) => l.href !== l.where),
   );
-  const malformed = bodies.filter(({ text }) => /\]\(\s*[^/\s)]/.test(text) || /\[[^\]]*\]\(\/[^)]*\s/.test(text));
-  ok("no malformed link markup in published content", malformed.length === 0 || (console.log("   malformed:", malformed.map((m) => m.where)), false));
+  const malformed = bodies.filter(
+    ({ text }) => /\]\(\s*[^/\s)]/.test(text) || /\[[^\]]*\]\(\/[^)]*\s/.test(text),
+  );
+  ok(
+    "no malformed link markup in published content",
+    malformed.length === 0 ||
+      (console.log(
+        "   malformed:",
+        malformed.map((m) => m.where),
+      ),
+      false),
+  );
 }
 
 console.log(

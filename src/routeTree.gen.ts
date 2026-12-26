@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AnalysisRouteImport } from './routes/analysis'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as Gta6100PercentRouteImport } from './routes/gta-6-100-percent'
 import { Route as Gta6ActivitiesRouteImport } from './routes/gta-6-activities'
 import { Route as Gta6CharactersRouteImport } from './routes/gta-6-characters'
@@ -21,7 +22,6 @@ import { Route as Gta6LocationsRouteImport } from './routes/gta-6-locations'
 import { Route as Gta6MapRouteImport } from './routes/gta-6-map'
 import { Route as Gta6MissionsRouteImport } from './routes/gta-6-missions'
 import { Route as Gta6MoneyRouteImport } from './routes/gta-6-money'
-import { Route as Gta6NewsRouteImport } from './routes/gta-6-news'
 import { Route as Gta6OnlineRouteImport } from './routes/gta-6-online'
 import { Route as Gta6PcReleaseDateRouteImport } from './routes/gta-6-pc-release-date'
 import { Route as Gta6PlatformsRouteImport } from './routes/gta-6-platforms'
@@ -32,6 +32,7 @@ import { Route as Gta6UltimateEditionRouteImport } from './routes/gta-6-ultimate
 import { Route as Gta6VehiclesRouteImport } from './routes/gta-6-vehicles'
 import { Route as Gta6WeaponsRouteImport } from './routes/gta-6-weapons'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SystemRequirementsRouteImport } from './routes/system-requirements'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as WikiRouteImport } from './routes/wiki'
@@ -58,6 +59,11 @@ const AboutRoute = AboutRouteImport.update({
 const AnalysisRoute = AnalysisRouteImport.update({
   id: '/analysis',
   path: '/analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Gta6100PercentRoute = Gta6100PercentRouteImport.update({
@@ -103,11 +109,6 @@ const Gta6MissionsRoute = Gta6MissionsRouteImport.update({
 const Gta6MoneyRoute = Gta6MoneyRouteImport.update({
   id: '/gta-6-money',
   path: '/gta-6-money',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Gta6NewsRoute = Gta6NewsRouteImport.update({
-  id: '/gta-6-news',
-  path: '/gta-6-news',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Gta6OnlineRoute = Gta6OnlineRouteImport.update({
@@ -158,6 +159,11 @@ const Gta6WeaponsRoute = Gta6WeaponsRouteImport.update({
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SystemRequirementsRoute = SystemRequirementsRouteImport.update({
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/analysis': typeof AnalysisRouteWithChildren
+  '/contact': typeof ContactRoute
   '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
@@ -234,7 +241,6 @@ export interface FileRoutesByFullPath {
   '/gta-6-map': typeof Gta6MapRoute
   '/gta-6-missions': typeof Gta6MissionsRoute
   '/gta-6-money': typeof Gta6MoneyRoute
-  '/gta-6-news': typeof Gta6NewsRoute
   '/gta-6-online': typeof Gta6OnlineRoute
   '/gta-6-pc-release-date': typeof Gta6PcReleaseDateRoute
   '/gta-6-platforms': typeof Gta6PlatformsRoute
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
   '/news': typeof NewsRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/system-requirements': typeof SystemRequirementsRoute
   '/tools': typeof ToolsRouteWithChildren
   '/wiki': typeof WikiRouteWithChildren
@@ -261,6 +268,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
@@ -270,7 +278,6 @@ export interface FileRoutesByTo {
   '/gta-6-map': typeof Gta6MapRoute
   '/gta-6-missions': typeof Gta6MissionsRoute
   '/gta-6-money': typeof Gta6MoneyRoute
-  '/gta-6-news': typeof Gta6NewsRoute
   '/gta-6-online': typeof Gta6OnlineRoute
   '/gta-6-pc-release-date': typeof Gta6PcReleaseDateRoute
   '/gta-6-platforms': typeof Gta6PlatformsRoute
@@ -280,6 +287,7 @@ export interface FileRoutesByTo {
   '/gta-6-ultimate-edition': typeof Gta6UltimateEditionRoute
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
+  '/privacy': typeof PrivacyRoute
   '/system-requirements': typeof SystemRequirementsRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -296,6 +304,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/analysis': typeof AnalysisRouteWithChildren
+  '/contact': typeof ContactRoute
   '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
@@ -305,7 +314,6 @@ export interface FileRoutesById {
   '/gta-6-map': typeof Gta6MapRoute
   '/gta-6-missions': typeof Gta6MissionsRoute
   '/gta-6-money': typeof Gta6MoneyRoute
-  '/gta-6-news': typeof Gta6NewsRoute
   '/gta-6-online': typeof Gta6OnlineRoute
   '/gta-6-pc-release-date': typeof Gta6PcReleaseDateRoute
   '/gta-6-platforms': typeof Gta6PlatformsRoute
@@ -316,6 +324,7 @@ export interface FileRoutesById {
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
   '/news': typeof NewsRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/system-requirements': typeof SystemRequirementsRoute
   '/tools': typeof ToolsRouteWithChildren
   '/wiki': typeof WikiRouteWithChildren
@@ -335,6 +344,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/analysis'
+    | '/contact'
     | '/gta-6-100-percent'
     | '/gta-6-activities'
     | '/gta-6-characters'
@@ -344,7 +354,6 @@ export interface FileRouteTypes {
     | '/gta-6-map'
     | '/gta-6-missions'
     | '/gta-6-money'
-    | '/gta-6-news'
     | '/gta-6-online'
     | '/gta-6-pc-release-date'
     | '/gta-6-platforms'
@@ -355,6 +364,7 @@ export interface FileRouteTypes {
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
     | '/news'
+    | '/privacy'
     | '/system-requirements'
     | '/tools'
     | '/wiki'
@@ -371,6 +381,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/contact'
     | '/gta-6-100-percent'
     | '/gta-6-activities'
     | '/gta-6-characters'
@@ -380,7 +391,6 @@ export interface FileRouteTypes {
     | '/gta-6-map'
     | '/gta-6-missions'
     | '/gta-6-money'
-    | '/gta-6-news'
     | '/gta-6-online'
     | '/gta-6-pc-release-date'
     | '/gta-6-platforms'
@@ -390,6 +400,7 @@ export interface FileRouteTypes {
     | '/gta-6-ultimate-edition'
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
+    | '/privacy'
     | '/system-requirements'
     | '/analysis/$slug'
     | '/news/$slug'
@@ -405,6 +416,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/analysis'
+    | '/contact'
     | '/gta-6-100-percent'
     | '/gta-6-activities'
     | '/gta-6-characters'
@@ -414,7 +426,6 @@ export interface FileRouteTypes {
     | '/gta-6-map'
     | '/gta-6-missions'
     | '/gta-6-money'
-    | '/gta-6-news'
     | '/gta-6-online'
     | '/gta-6-pc-release-date'
     | '/gta-6-platforms'
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
     | '/news'
+    | '/privacy'
     | '/system-requirements'
     | '/tools'
     | '/wiki'
@@ -443,6 +455,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AnalysisRoute: typeof AnalysisRouteWithChildren
+  ContactRoute: typeof ContactRoute
   Gta6100PercentRoute: typeof Gta6100PercentRoute
   Gta6ActivitiesRoute: typeof Gta6ActivitiesRoute
   Gta6CharactersRoute: typeof Gta6CharactersRoute
@@ -452,7 +465,6 @@ export interface RootRouteChildren {
   Gta6MapRoute: typeof Gta6MapRoute
   Gta6MissionsRoute: typeof Gta6MissionsRoute
   Gta6MoneyRoute: typeof Gta6MoneyRoute
-  Gta6NewsRoute: typeof Gta6NewsRoute
   Gta6OnlineRoute: typeof Gta6OnlineRoute
   Gta6PcReleaseDateRoute: typeof Gta6PcReleaseDateRoute
   Gta6PlatformsRoute: typeof Gta6PlatformsRoute
@@ -463,6 +475,7 @@ export interface RootRouteChildren {
   Gta6VehiclesRoute: typeof Gta6VehiclesRoute
   Gta6WeaponsRoute: typeof Gta6WeaponsRoute
   NewsRoute: typeof NewsRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
   SystemRequirementsRoute: typeof SystemRequirementsRoute
   ToolsRoute: typeof ToolsRouteWithChildren
   WikiRoute: typeof WikiRouteWithChildren
@@ -489,6 +502,13 @@ declare module '@tanstack/react-router' {
       path: '/analysis'
       fullPath: '/analysis'
       preLoaderRoute: typeof AnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gta-6-100-percent': {
@@ -552,13 +572,6 @@ declare module '@tanstack/react-router' {
       path: '/gta-6-money'
       fullPath: '/gta-6-money'
       preLoaderRoute: typeof Gta6MoneyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gta-6-news': {
-      id: '/gta-6-news'
-      path: '/gta-6-news'
-      fullPath: '/gta-6-news'
-      preLoaderRoute: typeof Gta6NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gta-6-online': {
@@ -629,6 +642,13 @@ declare module '@tanstack/react-router' {
       path: '/news'
       fullPath: '/news'
       preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/system-requirements': {
@@ -774,6 +794,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AnalysisRoute: AnalysisRouteWithChildren,
+  ContactRoute: ContactRoute,
   Gta6100PercentRoute: Gta6100PercentRoute,
   Gta6ActivitiesRoute: Gta6ActivitiesRoute,
   Gta6CharactersRoute: Gta6CharactersRoute,
@@ -783,7 +804,6 @@ const rootRouteChildren: RootRouteChildren = {
   Gta6MapRoute: Gta6MapRoute,
   Gta6MissionsRoute: Gta6MissionsRoute,
   Gta6MoneyRoute: Gta6MoneyRoute,
-  Gta6NewsRoute: Gta6NewsRoute,
   Gta6OnlineRoute: Gta6OnlineRoute,
   Gta6PcReleaseDateRoute: Gta6PcReleaseDateRoute,
   Gta6PlatformsRoute: Gta6PlatformsRoute,
@@ -794,6 +814,7 @@ const rootRouteChildren: RootRouteChildren = {
   Gta6VehiclesRoute: Gta6VehiclesRoute,
   Gta6WeaponsRoute: Gta6WeaponsRoute,
   NewsRoute: NewsRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
   SystemRequirementsRoute: SystemRequirementsRoute,
   ToolsRoute: ToolsRouteWithChildren,
   WikiRoute: WikiRouteWithChildren,

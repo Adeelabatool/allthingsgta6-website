@@ -192,7 +192,7 @@ function Index() {
       </Section>
 
       {/* Featured Analysis */}
-      <Section title="Featured Analysis" subtitle="Editorial deep-dives" href="/analysis">
+      <Section title="Featured Analysis" subtitle="Comparisons and longer reads" href="/analysis">
         <div className="grid gap-4 md:grid-cols-3">
           {featured.map((a) => (
             <Link
@@ -210,7 +210,7 @@ function Index() {
       </Section>
 
       {/* Latest News Grid */}
-      <Section title="Latest News" subtitle="Real-time signals" href="/news">
+      <Section title="Latest News" subtitle="Newest stories first" href="/news">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {latest.map((n) => (
             <Link
@@ -231,7 +231,7 @@ function Index() {
       </Section>
 
       {/* Wiki Highlights */}
-      <Section title="Wiki Highlights" subtitle="Structured knowledge base" href="/wiki">
+      <Section title="Wiki Highlights" subtitle="Characters, places and gangs" href="/wiki">
         <div className="grid gap-3 md:grid-cols-5">
           {wikiHighlights.map((w) => (
             <Link
@@ -272,11 +272,8 @@ function Index() {
         </div>
       </Section>
 
-      {/* System Requirements */}
-      <Section
-        title="System Requirements"
-        subtitle="Confirmed console platforms · PC not yet announced by Rockstar"
-      >
+      {/* Consoles */}
+      <Section title="How GTA 6 runs on each console" subtitle="Picture, frame rate and storage">
         <SystemReqsTable />
       </Section>
     </SiteShell>

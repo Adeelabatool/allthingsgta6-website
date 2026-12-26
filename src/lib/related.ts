@@ -23,10 +23,11 @@ import { isPubliclyVisible } from "@/lib/publishing";
 export const ALWAYS_LIVE = new Set([
   "/",
   "/about",
+  "/contact",
+  "/privacy",
   "/analysis",
   "/gta-6-characters",
   "/gta-6-map",
-  "/gta-6-news",
   "/gta-6-release-date",
   "/gta-6-vehicles",
   "/gta-6-weapons",

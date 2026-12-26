@@ -31,18 +31,19 @@ export const SITE_URL = "https://allthingsgta6.com";
 const STATIC_PAGES: [path: string, changefreq: string, priority: string][] = [
   ["/", "daily", "1.0"],
   ["/gta-6-release-date", "weekly", "0.9"],
-  ["/gta-6-news", "daily", "0.9"],
   ["/gta-6-characters", "weekly", "0.8"],
   ["/gta-6-map", "weekly", "0.8"],
   ["/gta-6-vehicles", "weekly", "0.8"],
   ["/gta-6-weapons", "weekly", "0.8"],
   ["/system-requirements", "weekly", "0.8"],
-  ["/news", "daily", "0.8"],
+  ["/news", "daily", "0.9"],
   ["/analysis", "weekly", "0.7"],
   ["/wiki", "weekly", "0.7"],
   ["/tools", "monthly", "0.6"],
   ["/tools/countdown", "monthly", "0.6"],
   ["/about", "monthly", "0.5"],
+  ["/contact", "monthly", "0.4"],
+  ["/privacy", "monthly", "0.3"],
 ];
 
 export interface SitemapUrl {

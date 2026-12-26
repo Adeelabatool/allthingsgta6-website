@@ -40,7 +40,9 @@ export const REDIRECTS: Record<string, string> = {
   "/analysis/engine-analysis": "/gta-6-gameplay",
   "/analysis/rockstar-storytelling-style": "/gta-6-missions",
   "/analysis/marketing-strategy-breakdown": "/gta-6-trailers",
-  "/news/insider-leak-analysis": "/gta-6-news",
+  "/news/insider-leak-analysis": "/news",
+  // Same list of stories as /news, so the two were merged
+  "/gta-6-news": "/news",
   "/news/category/leaks": "/news",
   "/tools/hype-calculator": "/tools",
   // Online, price, PC

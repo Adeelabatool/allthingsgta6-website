@@ -70,9 +70,49 @@ export const trailersPage: SitePage = {
       },
     },
     {
+      heading: "Which trailer should you watch first?",
+      table: {
+        head: ["You want", "Watch"],
+        rows: [
+          ["The mood of the game in 90 seconds", "Trailer 1"],
+          ["To understand Jason and Lucia", "Trailer 2"],
+          ["To see how it plays before buying", "An Extended Look"],
+          ["The final look of the finished game", "Launch Trailer"],
+        ],
+      },
+      after: [
+        "If you haven't started the story yet, An Extended Look shows the most, so it also gives away the most. Trailer 1 is the safest choice if you want no surprises.",
+        "Compare what it promised with what you get in our [Extended Look breakdown](/news/gta-6-extended-look-breakdown).",
+      ],
+    },
+    {
       heading: "How long between trailers?",
       body: [
         "There were 519 days between Trailer 1 and Trailer 2, then 478 days until An Extended Look. The Launch Trailer came 49 days after that, and 35 days before the game.",
+      ],
+    },
+    {
+      heading: "Smaller official videos you may have missed",
+      table: {
+        head: ["Video", "Date", "What it is"],
+        rows: [
+          ["Cover art reveal", "June 18, 2026", "33 seconds, showing the box art"],
+          ["Extended Look announcement", "August 6, 2026", "25-second teaser for the long video"],
+          ["Extended Look shorts", "August 27, 2026", "Six short clips posted with the full video"],
+          ["TV advert", "October 20, 2026", "A shorter Launch Trailer, shown during NBA games"],
+          ["Pre-Load Now shorts", "November 10, 2026", "Two clips for the pre-load"],
+          ["Now Available", "November 19, 2026", "A launch-day YouTube Short"],
+        ],
+      },
+      after: [
+        "Rockstar also posted second copies of some videos. That's one reason lists don't agree on how many there are.",
+      ],
+    },
+    {
+      heading: "Why An Extended Look was different",
+      body: [
+        "It was the first GTA video to open on Netflix. It was shown there at 3 p.m. Eastern on August 27, then reached YouTube six hours later.",
+        "It's also nearly 18 times longer than a normal trailer. Trailer 1, Trailer 2 and the Launch Trailer add up to about 6 minutes, against almost 27 for this one video.",
       ],
     },
     {
@@ -87,6 +127,66 @@ export const trailersPage: SitePage = {
         href: "/news/gta-6-album-soundtrack-34-tracks",
         label: "See the soundtrack",
       },
+    },
+    {
+      heading: "How many views does each video have?",
+      body: [
+        "These are YouTube counts from one tracker on November 19, 2026, so they're higher today.",
+      ],
+      table: {
+        head: ["Video", "YouTube views"],
+        rows: [
+          ["Launch Trailer", "84.3 million"],
+          ["An Extended Look", "39.3 million"],
+          ["Extended Look announcement", "10.7 million"],
+        ],
+      },
+      tip: "Don't compare a one-day record with a total. Trailer 1's 90 million was in 24 hours. The Launch Trailer took about five weeks to reach 84 million.",
+    },
+    {
+      heading: "How to spot a fake GTA 6 trailer",
+      body: [
+        "Fake trailers get millions of views, and many are made with AI. Check these before you share one:",
+      ],
+      list: [
+        "The channel should be Rockstar Games, with a verified tick.",
+        "The video should also be on Rockstar's GTA VI website.",
+        "There's no video officially called Trailer 3. Anything with that name is fan-made or mislabelled.",
+        '"Online trailer", "PC trailer" and "DLC trailer" are all fake for now. None of those has been announced.',
+      ],
+      cta: {
+        title: "What's really coming next?",
+        text: "The status of PC and online, with sources.",
+        href: "/gta-6-release-date",
+        label: "Release status",
+      },
+    },
+    {
+      heading: "The songs, and where to hear them",
+      table: {
+        head: ["Song", "Artist", "In the game's album?"],
+        rows: [
+          ["Love Is a Long Road", "Tom Petty", "No"],
+          ["Hot Together", "The Pointer Sisters", "No"],
+          ["Flower in a Hurricane", "Justice and guests", "Yes"],
+          ["Blood in Your Eyes", "Tove Lo", "Yes, and on Flash FM"],
+        ],
+      },
+      after: [
+        "The first two are older songs that Rockstar picked for the mood. The last two were made for the game's own album, which is why they came out near launch.",
+        "Love Is a Long Road is from 1989. It got a new wave of listeners after Trailer 1, as happens with many songs Rockstar uses.",
+      ],
+    },
+    {
+      heading: "Can you still watch every trailer?",
+      body: [
+        "Yes. The five main videos are on Rockstar's YouTube channel and its GTA VI website. Smaller clips are harder to find, because some were posted as Shorts or only shown on TV.",
+      ],
+      list: [
+        "Watch in 4K if your screen supports it. The trailers are full of small details.",
+        "Turn on captions for An Extended Look. Some lines are easy to miss under the music.",
+        "Avoid re-uploads. They're often cropped, sped up or mixed with fake clips.",
+      ],
     },
   ],
   faq: [

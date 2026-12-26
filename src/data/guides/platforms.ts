@@ -70,6 +70,67 @@ export const platformsPage: SitePage = {
       },
     },
     {
+      heading: "How to play GTA 6 by streaming",
+      body: [
+        "Streaming lets an older console or a TV run the game, because the work happens on Microsoft's servers. It's the only way to play on Xbox One.",
+      ],
+      steps: [
+        {
+          title: "Check your device",
+          text: "You need an Xbox One, or one of the newer Samsung TVs that Microsoft supports. It hasn't named every model.",
+        },
+        {
+          title: "Check what you need to pay",
+          text: "Look at the Xbox store page for the current plan and region rules before you buy the game.",
+        },
+        {
+          title: "Connect a controller",
+          text: "TVs need a Bluetooth controller.",
+        },
+        {
+          title: "Use a wired connection if you can",
+          text: "Streaming depends on your internet, and Wi-Fi is the usual cause of blur and delay.",
+        },
+      ],
+      tip: "Test another streamed game first. If that feels slow to you, GTA 6 will too, especially in shootouts and fast driving.",
+    },
+    {
+      heading: "Should you upgrade your console for GTA 6?",
+      table: {
+        head: ["You have", "Our advice"],
+        rows: [
+          ["Xbox One", "Try streaming before you spend money"],
+          ["PS4", "You need a new console. There's no way to stream it there"],
+          ["Xbox Series S", "Keep it. It runs the same game at a lower resolution"],
+          ["PS5 or Series X", "Keep it"],
+          ["PS5 and a large 4K TV", "A Pro looks sharper, but it runs at the same 30 fps"],
+          ["Gaming PC only", "Wait, or buy a console. No PC version is announced"],
+        ],
+      },
+      after: [
+        "All versions have the same story, map and missions. The console changes how it looks, not what you can do.",
+      ],
+    },
+    {
+      heading: "What does 1440p upscaled to 4K mean?",
+      body: [
+        "The console draws the picture at 1440p, then software fills in detail to fit a 4K screen. PS5 Pro uses Sony's PSSR for this, and Series S uses a method called FSR to go from 720p to 1080p.",
+        "In practice, you'll see the difference most in fine detail: distant trees, power lines and hair. On a 1080p TV, the gap between consoles is much smaller.",
+      ],
+    },
+    {
+      heading: "Problems fixed since launch",
+      body: [
+        "If you tried the game in its first week and had trouble, update it. Rockstar has fixed crashes, black screens and autosaves since then. It also fixed a bug that let the Xbox version run above its 30 fps limit after you resumed it.",
+      ],
+      cta: {
+        title: "See all the updates",
+        text: "Dates, sizes and what each one fixed.",
+        href: "/news/gta-6-patch-notes",
+        label: "Update history",
+      },
+    },
+    {
       heading: "How to make room for GTA 6",
       steps: [
         {
@@ -101,6 +162,38 @@ export const platformsPage: SitePage = {
         href: "/system-requirements",
         label: "PC status",
       },
+    },
+    {
+      heading: "Do both leads look and play the same on every console?",
+      body: [
+        "Yes. No console is missing missions, areas or characters. There's also no exclusive content for PlayStation or Xbox that we could find, even though Sony promoted the game heavily.",
+      ],
+      table: {
+        head: ["Feature", "PS5", "Xbox Series X|S"],
+        rows: [
+          ["Same story and map", "Yes", "Yes"],
+          ["Trophies or achievements", "Trophies", "Achievements"],
+          ["Adaptive triggers", "Yes", "No"],
+          ["Cloud streaming on TVs", "No", "Yes, on some Samsung TVs"],
+          ["Share of sales, by estimate", "About 76%", "About 24%"],
+        ],
+      },
+    },
+    {
+      heading: "Can you move your save between consoles?",
+      body: [
+        "Between two PS5s, or between two Xbox consoles, your platform's cloud saves should do it. Between PlayStation and Xbox, we found no way to do it, and Rockstar hasn't announced one.",
+        "So choose your console family before you start. If your friends play on the other one, that doesn't matter yet, because there's no online mode.",
+      ],
+    },
+    {
+      heading: "Which TV settings help?",
+      list: [
+        "Turn on Game Mode. At 30 fps, extra delay from the TV is easy to feel.",
+        "Turn off motion smoothing. It can make faces and cars look strange.",
+        "Set the brightness in the game first, and then adjust the TV.",
+        "On Series S, sit a little further back from a large 4K screen. The softer picture is less obvious.",
+      ],
     },
   ],
   faq: [

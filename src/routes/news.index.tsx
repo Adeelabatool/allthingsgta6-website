@@ -2,14 +2,67 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { SECTION_CRUMBS, pageHead } from "@/lib/seo";
 import { publicNews, newsCategories } from "@/data/news";
+import type { PageSection } from "@/data/pages";
+import { CtaCard, GuideTable } from "@/components/GuideBody";
+import { InlineText } from "@/components/InlineText";
+
+const SECTIONS: PageSection[] = [
+  {
+    heading: "GTA 6 timeline since launch",
+    body: [],
+    table: {
+      head: ["Date", "What happened"],
+      rows: [
+        ["November 19", "GTA 6 comes out on PS5 and Xbox Series X|S"],
+        ["November 20", "Take-Two reports $3.79 billion in day-one sales"],
+        ["November 23", "First update with public notes, and a longer version of The Album"],
+        ["November 30", "The biggest update so far, with 117 fixes"],
+        ["December 3", "A rumoured online launch date passes with nothing announced"],
+        ["December 8", "Three broken missions are fixed. Some Samsung TVs can now stream the game"],
+        ["December 9", "Kotaku reports online is unlikely before summer 2027"],
+        ["December 10", "Eight Game Awards, including Game of the Year"],
+        ["December 11", "Justice's Original Score comes out"],
+        ["December 21 to 23", "Take-Two files the SixM trademark"],
+        ["December 24", "Travis Scott releases a video with Lucia's actor, Manni L. Perez"],
+      ],
+    },
+  },
+  {
+    heading: "What we're watching next",
+    body: [],
+    table: {
+      head: ["Topic", "Where it stands"],
+      rows: [
+        ["[Online mode](/gta-6-online)", "Not announced"],
+        ["[PC version](/system-requirements)", "Not announced"],
+        ["Next game update", "No date given"],
+        ["Story add-ons", "Not announced"],
+        ["New official sales figures", "Likely with Take-Two's next results"],
+      ],
+    },
+    cta: {
+      title: "Playing right now?",
+      text: "Start with the missions and where to save.",
+      href: "/gta-6-missions",
+      label: "Mission guide",
+    },
+  },
+  {
+    heading: "How we handle rumours",
+    body: [
+      "We say who made a claim and whether Rockstar has confirmed it. If a story turns out to be wrong, we say that too. For example, we list the December 3 online date and the fake March 2027 press release as false on our [online page](/gta-6-online).",
+      "Read more about [how we check facts](/about).",
+    ],
+  },
+];
 
 export const Route = createFileRoute("/news/")({
   head: () =>
     pageHead({
       path: "/news",
-      title: "GTA 6 News Archive — Every Story by Date",
+      title: "GTA 6 News: Latest Updates, Sales, Online and PC",
       description:
-        "The full chronological archive of our Grand Theft Auto VI reporting, newest first. For the curated topic hub, see the GTA 6 News Hub.",
+        "The latest GTA 6 news with facts and rumours kept apart: game updates, sales, awards, online and PC. Plus a timeline of everything since launch.",
       crumbs: [SECTION_CRUMBS.news],
     }),
   component: NewsIndex,
@@ -19,124 +72,16 @@ function NewsIndex() {
   return (
     <SiteShell>
       <header className="container-page pt-10 pb-6">
-        <span className="chip chip-hot">Archive</span>
-        <h1 className="heading-display text-4xl md:text-6xl mt-3">GTA 6 News Archive</h1>
-        <p className="mt-2 text-muted-foreground max-w-2xl">
-          Every story we have published, newest first. Looking for the curated overview instead?
-          Start at the{" "}
-          <Link to="/gta-6-news" className="text-accent hover:underline">
-            GTA 6 News Hub
-          </Link>
-          .
+        <span className="chip chip-hot">News</span>
+        <h1 className="heading-display text-4xl md:text-6xl mt-3">GTA 6 News</h1>
+        <p className="mt-3 text-lg text-foreground/90 max-w-3xl">
+          The latest GTA 6 news, with facts and rumours kept apart. The game came out on November
+          19, 2026. The newest update is from December 8, and there's still no date for a PC version
+          or an online mode.
         </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {newsCategories.map((c) => (
-            <Link
-              key={c.slug}
-              to="/news/category/$category"
-              params={{ category: c.slug }}
-              className="chip hover:text-foreground"
-            >
-              {c.label}
-            </Link>
-          ))}
-        </div>
+        <p className="mt-2 text-xs text-muted-foreground">Last updated December 26, 2026</p>
       </header>
-      <section className="container-page pb-10">
-        <div className="max-w-3xl space-y-8">
-          <div className="space-y-4">
-            <p className="text-foreground/90 leading-relaxed">
-              The latest GTA 6 news covers everything happening around Grand Theft Auto VI, from
-              official Rockstar Games announcements and trailer releases to gameplay details,
-              development updates, release information, and credible reports from the wider gaming
-              community. This page brings those developments together so readers can quickly
-              understand what has changed and why it matters.
-            </p>
-            <p className="text-foreground/90 leading-relaxed">
-              Our coverage focuses on information that can be verified or placed into proper
-              context. Official announcements from Rockstar are treated differently from reports,
-              leaks, rumors, and community theories. When a story has not been confirmed, we make
-              that distinction clear rather than presenting speculation as established fact.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">What We Cover</h2>
-            <div className="mt-3 space-y-4">
-              <p className="text-foreground/90 leading-relaxed">
-                The news desk follows the major areas of development and release information. This
-                includes Rockstar updates, release date news, trailer announcements, gameplay
-                reveals, character information, vehicles, map developments, technical features, and
-                other details surrounding the game.
-              </p>
-              <p className="text-foreground/90 leading-relaxed">
-                We also track significant leaks and rumors, but these stories require additional
-                context. A leaked claim can attract attention without necessarily being accurate, so
-                our coverage looks at the source, available evidence, and whether later information
-                supports or contradicts the original report.
-              </p>
-              <p className="text-foreground/90 leading-relaxed">
-                Trailer and gameplay news receives particular attention because Rockstar often
-                reveals important details through short visual moments rather than lengthy
-                explanations. Locations, characters, vehicles, NPC behavior, environmental details,
-                and gameplay systems can all provide useful information about the direction of the
-                game.
-              </p>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-              Confirmed News vs. Rumors
-            </h2>
-            <div className="mt-3 space-y-4">
-              <p className="text-foreground/90 leading-relaxed">
-                Not every story carries the same level of certainty. Official information comes
-                directly from Rockstar or other authoritative sources, while reports and insider
-                claims may require further verification. Community theories can also be interesting,
-                but they should not be confused with confirmed game information.
-              </p>
-              <p className="text-foreground/90 leading-relaxed">
-                For that reason, we aim to give readers the context behind each major update. When
-                something is confirmed, we identify it as such. When a report remains unverified, we
-                explain what is known and what is still uncertain.
-              </p>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-              Explore More GTA 6 Information
-            </h2>
-            <div className="mt-3 space-y-4">
-              <p className="text-foreground/90 leading-relaxed">
-                News is only one part of understanding Grand Theft Auto VI. For deeper information,
-                explore our{" "}
-                <Link to="/gta-6-map" className="text-accent hover:underline">
-                  GTA 6 map
-                </Link>
-                ,{" "}
-                <Link to="/gta-6-characters" className="text-accent hover:underline">
-                  GTA 6 characters
-                </Link>
-                ,{" "}
-                <Link to="/gta-6-vehicles" className="text-accent hover:underline">
-                  GTA 6 vehicles
-                </Link>
-                , and{" "}
-                <Link to="/analysis" className="text-accent hover:underline">
-                  GTA 6 analysis
-                </Link>{" "}
-                sections. These hubs organize information into dedicated topics so you can move from
-                breaking news to detailed background and analysis.
-              </p>
-              <p className="text-foreground/90 leading-relaxed">
-                Check back for new announcements, release updates, trailer information, gameplay
-                developments, and other important developments as Rockstar continues its rollout
-                toward launch.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="container-page grid gap-4 md:grid-cols-2 lg:grid-cols-3 pb-16">
+      <div className="container-page grid gap-4 md:grid-cols-2 lg:grid-cols-3 pb-12">
         {publicNews().map((n) => (
           <Link
             key={n.slug}
@@ -152,6 +97,35 @@ function NewsIndex() {
             <p className="mt-2 text-sm text-muted-foreground line-clamp-3">{n.summary}</p>
           </Link>
         ))}
+      </div>
+      <div className="container-page max-w-4xl pb-16 space-y-10">
+        {SECTIONS.map((s) => (
+          <section key={s.heading}>
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">{s.heading}</h2>
+            {s.body?.map((p) => (
+              <p key={p} className="mt-3 text-foreground/90 leading-relaxed">
+                <InlineText text={p} />
+              </p>
+            ))}
+            {s.table && <GuideTable table={s.table} />}
+            {s.cta && <CtaCard cta={s.cta} />}
+          </section>
+        ))}
+        <section>
+          <h2 className="text-2xl font-extrabold">Browse by topic</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {newsCategories.map((c) => (
+              <Link
+                key={c.slug}
+                to="/news/category/$category"
+                params={{ category: c.slug }}
+                className="chip hover:text-foreground"
+              >
+                {c.label}
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </SiteShell>
   );

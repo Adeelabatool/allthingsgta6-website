@@ -50,6 +50,8 @@ export interface PageSection {
   heading: string;
   /** Body paragraphs, in order. */
   body?: string[];
+  /** Paragraphs that only make sense after the list, steps or table. */
+  after?: string[];
   /** Optional data table. `head` is the header row. */
   table?: { head: string[]; rows: string[][] };
   /** Illustrates this section specifically. */

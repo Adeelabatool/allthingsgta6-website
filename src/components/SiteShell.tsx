@@ -77,8 +77,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               ALL<span className="text-primary">THINGS</span>GTA6
             </div>
             <p className="mt-2 text-muted-foreground">
-              A gaming intelligence newsroom, encyclopedia, and data platform for Grand Theft Auto
-              VI.
+              Clear guides, tools and news for Grand Theft Auto VI, with sources on every page.
             </p>
           </div>
           <FooterCol title="Sections" links={primaryNav} />
@@ -90,7 +89,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
               and never invent specs or stats.
             </p>
             <Link to="/about" className="mt-2 inline-block text-accent hover:underline">
-              Editorial standards →
+              How we check facts →
+            </Link>
+            <Link to="/contact" className="mt-1 block text-accent hover:underline">
+              Contact →
+            </Link>
+            <Link to="/privacy" className="mt-1 block text-accent hover:underline">
+              Privacy →
             </Link>
           </div>
         </div>

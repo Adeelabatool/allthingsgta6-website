@@ -22,8 +22,7 @@ function WikiIndex() {
         <span className="chip chip-neon">Knowledge Base</span>
         <h1 className="heading-display text-4xl md:text-6xl mt-3">GTA 6 Wiki</h1>
         <p className="mt-2 text-muted-foreground max-w-2xl">
-          Encyclopedia-style entries on every confirmed and speculated element of Grand Theft Auto
-          VI.
+          Characters, places and gangs in GTA 6, one page for each.
         </p>
       </header>
       <div className="container-page pb-16 space-y-10">

@@ -57,6 +57,54 @@ export const ultimatePage: SitePage = {
       },
     },
     {
+      heading: "What do the extras cost compared with the game?",
+      table: {
+        head: ["Way to play", "US price", "Extras"],
+        rows: [
+          ["Standard", "$79.99", "None"],
+          ["Standard, then upgrade later", "$99.99", "All Ultimate items"],
+          ["Ultimate from the start", "$99.99", "All Ultimate items"],
+          [
+            "Ultimate plus a year of GTA+",
+            "About $196",
+            "Ultimate items and the GTA+ car, garage and perks",
+          ],
+        ],
+      },
+      after: [
+        "Ultimate doesn't include GTA+. The Venturas BLVD Elegy and its Crosstown garage belong to the subscription, so paying $99.99 won't get you those.",
+      ],
+    },
+    {
+      heading: "Do the Ultimate cars beat the ones you can steal?",
+      body: [
+        "Not for speed. The fastest normal car, the Truffade Thrax, is free for anyone who can find and steal one. The same goes for the Progen Emerus, which handles better.",
+        "What Ultimate gives you is style and an early start. A '95 Cheetah is a good-looking car to have in the first hours, when you'd usually be driving whatever was parked outside.",
+      ],
+      table: {
+        head: ["Item", "Useful for"],
+        rows: [
+          ["'95 Grotti Cheetah", "Style and early road driving"],
+          ["'67 Vapid Dominator Buggy", "Beaches and rough ground"],
+          ["Shitzu Squalo", "Getting around the Keys"],
+          ["Hawk & Little Morgan", "An early sidearm with 5.7 damage"],
+        ],
+      },
+      cta: {
+        title: "Fastest cars in the game",
+        text: "None of the top ten needs Ultimate.",
+        href: "/gta-6-vehicles",
+        label: "See the ranking",
+      },
+    },
+    {
+      heading: "Are the special shops worth it?",
+      body: [
+        "The extra shops are the part customisers will use most. Rideout Customs and One-Eyed Willie's add looks and parts for vehicles. The clothing shop, salon and tattoo studio add styles you can't get in Standard.",
+        "None of this changes your damage, your health or your story. If you play in a mask and one outfit, you won't notice it's missing.",
+      ],
+    },
+    {
       heading: "What it doesn't include",
       list: [
         "No extra story missions or a different ending.",
@@ -69,6 +117,24 @@ export const ultimatePage: SitePage = {
         text: "The two editions side by side.",
         href: "/analysis/gta-6-standard-vs-ultimate",
         label: "Standard vs Ultimate",
+      },
+    },
+    {
+      heading: "The honest case against buying it now",
+      body: [
+        "Try the game first. The upgrade costs the same $20 later, and by then you'll know if you care about clothes and custom cars.",
+      ],
+      list: [
+        "You save $20 if you never want the extras.",
+        "The most useful items matter less every hour, because you earn better ones.",
+        "There's no deadline we could find on the upgrade.",
+        "If you plan to sell or give the game away, a boxed Standard copy is the only one you can hand over unopened.",
+      ],
+      cta: {
+        title: "Get good gear without paying",
+        text: "How to earn your first $10,000 in the game.",
+        href: "/gta-6-money",
+        label: "Money guide",
       },
     },
     {
@@ -92,6 +158,66 @@ export const ultimatePage: SitePage = {
         },
       ],
     },
+    {
+      heading: "Where do the items appear in the game?",
+      body: [
+        "Some vehicles are listed as being at Jason's safehouse, so they're waiting in Key Lento. The shops are places on the map, so the city ones only help once the story takes you to Vice City.",
+        "If something is missing, try these in order:",
+      ],
+      steps: [
+        {
+          title: "Check the right account",
+          text: "The edition belongs to the account that bought it.",
+        },
+        {
+          title: "Restart the game",
+          text: "New add-ons load when the game starts.",
+        },
+        {
+          title: "Check your chapter",
+          text: "City shops won't help you while the story keeps you in the Keys.",
+        },
+        {
+          title: "Update",
+          text: "Install the latest version before you contact support.",
+        },
+      ],
+    },
+    {
+      heading: "Ultimate, Vintage Pack and GTA+ are three different things",
+      table: {
+        head: ["Name", "How you pay", "What it is"],
+        rows: [
+          ["Ultimate Edition", "Once", "Vehicles, weapons, shops and styles"],
+          ["Vintage Vice City Pack", "Once, $4.99", "Retro car, clothes and weapon pattern"],
+          ["GTA+", "Every month", "Elegy, garage, discounts and travel perks"],
+        ],
+      },
+      tip: "Only GTA+ keeps charging you. Check its renewal setting, even if you got the first month free.",
+    },
+    {
+      heading: "Three quick questions to decide",
+      steps: [
+        {
+          title: "Will you change your outfit more than ten times?",
+          text: "If not, the clothing shops, salon and tattoo studio won't matter to you.",
+        },
+        {
+          title: "Do you like driving classic cars more than fast ones?",
+          text: "If yes, Ultimate is aimed at you.",
+        },
+        {
+          title: "Would you be annoyed to pay $20 later?",
+          text: "The price is the same, so waiting only costs you a few minutes.",
+        },
+      ],
+    },
+    {
+      heading: "The complaint to know about",
+      body: [
+        "One common complaint isn't about the items themselves. It's that people who paid $99.99 still don't get the GTA+ car, which needs a monthly payment. That's a fair point to know before you buy.",
+      ],
+    },
   ],
   faq: [
     {
@@ -109,6 +235,14 @@ export const ultimatePage: SitePage = {
     {
       q: "Is there a physical Ultimate Edition?",
       a: "No. Only Standard is sold in a box, and it holds a download code.",
+    },
+    {
+      q: "Is Ultimate needed for the platinum trophy?",
+      a: "Nothing on the 100% checklist asks for an Ultimate item.",
+    },
+    {
+      q: "Does Ultimate include GTA+?",
+      a: "No. GTA+ is a separate monthly subscription.",
     },
   ],
   evidence: [

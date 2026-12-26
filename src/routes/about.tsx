@@ -1,113 +1,116 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteShell } from "@/components/SiteShell";
+import { createFileRoute } from "@tanstack/react-router";
+import { TextPage } from "@/components/TextPage";
+import type { PageSection } from "@/data/pages";
 import { pageHead } from "@/lib/seo";
+
+const sections: PageSection[] = [
+  {
+    heading: "What you'll find here",
+    body: [],
+    list: [
+      "Guides for playing now: [missions](/gta-6-missions), [money](/gta-6-money), [police](/wiki/gangs/police-system) and [all the towns](/gta-6-locations).",
+      "Tools: a [100% checklist](/gta-6-100-percent) that remembers your progress and a [cheat finder](/gta-6-cheats).",
+      "Buying help: [prices](/gta-6-price), [editions](/analysis/gta-6-standard-vs-ultimate) and [consoles](/gta-6-platforms).",
+      "[News](/news) that separates facts from rumours.",
+    ],
+  },
+  {
+    heading: "How we check facts",
+    body: [
+      "We compare published sources and use the ones that agree. We look at Rockstar and Take-Two first, then console makers, then guide sites and news outlets.",
+      "When good sources disagree, we show you both answers. Our [missions guide](/gta-6-missions) is an example: it explains why some sites count 91 missions and others count 109.",
+      "We put our guides together from public sources. Unless a page says so, we haven't tested the facts in the game ourselves.",
+    ],
+  },
+  {
+    heading: "How we label information",
+    body: [],
+    table: {
+      head: ["Label", "What it means", "Example"],
+      rows: [
+        [
+          "Confirmed",
+          "Rockstar, Take-Two or a console maker said it",
+          "The November 19, 2026 release date",
+        ],
+        [
+          "Reported",
+          "A guide, news site or data firm said it",
+          "Payouts, unlocks and sales estimates",
+        ],
+        [
+          "Speculation",
+          "Nobody has confirmed it. We mark it, or leave it out",
+          "What the SixM trademark is for",
+        ],
+      ],
+    },
+  },
+  {
+    heading: "What we won't do",
+    body: [],
+    list: [
+      "Invent numbers. If a figure isn't published, we say so.",
+      "Present a rumour as news.",
+      "Host leaked footage.",
+      "Copy other sites. We write in our own words and link to our sources.",
+      "Spoil the story without a clear warning.",
+    ],
+  },
+  {
+    heading: "How we keep pages up to date",
+    body: [
+      "Each guide shows the date we last checked it. We recheck pages when Rockstar releases an update, when prices change, or when a reader tells us something is wrong.",
+      "When we fix a mistake, we change the page itself. If the mistake could have misled you, we say on the page what we got wrong.",
+    ],
+  },
+  {
+    heading: "Who makes the site",
+    body: [
+      "AllThingsGTA6 is a small fan project. We use software, including AI tools, to help with research, writing and building pages. Facts are checked against the sources listed on each page.",
+    ],
+  },
+  {
+    heading: "How the site makes money",
+    body: [
+      "The site may earn money from affiliate links. That means a shop can pay us a commission if you buy something after using our link, and you pay the same price.",
+      "Commissions don't decide what we recommend. Our advice is to buy the cheaper Standard Edition, because we think it's right for most people. Read more on the [privacy page](/privacy).",
+    ],
+  },
+  {
+    heading: "Found a mistake?",
+    body: ["Please tell us. Include the page, what's wrong and a source if you have one."],
+    cta: {
+      title: "Tell us about it",
+      text: "How to reach us, and what to include.",
+      href: "/contact",
+      label: "Contact us",
+    },
+  },
+  {
+    heading: "Not connected to Rockstar",
+    body: [
+      "This is an unofficial fan site. Rockstar Games and Take-Two Interactive haven't approved or sponsored it. Grand Theft Auto and related names are trademarks of their owners.",
+    ],
+  },
+];
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead({
       path: "/about",
-      title: "About & Editorial Standards — AllThingsGTA6",
+      title: "About AllThingsGTA6 and How We Check Facts",
       description:
-        "Who runs AllThingsGTA6, how we source and label information, and how we separate confirmed Rockstar facts from leaks and speculation.",
+        "AllThingsGTA6 is an independent GTA 6 guide site. See how we check facts, how we label them, how we handle mistakes, and how to reach us.",
       crumbs: [{ name: "About", path: "/about" }],
     }),
-  component: AboutPage,
+  component: () => (
+    <TextPage
+      eyebrow="About"
+      title="About AllThingsGTA6"
+      lede="AllThingsGTA6 is an independent, fan-run site with clear guides, tools and news for Grand Theft Auto VI. We aren't part of Rockstar Games or Take-Two, and we have no inside access."
+      updated="December 26, 2026"
+      sections={sections}
+    />
+  ),
 });
-
-function AboutPage() {
-  return (
-    <SiteShell>
-      <header className="container-page pt-12 pb-6">
-        <span className="chip chip-neon">About</span>
-        <h1 className="heading-display text-4xl md:text-6xl mt-4">
-          About &amp; Editorial Standards
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-3xl">
-          AllThingsGTA6 is an independent, fan-run resource covering Grand Theft Auto VI. We are not
-          Rockstar Games, not Take-Two Interactive, and we have no inside access. Everything here is
-          assembled from public sources — so the useful question isn't "what do we claim," it's "how
-          do we label it." This page explains that.
-        </p>
-      </header>
-
-      <div className="container-page pb-16 max-w-3xl space-y-10">
-        <section>
-          <h2 className="text-2xl font-extrabold mb-3">How we label information</h2>
-          <p className="text-muted-foreground mb-4">
-            Every claim on this site falls into one of three buckets, and we try to make which
-            bucket obvious wherever it appears:
-          </p>
-          <ul className="space-y-3">
-            <li className="surface p-4">
-              <span className="chip chip-neon mb-2 inline-block">Confirmed</span>
-              <p className="text-sm text-muted-foreground">
-                Stated by Rockstar Games or Take-Two Interactive directly — an official trailer, a
-                Newswire post, an earnings call, or first-party marketing. Example: the November 19,
-                2026 release date, the PS5 / Xbox Series X|S platforms, the Leonida / Vice City
-                setting, and Jason &amp; Lucia as the dual protagonists.
-              </p>
-            </li>
-            <li className="surface p-4">
-              <span className="chip mb-2 inline-block">Reported / leaked</span>
-              <p className="text-sm text-muted-foreground">
-                Attributed to a third party — a news outlet, a retailer listing, or the September
-                2022 development breach that Rockstar confirmed was genuine. Reported material can
-                be accurate, but it is not the same as an official confirmation, and we say so.
-              </p>
-            </li>
-            <li className="surface p-4">
-              <span className="chip mb-2 inline-block">Speculation / analysis</span>
-              <p className="text-sm text-muted-foreground">
-                Our own reasoning, community theories, and predictions. Interesting, but not fact.
-                Anything about PC system requirements, total map size, or unannounced mechanics
-                lives here until Rockstar says otherwise.
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-extrabold mb-3">What we won't do</h2>
-          <ul className="space-y-2 text-muted-foreground list-disc pl-5">
-            <li>
-              We won't invent precise-sounding numbers to look authoritative — no fabricated PC spec
-              tables, no made-up "X% of leaks were accurate" statistics that nobody actually
-              measured.
-            </li>
-            <li>
-              We won't present fan inference as a Rockstar confirmation. If a detail is a popular
-              theory rather than an official statement, we mark it as a theory.
-            </li>
-            <li>
-              We won't dress up speculation as news. Rumor and analysis pieces are labeled as such.
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-extrabold mb-3">Corrections</h2>
-          <p className="text-muted-foreground">
-            GTA 6 coverage moves fast and early information gets revised. If something here is wrong
-            or out of date, we want to fix it. Corrections are made in place, and confirmed facts
-            replace speculation as soon as Rockstar publishes them.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-extrabold mb-3">Affiliation</h2>
-          <p className="text-muted-foreground">
-            AllThingsGTA6 is an unofficial fan project. It is not affiliated with, endorsed by, or
-            sponsored by Rockstar Games, Take-Two Interactive, or any of their subsidiaries. All
-            trademarks belong to their respective owners.
-          </p>
-        </section>
-
-        <div className="pt-2">
-          <Link to="/" className="chip chip-hot">
-            ← Back to dashboard
-          </Link>
-        </div>
-      </div>
-    </SiteShell>
-  );
-}

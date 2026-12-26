@@ -47,6 +47,32 @@ export const pricePage: SitePage = {
       },
     },
     {
+      heading: "Where does Ultimate cost the most extra?",
+      body: [
+        "We worked out how much more Ultimate costs than Standard in each region. In the US it's 25%. UK buyers pay the biggest jump.",
+      ],
+      table: {
+        head: ["Region", "Ultimate costs this much more"],
+        rows: [
+          ["United Kingdom", "28.6%"],
+          ["Canada", "27.3%"],
+          ["South Korea", "25.6%"],
+          ["Japan", "25.3%"],
+          ["United States", "25%"],
+          ["Eurozone", "25%"],
+          ["India", "25%"],
+          ["Turkey", "25%"],
+          ["Taiwan", "25%"],
+          ["Czechia", "24.4%"],
+          ["Australia", "23.1%"],
+          ["Poland", "22.9%"],
+          ["Ukraine", "22.9%"],
+          ["Brazil", "22.2%"],
+        ],
+      },
+      tip: "If you're in the UK or Canada, the extras are worth slightly less for your money than in most places. In Brazil, Ukraine, Poland and Australia they're worth slightly more.",
+    },
+    {
       heading: "What each option includes",
       table: {
         head: ["Option", "US price", "What you get"],
@@ -82,6 +108,59 @@ export const pricePage: SitePage = {
       ],
     },
     {
+      heading: "Extra costs to know about",
+      body: [
+        "You can play the whole story without spending anything after the game itself. These are all optional.",
+      ],
+      table: {
+        head: ["Extra", "Price", "Do you need it?"],
+        rows: [
+          ["GTA+", "$7.99 a month", "No. It adds a car, a garage and discounts"],
+          ["Ultimate Edition Upgrade", "$20", "No. Cosmetic items, cars and shops"],
+          ["Vintage Vice City Pack", "$4.99", "No. Looks only"],
+          ["Limited-edition controller", "$84.99", "No. Any DualSense works"],
+        ],
+      },
+      after: [
+        "Digital copies bought at launch came with a free month of GTA+. It renews by itself at $7.99 unless you cancel, which is the easiest way to pay for something you didn't want.",
+      ],
+    },
+    {
+      heading: "Digital or boxed: which is better value?",
+      table: {
+        head: ["Question", "Digital", "Boxed"],
+        rows: [
+          ["What you get", "The game on your account", "A code in a box"],
+          ["Download needed", "Yes", "Yes"],
+          ["Can you resell it?", "No", "Not after the code is used"],
+          ["Good for a gift", "A store gift card is safer", "Yes"],
+          ["Ultimate available?", "Yes", "No, Standard only"],
+        ],
+      },
+      cta: {
+        title: "Which edition suits you?",
+        text: "See everything that's different.",
+        href: "/gta-6-ultimate-edition",
+        label: "What Ultimate adds",
+      },
+      after: [
+        "A boxed copy can still be cheaper if a shop discounts it. Just remember that a used box is worthless once its code has been redeemed, so never buy one second-hand.",
+      ],
+    },
+    {
+      heading: "Will GTA 6 get cheaper soon?",
+      body: [
+        "Nobody can say for certain, and we found no announced discount. The game sold about 61 million copies in its first 25 days by one estimate, so there's little pressure to cut the price.",
+        "If you want to save money, wait for a sale at a physical shop first. Shops can discount boxed stock on their own, while the PlayStation and Xbox stores follow the publisher.",
+      ],
+      cta: {
+        title: "See the sales figures",
+        text: "Official numbers and estimates, kept apart.",
+        href: "/news/gta-6-sales",
+        label: "How much it has sold",
+      },
+    },
+    {
       heading: "How to avoid paying too much",
       list: [
         "Compare the PlayStation, Xbox and Rockstar stores in your own country first.",
@@ -95,6 +174,49 @@ export const pricePage: SitePage = {
         href: "/system-requirements",
         label: "PC status",
       },
+    },
+    {
+      heading: "Is GTA 6 more expensive than other games?",
+      body: [
+        "At $79.99, it costs $10 more than the $69.99 that many big PS5 and Xbox games have charged. It isn't the first game at that price, but it's the biggest.",
+        "Cost per hour gives a different picture. The story takes 50 to 65 hours, so Standard works out at about $1.20 to $1.60 an hour. If you go for 100%, it's well under $1.",
+      ],
+      table: {
+        head: ["How you play", "Hours", "Cost per hour, Standard"],
+        rows: [
+          ["Story only", "50 to 65", "$1.23 to $1.60"],
+          ["Story and side content", "70 to 100", "$0.80 to $1.14"],
+          ["100%", "100 to 200", "$0.40 to $0.80"],
+        ],
+      },
+    },
+    {
+      heading: "Can you get a refund?",
+      body: [
+        "Digital refunds are limited, so choose your edition before you pay. PlayStation usually won't refund a game once you've started downloading or playing it. Xbox looks at each request and may refuse if you've played for long.",
+        "For a boxed copy, shops normally won't take it back once the code has been seen or used. Check the rules where you live, because some countries give you more rights.",
+      ],
+    },
+    {
+      heading: "What to check before you pay",
+      steps: [
+        {
+          title: "Your console",
+          text: "It must be a PS5 or Xbox Series X|S. Xbox One needs streaming.",
+        },
+        {
+          title: "Your free space",
+          text: "Up to 212 GB.",
+        },
+        {
+          title: "Your account's region",
+          text: "Add-ons and codes must match it.",
+        },
+        {
+          title: "Your edition",
+          text: "Choose Standard if you aren't sure.",
+        },
+      ],
     },
   ],
   faq: [
@@ -117,6 +239,10 @@ export const pricePage: SitePage = {
     {
       q: "Is there still a pre-order bonus?",
       a: "No. The free Vintage Vice City Pack ended on November 20, 2026. It's now sold separately.",
+    },
+    {
+      q: "Is the price the same digitally and in a box?",
+      a: "The list price is the same in the US. Shops can run their own discounts on boxed copies.",
     },
   ],
   evidence: [

@@ -64,6 +64,32 @@ export const boobieIke: WikiEntry = {
       },
     },
     {
+      heading: "What to do with each unlock",
+      steps: [
+        {
+          title: "After Dealer's Choice",
+          text: "Vice City street races open. There are nine, and you need 30 races of all kinds for 100%.",
+        },
+        {
+          title: "After Boobie Time",
+          text: "Do Yasmani's jewelry jobs. They open jewelry stores and give you the best buyer for jewels and marked bills.",
+        },
+        {
+          title: "After Bricked Up",
+          text: "Keep switching between Boobie's and Raul's jobs. They overlap in this chapter.",
+        },
+      ],
+      cta: {
+        title: "Who pays the most?",
+        text: "Compare every buyer for drugs, jewels and marked bills.",
+        href: "/wiki/gangs/main-gangs-overview",
+        label: "Compare the fences",
+      },
+      after: [
+        "Order matters here. If you rob a jewelry store without a good fence, you sell for much less. Get Yasmani first.",
+      ],
+    },
+    {
       heading: "The apartment laptop and the free car",
       steps: [
         {
@@ -86,6 +112,50 @@ export const boobieIke: WikiEntry = {
       tip: "Do this during Chapter 3. The apartment is closed once Chapter 4 starts.",
     },
     {
+      heading: "Is the free car worth the trip?",
+      body: [
+        "Yes, because it costs nothing and it's yours early in Chapter 3. It won't beat the fastest cars in the game, though. If speed is all you want, a stolen supercar will do more.",
+        "Before you leave the apartment for good, do these three things:",
+      ],
+      list: [
+        "Read the laptop and open the garage in La Perle.",
+        "Move any car you care about to a garage you own.",
+        "Take anything useful from the wardrobe. You can't get back in after Chapter 4 starts.",
+      ],
+    },
+    {
+      heading: "What's inside the Jack of Hearts?",
+      body: [
+        "It's a strip club at the front and a business at the back. The recording studio for Only Raw Records is in the back rooms, so you'll see Dre'Quan and the Real Dimez there as well as Boobie.",
+        "The club stays locked in free roam until the story reaches it. If you find the door shut, you haven't missed anything.",
+      ],
+    },
+    {
+      heading: "Boobie, Dre'Quan and Raul: who gives what?",
+      body: [
+        "Chapter 3 gives you work from three people at the same time. This is what each one is good for.",
+      ],
+      table: {
+        head: ["Boss", "Type of work", "Best unlock"],
+        rows: [
+          ["Boobie Ike", "Deals and deliveries", "Yasmani, through Boobie Time"],
+          [
+            "Dre'Quan Priest",
+            "Jobs for the record label",
+            "A free race bike in Chapter 4, after Photo/Shoot",
+          ],
+          ["Raul Bautista", "Robberies", "The Dye Pack Jammer and small banks"],
+        ],
+      },
+      tip: "Dre'Quan's bike is KD's SFB 1000, a version of the fastest motorcycle type in the game. It's behind the Pay 'n' Spray in La Perle, a few days after Photo/Shoot.",
+      cta: {
+        title: "Compare it with other bikes",
+        text: "Speed, acceleration and off-road ratings.",
+        href: "/gta-6-vehicles",
+        label: "Fastest bikes",
+      },
+    },
+    {
       heading: "Who Boobie is connected to",
       table: {
         head: ["Person", "Link"],
@@ -101,6 +171,43 @@ export const boobieIke: WikiEntry = {
         href: "/gta-6-characters",
         label: "Full cast list",
       },
+    },
+    {
+      heading: "What we know about Boobie's past",
+      body: [
+        "Rockstar's own profile says Boobie is a local legend in Vice City who turned time on the streets into a legal business empire. He speaks English and Creole in the game, which fits a city built on Miami, where Haitian culture is a big part of life.",
+        "His money comes from property and the club, and the record label is his newest bet. That's why so many of his jobs lead back to Dre'Quan and the studio.",
+      ],
+    },
+    {
+      heading: "Common questions players get wrong",
+      list: [
+        "Boobie doesn't sell cars or guns. He gives you work and a place to stay.",
+        "The apartment isn't yours. It goes when Chapter 4 starts.",
+        "You don't need to find the laptop password in the game first. Guides give the same one, so you can type it straight away.",
+        "You can't join or run the label. Only Raw Records is part of the story.",
+      ],
+    },
+    {
+      heading: "Boobie Ike's Vice City, on the map",
+      table: {
+        head: ["Place", "District", "Why go"],
+        rows: [
+          ["Jack of Hearts", "Crosstown", "Boobie's club and the recording studio"],
+          ["Your apartment", "Bayside", "Beds, wardrobe and the laptop"],
+          ["The free car's garage", "La Perle", "Use the code from the laptop"],
+          ["Yasmani's fence", "Little Cuba", "Best price for jewelry and marked bills"],
+          ["Tyrone's fence", "La Perle", "Best price for drugs"],
+        ],
+      },
+      tip: "The garage, Tyrone and Dre'Quan's bike are all in La Perle. Plan them into one trip.",
+    },
+    {
+      heading: "Who is Mike Forbs?",
+      body: [
+        "Mike Forbs plays Boobie. Before the credits came out, many pages named Kia Shine, a rapper from Memphis. That claim was going around before Rockstar published the credits.",
+        "It's a good example of why cast lists written before November 19, 2026 shouldn't be trusted.",
+      ],
     },
   ],
   faq: [
@@ -119,6 +226,10 @@ export const boobieIke: WikiEntry = {
     {
       q: "Can you buy the Jack of Hearts?",
       a: "No. Garages are the only property you can buy.",
+    },
+    {
+      q: "What is the password for Boobie's laptop?",
+      a: "Muffins-Queen-15. Use it in the Bayside apartment before Chapter 4.",
     },
   ],
   sources: [

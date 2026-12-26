@@ -134,6 +134,81 @@ export const activitiesPage: SitePage = {
       ],
     },
     {
+      heading: "How to play the ones with controls worth knowing",
+      table: {
+        head: ["Activity", "PS5", "Xbox", "Tip"],
+        rows: [
+          [
+            "Pool",
+            "Hold L2 to aim, Triangle to adjust the cue",
+            "Hold LT to aim, Y to adjust the cue",
+            "A win pays about $10, so play for the checklist, not the cash",
+          ],
+          [
+            "Basketball",
+            "Hold L2 to aim, hold R2, then let go when the two rings overlap",
+            "Hold LT, hold RT, then let go when the rings overlap",
+            "Extra baskets at the same hoop don't count again",
+          ],
+          [
+            "Bang For Your Buck",
+            "Shoot bucks and leave the does",
+            "Same",
+            "Time costs money too, so don't wait for a perfect shot",
+          ],
+        ],
+      },
+    },
+    {
+      heading: "Which activities train your character?",
+      body: [
+        "Jason and Lucia both change with use. If you only have time for one type of training, Focus helps the most in fights and chases.",
+      ],
+      table: {
+        head: ["Stat", "How to train it"],
+        rows: [
+          ["Focus", "Shooting ranges, pool, putting and fishing"],
+          ["Cardio", "Treadmill, exercise bike or punching bag"],
+          ["Strength", "Free weights, including the set at Jason's house"],
+        ],
+      },
+      tip: "Shooting ranges do two jobs at once. They raise Focus, and the gold medals count toward 100%.",
+    },
+    {
+      heading: "A good order for each chapter",
+      steps: [
+        {
+          title: "Chapter 1: stay around the Keys",
+          text: "Fish from Jason's dock, use the weights, play pool at the Rusty Anchor and start Kenton's dives. Do the balcony meditation before you leave.",
+        },
+        {
+          title: "Chapter 2: add the paid work",
+          text: "Run the demolition derbies, race at Gellhorn Raceway and open Bret's hunting jobs as Jason. This is also when Rodgers Ranch is close to your base.",
+        },
+        {
+          title: "Chapter 3: use the city",
+          text: "Open the street races, then do Griffin's range and Zotico's pool table. They're both in Balsero.",
+        },
+        {
+          title: "After the story: clear the sets",
+          text: "Finish hoops, stunts and drone trials one county at a time. They're spread out, so mixing them saves the most driving.",
+        },
+      ],
+      cta: {
+        title: "Know the towns first",
+        text: "See which county each place is in before you plan a route.",
+        href: "/gta-6-locations",
+        label: "Browse the towns",
+      },
+    },
+    {
+      heading: "How the numbers add up",
+      body: [
+        "If you do only what 100% asks for, that's 30 races, 90 hoops, 300 stunts and 42 drone trials. You can leave out 10 races, 10 hoops and 97 stunts, so skip the ones that annoy you.",
+        "The sets with no slack are the shooting range golds, the drone trials, the video games and Bret's decks. Start those earlier.",
+      ],
+    },
+    {
       heading: "One activity you can miss",
       body: [
         "The first meditation, on the balcony at Jason's house, is only there in Chapter 1. You can still reach 100% without it, because you need 15 of 18.",
@@ -145,6 +220,16 @@ export const activitiesPage: SitePage = {
         href: "/gta-6-missions",
         label: "Points of no return",
       },
+    },
+    {
+      heading: "Mistakes that waste your time",
+      list: [
+        "Fishing for money. Fish can't be sold.",
+        "Playing full golf for 100%. Only mini golf counts.",
+        "Shooting the same hoop twice. It only counts once.",
+        "Buying a gym membership for each lead. It's shared.",
+        "Leaving all 42 drone trials to the end. Do a few in every county.",
+      ],
     },
   ],
   faq: [

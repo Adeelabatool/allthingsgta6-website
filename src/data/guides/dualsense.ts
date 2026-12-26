@@ -74,6 +74,38 @@ export const dualsense: NewsItem = {
       ],
     },
     {
+      heading: "Is a reseller price ever worth paying?",
+      body: [
+        "We wouldn't. The controller works the same as a standard DualSense, and small restocks were still happening in the week we checked. This is what the mark-up really means:",
+      ],
+      table: {
+        head: ["If you pay", "You're paying this much for the design"],
+        rows: [
+          ["$84.99", "About $10 more than many standard DualSense colours"],
+          ["$120", "$35 over the real price"],
+          ["$150", "$65 over, close to the cost of the game"],
+          ["$200", "$115 over, more than a second controller"],
+        ],
+      },
+      tip: "If you buy from a reseller anyway, use a site that lets you return it. Fake and used controllers are common when something sells out.",
+    },
+    {
+      heading: "What features does it use in GTA 6?",
+      body: [
+        "The PlayStation Store lists vibration and trigger effects for GTA 6. These come from the DualSense itself, so the black, white and standard controllers all feel the same.",
+      ],
+      table: {
+        head: ["Feature", "Standard DualSense", "GTA 6 edition"],
+        rows: [
+          ["Vibration", "Yes", "Yes"],
+          ["Trigger effects", "Yes", "Yes"],
+          ["Works with PS5 Pro", "Yes", "Yes"],
+          ["GTA 6 design", "No", "Yes"],
+          ["Extra battery or back buttons", "No", "No"],
+        ],
+      },
+    },
+    {
       heading: "Do you need this controller for GTA 6?",
       body: [
         "No. The game supports vibration and adaptive triggers on any PS5 DualSense controller. The limited edition only changes the look.",
@@ -87,6 +119,46 @@ export const dualsense: NewsItem = {
       },
     },
     {
+      heading: "How to check that yours is real",
+      steps: [
+        {
+          title: "Check the seller",
+          text: "PlayStation Direct and big shops are the safe choices.",
+        },
+        {
+          title: "Check the box",
+          text: "It should have Sony's branding and the limited-edition name.",
+        },
+        {
+          title: "Check the finish",
+          text: "The colour should shift as you turn it, and the palm trees should be moulded in, not printed on.",
+        },
+        {
+          title: "Connect it",
+          text: "A real one pairs with the PS5 like any DualSense and asks for updates from Sony.",
+        },
+      ],
+    },
+    {
+      heading: "Does the controller make a good gift?",
+      body: [
+        "Yes, for someone who already has a PS5 and the game. It's a safer present than the game itself, because there's no edition or region to get wrong.",
+        "If you can't find one in time, a standard DualSense and a PlayStation gift card cost about the same and will be used just as much.",
+      ],
+      list: [
+        "Has a PS5 but not the game: buy the Standard Edition box.",
+        "Has the game but one controller: buy any DualSense.",
+        "Collects limited editions: look for the white one, which restocks more often.",
+        "Plays on Xbox: this controller won't work with their console.",
+      ],
+    },
+    {
+      heading: "Looking after a limited-edition controller",
+      body: [
+        "Colour-shifting finishes can wear where your hands rest. Wipe it with a soft dry cloth, keep it out of direct sun and store it on a stand. If you bought it to collect, keep the box, which matters a lot for resale value.",
+      ],
+    },
+    {
       heading: "Is there an Xbox version?",
       body: ["These two are Sony controllers for PS5. We haven't confirmed an official Xbox one."],
       cta: {
@@ -95,6 +167,42 @@ export const dualsense: NewsItem = {
         href: "/gta-6-platforms",
         label: "Compare consoles",
       },
+    },
+    {
+      heading: "Black or white: which should you buy?",
+      table: {
+        head: ["You want", "Pick"],
+        rows: [
+          ["The easiest one to find", "White"],
+          ["The rarer one", "Black, in the US"],
+          ["A match for a white PS5", "White"],
+          ["Something that hides dirt", "Black"],
+        ],
+      },
+      after: [
+        "If you only care about owning one, set alerts for the white one. In the US, black is only sold by PlayStation Direct, so you have one shop to watch instead of several.",
+      ],
+    },
+    {
+      heading: "Restock timeline: what we've seen",
+      table: {
+        head: ["When", "What happened"],
+        rows: [
+          ["September 3, 2026", "Sony shows both controllers for the first time"],
+          ["November 19", "They go on sale with the game, and sell out widely"],
+          ["December 10", "One Target store sells out of a restock in 15 minutes"],
+          ["Late December", "Small restocks in Target shops and online"],
+        ],
+      },
+      after: [
+        "Restocks have been small and local. Most were in single shops, not across the whole country, so your nearest store may have some when the website says no.",
+      ],
+    },
+    {
+      heading: "Can you use it on PC?",
+      body: [
+        "Yes, in the same way as any DualSense. It connects by USB cable or Bluetooth, and many PC games support it. GTA 6 itself isn't on PC, so you'd be using it for other games.",
+      ],
     },
   ],
   faq: [
@@ -113,6 +221,22 @@ export const dualsense: NewsItem = {
     {
       q: "Will Sony make more?",
       a: "Sony describes them as limited and hasn't said how many were made.",
+    },
+    {
+      q: "Can you use this controller on Xbox?",
+      a: "No. It's made for PS5.",
+    },
+    {
+      q: "Is the black one sold outside PlayStation Direct?",
+      a: "Not in the US. Shops in other countries may differ.",
+    },
+    {
+      q: "Does it have better battery life?",
+      a: "No. It's a standard DualSense inside, so expect the same.",
+    },
+    {
+      q: "When did the controllers come out?",
+      a: "November 19, 2026, the same day as the game.",
     },
   ],
   evidence: [

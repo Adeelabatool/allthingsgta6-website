@@ -138,13 +138,61 @@ export const soundtrack: NewsItem = {
       table: {
         head: ["Feature", "The Album", "Original Score"],
         rows: [
-          ["Music", "34 songs by many artists", "30 tracks by Justice"],
+          [
+            "Music",
+            "34 songs by many artists",
+            "30 main tracks by Justice, or 51 in the digital version",
+          ],
           ["Release", "November 19, 2026", "December 11, 2026"],
           ["Formats", "Streaming, vinyl and CD", "Streaming, CD and vinyl"],
         ],
       },
       body: [
         "Two Justice songs are on the album as well as in the score: Starting From Zero and Flower in a Hurricane.",
+      ],
+    },
+    {
+      heading: "The Album has a longer version too",
+      body: [
+        "A Deluxe Edition with 23 more tracks came out on November 23, 2026, four days after the main album. If a song you heard in the game isn't in the list of 34, look there next.",
+        "Travis Scott has also released a music video with Lucia's actor, Manni L. Perez, for one of his songs from the album.",
+      ],
+    },
+    {
+      heading: "Which station should you try first?",
+      table: {
+        head: ["You like", "Try"],
+        rows: [
+          ["Pop hits", "Flash FM"],
+          ["1980s Miami", "Vice City FM or Emotion 98.3"],
+          ["New rap", "Vice City Rap Radio"],
+          ["Classic Southern rap", "Dirty South Classics"],
+          ["Reggaeton and Latin pop", "Cocoteo FM"],
+          ["Salsa", "Radio La Ola"],
+          ["Metal", "The Chamber 106.6"],
+          ["Quiet night drives", "Leonida Jazz Radio or Symphony FM"],
+        ],
+      },
+    },
+    {
+      heading: "How to find a song you heard in the game",
+      steps: [
+        {
+          title: "Note the station",
+          text: "The radio wheel shows the station name.",
+        },
+        {
+          title: "Check the table on this page",
+          text: "It covers all 34 album songs.",
+        },
+        {
+          title: "Think about where you heard it",
+          text: "If it played during a mission and not on the radio, it's probably from Justice's score.",
+        },
+        {
+          title: "Search the station name",
+          text: "Fans share full station playlists on the main music apps.",
+        },
       ],
     },
     {

@@ -48,7 +48,7 @@ export function NewsTicker() {
     return (
       <TickerBar>
         <Link
-          to="/gta-6-news"
+          to="/news"
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           Latest GTA 6 News →

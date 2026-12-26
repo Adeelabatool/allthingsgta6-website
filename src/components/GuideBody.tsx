@@ -18,6 +18,7 @@ export function readMinutes(sections: PageSection[], faq: Faq[] = [], intro: str
     ...sections.flatMap((s) => [
       s.heading,
       ...(s.body ?? []),
+      ...(s.after ?? []),
       ...(s.list ?? []),
       ...(s.steps ?? []).flatMap((x) => [x.title, x.text]),
       s.tip ?? "",
@@ -135,6 +136,11 @@ function GuideSection({ section }: { section: PageSection }) {
         </ol>
       ) : null}
       {section.table ? <GuideTable table={section.table} /> : null}
+      {section.after?.map((p) => (
+        <p key={p} className="mt-3 text-foreground/90 leading-relaxed">
+          <InlineText text={p} />
+        </p>
+      ))}
       {section.widget === "cheats" ? <CheatFinder /> : null}
       {section.widget === "completion" ? <CompletionTracker /> : null}
       {section.tip ? (

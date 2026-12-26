@@ -69,6 +69,39 @@ export const systemRequirementsPage: SitePage = {
       },
     },
     {
+      heading: "What about the SixM trademark?",
+      body: [
+        "In December 2026, Take-Two applied to trademark the name SixM. FiveM is a platform for custom GTA 5 servers on PC, so many sites took this as a sign that a PC version is close.",
+        "It's a clue, not proof. The filings don't mention GTA 6 or PC, and the applications haven't been approved yet.",
+      ],
+      cta: {
+        title: "What SixM really tells us",
+        text: "The filings, the FiveM link and the open questions.",
+        href: "/news/sixm-trademark-gta-6-online",
+        label: "Read the story",
+      },
+    },
+    {
+      heading: "PC rumours, checked",
+      table: {
+        head: ["Rumour", "What we found"],
+        rows: [
+          ["It comes out in early 2027", "Reported, but not confirmed by Rockstar"],
+          [
+            "Hidden Steam entries prove it",
+            "Blank test entries were linked to Rockstar North. They don't name GTA 6",
+          ],
+          ["The requirements have leaked", "No. Every list we've seen is an estimate"],
+          ["You can download a PC beta", "Fake"],
+          [
+            "Cloud gaming brings it to PC",
+            "Not at launch. An Xbox executive said it wouldn't be streamed to PC",
+          ],
+        ],
+      },
+      tip: "A useful test for any PC rumour: does it link to Rockstar or Take-Two? If not, it's a guess, whoever is repeating it.",
+    },
+    {
       heading: "What the console version tells us",
       list: [
         "Storage: up to 212 GB on console, so expect a large PC download.",
@@ -77,6 +110,45 @@ export const systemRequirementsPage: SitePage = {
         "Resolution: 1440p upscaled on PS5 and Series X, and 720p upscaled on Series S.",
       ],
       tip: "Don't buy PC parts for GTA 6 yet. Better or cheaper hardware may be out by the time requirements exist.",
+    },
+    {
+      heading: "Should you upgrade your PC now?",
+      table: {
+        head: ["Your situation", "What we'd do"],
+        rows: [
+          ["Your PC plays current games well", "Nothing. Wait for real requirements"],
+          ["You need a new PC anyway", "Buy for the games you play today"],
+          ["You have an old hard drive", "A fast SSD helps every game, so it's the safest upgrade"],
+          ["You only want a PC for GTA 6", "Wait. You could wait a year or more"],
+        ],
+      },
+      after: [
+        "We can say a few safe things. The console version needs an SSD and over 200 GB, so storage is a sensible thing to plan for. It also runs at 30 fps on every console, so high frame rates on PC will probably need strong hardware.",
+      ],
+    },
+    {
+      heading: "What would make a PC version official?",
+      steps: [
+        {
+          title: "A Rockstar Newswire post",
+          text: "This is where Rockstar announces releases.",
+        },
+        {
+          title: "A store page linked from Rockstar's site",
+          text: "On the Rockstar store, Steam or Epic.",
+        },
+        {
+          title: "Published requirements",
+          text: "Rockstar gave exact minimum and recommended parts for both GTA 5 and Red Dead Redemption 2.",
+        },
+        {
+          title: "A pre-load date",
+          text: "This is usually the last step before launch.",
+        },
+      ],
+      after: [
+        'None of these had happened when we last checked. We\'ll replace the "not announced" lines on this page with real numbers if they do.',
+      ],
     },
     {
       heading: "How to spot a fake GTA 6 PC download",
@@ -92,6 +164,46 @@ export const systemRequirementsPage: SitePage = {
         href: "/gta-6-platforms",
         label: "Compare platforms",
       },
+    },
+    {
+      heading: "What GTA 5 and Red Dead 2 asked for on PC",
+      body: [
+        "These are the official minimum parts for Rockstar's last two PC games. They aren't a forecast for GTA 6, but they show how much each game asked for on its release day.",
+      ],
+      table: {
+        head: ["Game", "Memory", "Graphics card", "Storage"],
+        rows: [
+          ["GTA 5 (2015)", "4 GB", "GeForce 9800 GT 1 GB", "72 GB"],
+          ["Red Dead Redemption 2 (2019)", "8 GB", "GeForce GTX 770 2 GB", "150 GB"],
+        ],
+      },
+      after: [
+        "Both used parts that were several years old at the time. Rockstar has tended to support older PCs at low settings, which is a reason not to panic.",
+      ],
+    },
+    {
+      heading: "Can you play GTA 6 on a PC today?",
+      body: [
+        "Only by streaming from a console you own. Sony and Microsoft both have apps that show your console's screen on a PC.",
+      ],
+      list: [
+        "You need a PS5 or Xbox Series console with GTA 6 installed.",
+        "The console must be on, or in rest mode with remote play allowed.",
+        "The picture depends on your home network, so use a cable if you can.",
+        "It won't add a higher frame rate or PC mods.",
+      ],
+      cta: {
+        title: "Pick the right console",
+        text: "A quick guide to all four.",
+        href: "/gta-6-platforms",
+        label: "Compare consoles",
+      },
+    },
+    {
+      heading: "Will GTA 6 have mods on PC?",
+      body: [
+        "Nobody knows, because the PC version isn't announced. Rockstar bought the team behind FiveM in 2023, so it's more open to some kinds of mods than it used to be. In December 2026, though, Take-Two was also reported to be acting against an unofficial multiplayer project.",
+      ],
     },
   ],
   faq: [
