@@ -66,6 +66,12 @@ export const lucia: WikiEntry = {
     },
     {
       heading: "Why was Lucia in jail?",
+      cta: {
+        title: "What about Jason?",
+        text: "His age, his height and the truth about the undercover cop theory.",
+        href: "/wiki/characters/jason",
+        label: "Read Jason's profile",
+      },
       body: [
         "Before launch, Rockstar only said that fighting for her family put her in prison. The game fills in the rest: the prologue shows a robbery at a payday loan store, a rooftop chase and her arrest.",
         'She got out early. Rockstar\'s bio calls it "sheer luck", and guides that cover the scene say it was overcrowding and good behaviour. She is on parole and wears an ankle monitor when the story begins.',
@@ -99,6 +105,12 @@ export const lucia: WikiEntry = {
     },
     {
       heading: "Playing as Lucia",
+      cta: {
+        title: "When can you play as her freely?",
+        text: "See what each chapter unlocks and where the story takes you.",
+        href: "/gta-6-missions",
+        label: "See the chapters",
+      },
       table: {
         head: ["Question", "Answer"],
         rows: [

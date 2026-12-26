@@ -10,13 +10,16 @@ const primaryNav = [
 ];
 
 const pillarNav = [
-  { to: "/gta-6-news", label: "News Hub" },
-  { to: "/gta-6-release-date", label: "Release Date" },
+  { to: "/gta-6-missions", label: "Missions" },
+  { to: "/gta-6-money", label: "Money" },
+  { to: "/wiki/gangs/police-system", label: "Police" },
   { to: "/gta-6-map", label: "Map" },
-  { to: "/gta-6-characters", label: "Characters" },
-  { to: "/wiki/gangs/police-system", label: "Police & Heat" },
+  { to: "/gta-6-cheats", label: "Cheats" },
   { to: "/gta-6-vehicles", label: "Vehicles" },
   { to: "/gta-6-weapons", label: "Weapons" },
+  { to: "/gta-6-characters", label: "Characters" },
+  { to: "/gta-6-100-percent", label: "100%" },
+  { to: "/gta-6-release-date", label: "Release Date" },
 ];
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -43,14 +46,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Link to="/tools/countdown" className="hidden sm:inline-flex chip chip-hot">
-            ⏳ Countdown
+          <Link to="/gta-6-100-percent" className="hidden sm:inline-flex chip chip-hot">
+            100% Checklist
           </Link>
         </div>
         <div className="border-t border-border/40 bg-background/60">
           <div className="container-page flex items-center gap-2 overflow-x-auto py-2 text-xs">
             <span className="text-muted-foreground font-semibold tracking-wider uppercase mr-2">
-              Hubs
+              Guides
             </span>
             {pillarNav.map((p) => (
               <Link

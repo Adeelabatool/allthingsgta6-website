@@ -8,9 +8,9 @@ export const Route = createFileRoute("/gta-6-news")({
   head: () =>
     pageHead({
       path: "/gta-6-news",
-      title: "GTA 6 News Hub, All Updates, Leaks & Trailers",
+      title: "GTA 6 News: Updates, Trailers and Announcements",
       description:
-        "The complete GTA 6 news hub: Rockstar updates, leaks, trailer news, release updates, and analysis, all in one place.",
+        "The complete GTA 6 news hub: Rockstar updates, trailer news, release updates, and analysis, all in one place.",
       crumbs: [{ name: "GTA 6 News", path: "/gta-6-news" }],
     }),
   component: () => (
@@ -18,8 +18,8 @@ export const Route = createFileRoute("/gta-6-news")({
       eyebrow="GTA 6 Hub"
       title="Everything GTA 6 News"
       relaxedTitle
-      lede="Every confirmed update, every leak, every trailer reaction, structured and cross-linked to our wiki and analysis layers."
-      intro="Stay up to date with the latest GTA 6 news, announcements, gameplay developments, and important updates surrounding Rockstar Games' Grand Theft Auto VI. This page brings together notable developments in one place, covering everything from trailers and release information to characters, vehicles, map details, and major changes reported during the game's development. We focus on meaningful updates rather than repeating headlines, while clearly distinguishing confirmed information from rumors and unverified reports so you can understand what is known and what is still speculation. Most recently, Rockstar has announced Grand Theft Auto VI: The Album, a 34-track record arriving November 19, 2026, and has said more details about the game's dynamic score and the next evolution of in-game radio are still to come."
+      lede="Every confirmed update, every trailer and every release detail, with links to our guides."
+      intro="Stay up to date with the latest GTA 6 news, announcements, gameplay developments, and important updates surrounding Rockstar Games' Grand Theft Auto VI. This page brings together notable developments in one place, covering everything from trailers and release information to characters, vehicles, map details, and major changes reported during the game's development. We focus on meaningful updates rather than repeating headlines, while clearly distinguishing confirmed information from rumors and unverified reports so you can understand what is known and what is still speculation. GTA 6 launched on November 19, 2026 for PS5 and Xbox Series X|S."
       sections={[
         {
           title: "Latest News",
@@ -45,11 +45,6 @@ export const Route = createFileRoute("/gta-6-news")({
               href: "/news/category/rockstar-updates",
               label: "Rockstar Updates",
               desc: "Official Rockstar Newswire coverage.",
-            },
-            {
-              href: "/news/category/leaks",
-              label: "Leaks",
-              desc: "Verified and unverified leak analysis.",
             },
             {
               href: "/news/category/trailer-news",

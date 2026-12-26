@@ -16,7 +16,7 @@
  * (src/lib/publishing.ts), and the sitemap moves when the routes move.
  */
 import { publicAnalyses } from "@/data/analysis";
-import { newsCategories, publicNews } from "@/data/news";
+import { publicNews } from "@/data/news";
 import { publicPages } from "@/data/pages";
 import { publicWiki } from "@/data/wiki";
 
@@ -42,7 +42,6 @@ const STATIC_PAGES: [path: string, changefreq: string, priority: string][] = [
   ["/wiki", "weekly", "0.7"],
   ["/tools", "monthly", "0.6"],
   ["/tools/countdown", "monthly", "0.6"],
-  ["/tools/hype-calculator", "monthly", "0.5"],
   ["/about", "monthly", "0.5"],
 ];
 
@@ -88,11 +87,8 @@ export function sitemapUrls(now: Date = new Date()): SitemapUrl[] {
       changefreq,
       priority,
     })),
-    ...newsCategories.map((c) => ({
-      loc: `/news/category/${c.slug}`,
-      changefreq: "daily",
-      priority: "0.6",
-    })),
+    // News category pages are left out on purpose: they are short link lists,
+    // marked noindex, and exist for readers rather than for search.
     // The long-form guide and entity pages. Previously computed and then
     // dropped on the floor, which is the defect this line repairs.
     ...publicPages(now)

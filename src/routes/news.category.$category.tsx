@@ -10,18 +10,20 @@ export const Route = createFileRoute("/news/category/$category")({
     if (!meta) throw notFound();
     return { items, meta };
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? pageHead({
-          path: `/news/category/${loaderData.meta.slug}`,
-          title: `${loaderData.meta.label} — GTA 6 News`,
-          description: `Latest GTA 6 ${loaderData.meta.label.toLowerCase()} news, analysis, and updates.`,
-          crumbs: [
-            SECTION_CRUMBS.news,
-            { name: loaderData.meta.label, path: `/news/category/${loaderData.meta.slug}` },
-          ],
-        })
-      : { meta: [], links: [] },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [], links: [] };
+    const head = pageHead({
+      path: `/news/category/${loaderData.meta.slug}`,
+      title: `${loaderData.meta.label} — GTA 6 News`,
+      description: `Latest GTA 6 ${loaderData.meta.label.toLowerCase()} news, analysis, and updates.`,
+      crumbs: [
+        SECTION_CRUMBS.news,
+        { name: loaderData.meta.label, path: `/news/category/${loaderData.meta.slug}` },
+      ],
+    });
+    // Thin link lists: useful to readers, not to search results.
+    return { ...head, meta: [...head.meta, { name: "robots", content: "noindex, follow" }] };
+  },
   component: NewsCategoryPage,
 });
 

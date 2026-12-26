@@ -1,3 +1,11 @@
+import { weaponsPage } from "@/data/guides/weapons";
+import { vehiclesPage } from "@/data/guides/vehicles";
+import { locationsPage } from "@/data/guides/locations";
+import { gameplayPage } from "@/data/guides/gameplay";
+import { missionsPage } from "@/data/guides/missions";
+import { moneyPage } from "@/data/guides/money";
+import { cheatsPage } from "@/data/guides/cheats-page";
+import { completionPage } from "@/data/guides/completion-page";
 import { charactersPage } from "@/data/guides/characters";
 import { mapPage } from "@/data/guides/map";
 import type { EvidenceRow } from "@/lib/evidence";
@@ -38,6 +46,24 @@ export interface PageSection {
   table?: { head: string[]; rows: string[][] };
   /** Illustrates this section specifically. */
   image?: ArticleImage;
+  /** Bulleted points, for items that are read as a list rather than as prose. */
+  list?: string[];
+  /** Numbered steps, for things done in order. */
+  steps?: { title: string; text: string }[];
+  /** One short piece of advice, set apart. */
+  tip?: string;
+  /** The next action after this section. */
+  cta?: GuideCta;
+  /** An interactive block rendered after the table. */
+  widget?: "cheats" | "completion";
+}
+
+/** A call to action: a reason, then one internal link. */
+export interface GuideCta {
+  title: string;
+  text: string;
+  href: string;
+  label: string;
 }
 
 export interface Faq {
@@ -161,12 +187,6 @@ export const pages: SitePage[] = [
           "GTA 6 is now out. Locations, rewards and unlock requirements will be added here once they are verified in the game.",
         ],
       },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
     ],
     evidence: [
       {
@@ -227,551 +247,8 @@ export const pages: SitePage[] = [
     ],
   },
   charactersPage,
-  {
-    path: "/gta-6-gameplay",
-    status: "scheduled",
-    publishAt: "2026-09-21T13:00:00Z",
-    title: "GTA 6 Gameplay: Everything Rockstar Has Officially Shown",
-    seoTitle: "GTA 6 Gameplay: Everything Rockstar Has Officially Shown",
-    metaDescription:
-      "A fact-checked guide to GTA 6 gameplay shown by Rockstar, including driving, combat, character switching, police chases, activities and exploration.",
-    primaryKeyword: "GTA 6 gameplay",
-    intro: [
-      "For years, “GTA 6 gameplay” searches returned a mixture of leaks, recreations and speculation. That changed with Rockstar's August 27 [Extended Look](/gta-6-trailers).",
-      "We can now discuss GTA 6 using nearly 27 minutes of official in-game footage captured from the PS5 version.",
-    ],
-    sections: [
-      {
-        heading: "Core gameplay shown so far",
-        body: [
-          "Driving: Cars remain central to the GTA loop, but Leonida adds a wider mix of environments: dense Vice City streets, highways, island roads and rural/wetland routes.",
-          "Character switching: Jason and Lucia can both be controlled, and the Extended Look visibly moves between them.",
-          "Rockstar has not yet explained every rule governing when switching is available.",
-          "Gunplay: The footage shows cover-based and open combat, close-range encounters and multiple firearms.",
-          "Animations and weapon handling appear more deliberate than GTA V, although exact mechanical stats are not public.",
-          "Police chases: Wanted-level encounters remain a major part of the game. The new footage includes police vehicles, pursuits and armed escalation.",
-          "Rockstar has not published a full explanation of how detection and escalation work.",
-          "Robberies and criminal jobs: The story premise itself begins with an easy score going wrong. The Extended Look also contains robbery-style situations and criminal planning.",
-          "Robberies are clearly central to the story, but Rockstar has not documented a complete “dynamic robbery system.”",
-          "Activities: Rockstar shows basketball, exercise, racing, water activities and other downtime.",
-          "See [GTA 6 activities and minigames](/gta-6-activities) for a status-by-status list.",
-          "Exploration and interiors: The showcase moves through apartments, nightlife spaces, stores and other interiors.",
-          "This supports a denser interactive world but does not validate the “70% of buildings are enterable” style of viral claim.",
-        ],
-      },
-      {
-        heading: "World simulation",
-        body: [
-          "Perhaps the strongest impression from the footage is how much is happening around the player: pedestrians, traffic, social behavior, lighting, weather and environmental detail all work together.",
-          "Rockstar appears to be using simulation density as a major generational step over GTA V.",
-        ],
-      },
-      {
-        heading: "What remains unknown",
-        body: [
-          "Rockstar has not fully documented the mission list, economy, property ownership, skill trees, inventory limits, wanted-level mechanics, mission replay, difficulty options, fast travel, performance modes, [online integration](/gta-6-online), [PC support](/system-requirements), progression or the exact map boundary.",
-        ],
-      },
-      {
-        heading: "Bottom line",
-        body: [
-          "The real GTA 6 gameplay picture is finally clearer: this is still an open-world crime game built around driving, shooting and exploration, but Rockstar is making the surrounding world significantly richer and more reactive.",
-        ],
-      },
-      {
-        heading: "The gameplay feature matrix",
-        body: [
-          "The August Extended Look finally gives GTA VI enough official in-game footage to describe gameplay as a set of systems rather than a run of trailer moments. Those systems are protagonists, movement, driving, combat, crime planning, wanted response, world interaction, activities, customization, economy and exploration.",
-        ],
-      },
-      {
-        heading: "Two-protagonist play",
-        body: [
-          "Jason and Lucia are the core playable pair. Official footage shows them together and apart, participating in robberies and daily life. Contemporary breakdowns identify switching behavior, but Rockstar has not yet published a complete ruleset for free-roam switching or mission restrictions.",
-          "In short: two playable protagonists are confirmed, but the full switching system has not been formally documented.",
-        ],
-      },
-      {
-        heading: "Crime planning and robbery flow",
-        body: [
-          "The Extended Look spends meaningful time on robberies, escape driving and police pursuit. That suggests the crime loop involves more than arriving at a marker and shooting. PC Gamer highlights descriptions, tactical choices and crime-related UI observations.",
-          "Not every robbery shown should be read as a GTA Online-style “heist system” with setup boards unless Rockstar shows that structure.",
-        ],
-      },
-      {
-        heading: "Combat and inventory",
-        body: [
-          "Official footage shows third-person shooting, in-car combat and a weapon wheel. PC Gamer reports more targeted aiming and a separate item-management feel. These observations can be tracked as individual mechanics with screenshots and timestamps.",
-          "Individual weapons are covered on our [GTA 6 weapons page](/gta-6-weapons).",
-        ],
-      },
-      {
-        heading: "Police and wanted response",
-        body: [
-          "GTA 6 has six wanted stars and a Heat system that records what police know about you: your look, clothes, car, weapon and partner. You lose them by breaking line of sight and changing whatever they recognised.",
-          "Our [police and wanted-level guide](/wiki/gangs/police-system) lists every icon and how to clear it.",
-        ],
-      },
-      {
-        heading: "Driving, vehicles and damage",
-        body: [
-          "The showcase contains extended driving and a major pursuit. Media coverage notes crashes, tire shooting and environmental damage. Treat these as observed examples, not a complete vehicle-physics specification.",
-          "Vehicle classes and customization rules are not covered here yet. Our [GTA 6 vehicles page](/gta-6-vehicles) tracks what Rockstar has shown.",
-        ],
-      },
-      {
-        heading: "Activities and lifestyle systems",
-        body: [
-          "Basketball, scuba diving, boating/kayaking, nightlife and domestic scenes appear across the Extended Look and current coverage. These moments support a broader “life between crimes” interpretation, but not every activity shown is confirmed as playable.",
-        ],
-      },
-      {
-        heading: "World simulation and NPC behavior",
-        body: [
-          "One reason the reveal feels different from older GTA footage is density: crowds, traffic, wildlife and social behavior are repeatedly foregrounded. WIRED and other outlets discuss more dynamic NPC behavior, while official footage provides the visual evidence.",
-          "This page doesn’t use AI-system names unless Rockstar documents them, and describes only what the footage shows.",
-        ],
-      },
-      {
-        heading: "Gameplay features at a glance",
-        body: [
-          "Two playable protagonists - Confirmed; long-form PS5 in-game footage - Confirmed; character switching - Observed/reported; six-star wanted display - Observed; descriptive police information - Reported from footage analysis; basketball and scuba - Observed; PC features - Unknown; online systems - Unknown.",
-        ],
-      },
-      {
-        heading: "Mission design: what the reveal suggests and what it does not prove",
-        body: [
-          "The footage presents scripted robberies, shootouts and escapes, sometimes with cinematic transitions. That supports a familiar Rockstar mission structure with a strong narrative layer. It does not yet prove how open-ended mission solutions are, how often objectives can be approached in different orders, or whether every set piece shown is player-controlled throughout.",
-        ],
-      },
-      {
-        heading: "Lifestyle, customization and economy signals",
-        body: [
-          "Apartment scenes, clothing, vehicles, businesses and premium edition locations suggest a meaningful layer of lifestyle customization and spending. Rockstar has not yet published a complete economy or property system, so purchasable apartments, dynamic rent and business ownership are not confirmed unless shown or stated.",
-        ],
-      },
-      {
-        heading: "Accessibility and settings: still largely unknown",
-        body: [
-          "Rockstar has not yet published a full accessibility or options list for GTA VI. Settings from GTA V or Red Dead Redemption 2 should not be assumed to carry over.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-    ],
-    evidence: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "Rockstar Games - Grand Theft Auto VI: An Extended Look",
-        url: "https://www.rockstargames.com/VI/an-extended-look",
-      },
-      {
-        label: "PC Gamer - GTA 6 Gameplay Reveal Breakdown",
-        url: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-gameplay-reveal-details-breakdown/",
-      },
-      {
-        label: "TechRadar - GTA 6 Extended Look Live Breakdown",
-        url: "https://www.techradar.com/news/live/grand-theft-auto-6-extended-look-on-netflix-live",
-      },
-      {
-        label: "WIRED - Takeaways From the GTA VI Extended Look",
-        needsReview: true,
-      },
-    ],
-    related: [
-      {
-        href: "/gta-6-characters",
-        label: "GTA 6 characters and full cast",
-      },
-      {
-        href: "/gta-6-map",
-        label: "GTA 6 map: size, counties and cities",
-      },
-      {
-        href: "/gta-6-vehicles",
-        label: "GTA 6 Vehicles",
-      },
-      {
-        href: "/gta-6-weapons",
-        label: "GTA 6 Weapons",
-      },
-      {
-        href: "/gta-6-activities",
-        label: "GTA 6 Activities",
-      },
-      {
-        href: "/wiki/gangs/police-system",
-        label: "Police and Wanted System",
-      },
-    ],
-    lastVerified: "2026-09-21",
-    breadcrumb: [
-      {
-        label: "GTA 6 Gameplay: Everything Rockstar Has Officially Shown",
-      },
-    ],
-  },
-  {
-    path: "/gta-6-leonida",
-    status: "scheduled",
-    publishAt: "2026-09-10T13:00:00Z",
-    title: "GTA 6 Leonida Explained: Every Confirmed Region in Rockstar’s Florida-Inspired State",
-    seoTitle: "GTA 6 Leonida: Where GTA 6 Takes Place and Every Region",
-    metaDescription:
-      "Leonida is GTA 6’s fictional Florida-inspired state. Learn what Rockstar has confirmed about Vice City, the Keys, Grassrivers and other regions.",
-    primaryKeyword: "GTA 6 Leonida",
-    intro: [
-      "Leonida is the fictional US state where Grand Theft Auto VI takes place. [Vice City](/wiki/map/vice-city) sits inside it, but Rockstar's official world material makes clear that the game stretches across a much broader mix of urban, coastal, wetland, industrial and wilderness environments.",
-      "For how big the map is, see our [GTA 6 map guide](/gta-6-map). For named cities and landmarks, see our [GTA 6 locations guide](/gta-6-locations).",
-    ],
-    sections: [
-      {
-        heading: "What is Leonida based on?",
-        body: [
-          "Leonida is Rockstar's satire-heavy interpretation of Florida.",
-          "The name itself echoes “Florida,” while the environments draw from Miami, the Florida Keys, Everglades-style wetlands, beach towns, industrial communities and outdoor regions.",
-          "It is not meant to preserve real Florida geography exactly.",
-        ],
-      },
-      {
-        heading: "Confirmed Leonida regions",
-        body: [
-          "Rockstar has named:",
-          "Vice City",
-          "Leonida Keys",
-          "Grassrivers",
-          "Port Gellhorn",
-          "Ambrosia",
-          "Mount Kalaga National Park",
-        ],
-      },
-      {
-        heading: "Why Leonida matters to GTA 6's design",
-        body: [
-          "GTA V's map was also geographically varied, but much of the player conversation centered on Los Santos.",
-          "By branding GTA 6 around an entire fictional state, Rockstar has more room to make travel itself meaningful: dense city streets can give way to causeways, marshes, coastal towns and national-park terrain.",
-          "That also creates natural contexts for very different vehicles and activities.",
-        ],
-      },
-      {
-        heading: "Leonida and the story",
-        body: [
-          "Jason's official biography ties him to the Keys and local drug runners. Lucia's history includes the Leonida Penitentiary.",
-          "Other characters operate around Vice City's music, nightlife and robbery scenes.",
-          "That makes the state more than a backdrop. Character biographies are already geographically connected to it.",
-        ],
-      },
-      {
-        heading: "Is Leonida bigger than GTA V's San Andreas?",
-        body: [
-          "Rockstar has used superlative language about the scale and immersion of GTA 6, and recent reporting has described an extremely large map.",
-          "Rockstar has not published an official measurement, so exact square-mile comparisons are estimates or third-party reports.",
-          "Our [GTA 6 map vs GTA 5 article](/analysis/gta-6-map-vs-gta-5) separates official claims from community measurements.",
-        ],
-      },
-      {
-        heading: "Bottom line",
-        body: [
-          "Think of Leonida as Rockstar's modern GTA-scale Florida: Vice City provides the recognizable urban icon, while the rest of the state gives the story and open world room to breathe.",
-        ],
-      },
-      {
-        heading: "Leonida is more than “Florida in GTA”",
-        body: [
-          "Leonida is Rockstar’s fictional state containing Vice City and the surrounding regions. The official region lineup spans tropical islands, wetlands, rundown coastal towns, industrial territory and national-park wilderness. That variety gives the state its own internal geography and economy.",
-        ],
-      },
-      {
-        heading: "A region matrix by environment and economy",
-        body: [
-          "Vice City: dense urban economy, nightlife and tourism. Leonida Keys: islands, boats and smuggling networks. Grassrivers: wetlands and wildlife. Port Gellhorn: rougher coastal economy. Ambrosia: industrial production. Mount Kalaga: wilderness and outdoor recreation. Reading the regions by environment and economy tells you something useful about each one without inventing mission content Rockstar has not shown.",
-          "New official places will be added under these categories.",
-        ],
-      },
-      {
-        heading: "Story geography",
-        body: [
-          "Jason’s early connection to the Keys and Brian Heder gives the southern/coastal areas clear narrative importance. Lucia’s prison history anchors Leonida Penitentiary as another meaningful institution. Vice City then becomes the place where larger criminal, music and nightlife networks converge.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
-        heading: "What is still not confirmed",
-        body: [
-          "Rockstar has not published an official measurement of Leonida or a full list of its towns.",
-        ],
-      },
-    ],
-    evidence: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "Rockstar Games - Only in Leonida: People & Places",
-        url: "https://www.rockstargames.com/VI/only-in-leonida",
-      },
-      {
-        label: "Rockstar Games - GTA VI Screenshots",
-        url: "https://www.rockstargames.com/VI/downloads/screenshots",
-      },
-      {
-        label: "GamesRadar - GTA 6 Locations",
-        url: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-locations/",
-      },
-    ],
-    related: [
-      {
-        href: "/gta-6-characters",
-        label: "GTA 6 characters and full cast",
-      },
-      {
-        href: "/gta-6-map",
-        label: "GTA 6 Map",
-      },
-      {
-        href: "/gta-6-locations",
-        label: "GTA 6 Locations",
-      },
-      {
-        href: "/wiki/map/vice-city",
-        label: "Vice City",
-      },
-    ],
-    lastVerified: "2026-09-10",
-    breadcrumb: [
-      {
-        label:
-          "GTA 6 Leonida Explained: Every Confirmed Region in Rockstar’s Florida-Inspired State",
-      },
-    ],
-  },
-  {
-    path: "/gta-6-locations",
-    status: "scheduled",
-    publishAt: "2026-09-08T13:00:00Z",
-    title: "GTA 6 Locations: Every Confirmed City, Region and Landmark",
-    seoTitle: "GTA 6 Locations: Every Confirmed City, Region and Landmark",
-    metaDescription:
-      "A fact-checked guide to every confirmed GTA 6 location in Leonida, from Vice City and the Keys to Grassrivers, Port Gellhorn and Mount Kalaga.",
-    primaryKeyword: "GTA 6 locations",
-    intro: [
-      "Rockstar has confirmed that GTA 6 extends well beyond Vice City. The game takes place across Leonida, a fictional state inspired by Florida, and official promotional material has named six major areas so far.",
-      "This page lists the named places in those areas. For how big the map is, see our [GTA 6 map guide](/gta-6-map).",
-    ],
-    sections: [
-      {
-        heading: "Confirmed major locations",
-        body: [
-          "Vice City",
-          "Leonida Keys",
-          "Grassrivers",
-          "Port Gellhorn",
-          "Ambrosia",
-          "Mount Kalaga National Park",
-          "These are official Rockstar names, not community labels.",
-        ],
-      },
-      {
-        heading: "Vice City",
-        body: [
-          "Vice City is the state's largest known urban center and GTA 6's modern take on Miami. Expect beachfront districts, luxury towers, nightlife, highways, dense commercial areas and neighborhoods far beyond the old 2002 game's footprint.",
-        ],
-      },
-      {
-        heading: "Leonida Keys",
-        body: [
-          "The Keys are central to Jason's backstory. Rockstar says he ended up there working for local drug runners after leaving the Army.",
-          "The island geography also connects naturally to boats, fishing-style environments, diving and long causeways.",
-        ],
-      },
-      {
-        heading: "Grassrivers",
-        body: [
-          "Grassrivers is Leonida's wetland region, filled with marshes, wildlife and airboat imagery.",
-          "It is one of the clearest examples of Rockstar taking a recognizable Florida environment and exaggerating it into a GTA setting.",
-        ],
-      },
-      {
-        heading: "Port Gellhorn",
-        body: [
-          "Port Gellhorn looks more weathered and working-class than Vice City. Its imagery suggests roadside businesses, waterfront structures and an older coastal economy.",
-          "That tonal contrast is important: Rockstar is not presenting Leonida as one continuous luxury city.",
-        ],
-      },
-      {
-        heading: "Ambrosia",
-        body: [
-          "Ambrosia adds an industrial and small-town dimension to the map. Official materials point to factories and local commerce rather than tourism.",
-        ],
-      },
-      {
-        heading: "Mount Kalaga National Park",
-        body: [
-          "Mount Kalaga is a wilderness region with forests, outdoor recreation and higher terrain.",
-          "Its inclusion makes Leonida geographically more varied than a literal copy of southern Florida.",
-        ],
-      },
-      {
-        heading: "What about real-world Miami landmarks?",
-        body: [
-          "Rockstar frequently parodies real places rather than copying their names. Trailer and screenshot analysis has identified clear visual inspirations from South Beach, Brickell, Wynwood, the Everglades and the Florida Keys.",
-          "We label those as real-world inspirations unless Rockstar gives the in-game landmark an official name.",
-        ],
-      },
-      {
-        heading: "Are there more cities?",
-        body: [
-          "Very likely, but “likely” is not confirmation.",
-          "Until Rockstar names additional settlements, they belong under observations or community mapping-not the official list.",
-        ],
-      },
-      {
-        heading: "Explore the world",
-        body: [
-          "Start here, then explore the individual guides:",
-          "[GTA 6 Map](/gta-6-map)",
-          "[Vice City](/wiki/map/vice-city)",
-          "[Leonida](/gta-6-leonida)",
-          "Leonida Keys",
-          "Grassrivers",
-        ],
-      },
-      {
-        heading: "The six confirmed headline regions",
-        body: [
-          "The six headline regions are Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park. All six come from Rockstar’s GTA VI site or official media.",
-        ],
-      },
-      {
-        heading: "Named places and businesses",
-        body: [
-          "Rockstar’s screenshots and edition benefits already name some institutions and businesses. Names that come only from leaks are kept out of this list.",
-        ],
-      },
-      {
-        heading: "Real-world comparisons need labels",
-        body: [
-          "Vice City is Rockstar’s fictional city in Leonida and is widely understood as Miami-inspired, but not every visual match is an official one-to-one counterpart. Unless Rockstar names the real-world source, this page uses words such as “resembles” or “appears inspired by.”",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
-        heading: "What is still not confirmed",
-        body: [
-          "Rockstar has not placed every named business within a region, and a full list of towns and landmarks has not been verified here yet.",
-        ],
-      },
-    ],
-    evidence: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "Rockstar Games - Only in Leonida: People & Places",
-        url: "https://www.rockstargames.com/VI/only-in-leonida",
-      },
-      {
-        label: "Rockstar Games - GTA VI Screenshots",
-        url: "https://www.rockstargames.com/VI/downloads/screenshots",
-      },
-      {
-        label: "GamesRadar - GTA 6 Locations",
-        url: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-locations/",
-      },
-      {
-        label: "PC Gamer - GTA 6 Map",
-        url: "https://www.pcgamer.com/games/grand-theft-auto/gta6-map/",
-      },
-    ],
-    related: [
-      {
-        href: "/gta-6-characters",
-        label: "GTA 6 characters and full cast",
-      },
-      {
-        href: "/gta-6-map",
-        label: "GTA 6 Map",
-      },
-      {
-        href: "/wiki/map/vice-city",
-        label: "Vice City",
-      },
-      {
-        href: "/gta-6-leonida",
-        label: "Leonida",
-      },
-    ],
-    lastVerified: "2026-09-08",
-    breadcrumb: [
-      {
-        label: "GTA 6 Locations: Every Confirmed City, Region and Landmark",
-      },
-    ],
-  },
+  gameplayPage,
+  locationsPage,
   mapPage,
   {
     path: "/gta-6-online",
@@ -861,12 +338,6 @@ export const pages: SitePage[] = [
         heading: "What remains unknown",
         body: [
           "Unknowns include launch timing, whether the online product uses a new name, cross-platform rules, player counts, progression carryover, monetization structure and whether it ships alongside or after the single-player release. All of these remain unknown until Rockstar publishes details.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
         ],
       },
     ],
@@ -1021,12 +492,6 @@ export const pages: SitePage[] = [
           "When PC is eventually announced, this page will switch from managing predictions to covering requirements, storefronts, features and how the PC launch compares with the console one.",
         ],
       },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
     ],
     evidence: [
       {
@@ -1162,12 +627,6 @@ export const pages: SitePage[] = [
         heading: "Is GTA 6 on PS4 or Xbox One?",
         body: [
           "No. Rockstar has not announced PS4 or Xbox One versions, and its GTA VI website lists only PlayStation 5 and Xbox Series X|S. Rockstar has not said those older consoles “cannot run” the game; they are simply not supported.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
         ],
       },
       {
@@ -1331,12 +790,6 @@ export const pages: SitePage[] = [
         ],
       },
       {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
         heading: "What is still not confirmed",
         body: [
           "This page lists the US prices Rockstar announced. Official prices for other countries appear here only once a storefront publishes them.",
@@ -1488,12 +941,6 @@ export const pages: SitePage[] = [
         heading: "GTA 6 release FAQ",
         body: [
           "Is GTA 6 out? Yes, it launched on November 19, 2026 for PS5 and Xbox Series X|S. Is there a disc? Rockstar says the physical version is code-in-box and does not include a disc. Is GTA 6 on PC? No PC version has been announced.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
         ],
       },
       {
@@ -1698,12 +1145,6 @@ export const pages: SitePage[] = [
           "Trailer 1 established Leonida, Vice City and Lucia. Trailer 2 and the material around it introduced much more of the cast and the places they live and work. The Extended Look added long-form in-game footage of gameplay, police, weapons, activities and vehicles.",
         ],
       },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
     ],
     evidence: [
       {
@@ -1874,12 +1315,6 @@ export const pages: SitePage[] = [
         ],
       },
       {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
         heading: "What is still not confirmed",
         body: ["Rockstar has not announced any Ultimate-only missions or story content."],
       },
@@ -1942,505 +1377,8 @@ export const pages: SitePage[] = [
       },
     ],
   },
-  {
-    path: "/gta-6-vehicles",
-    status: "scheduled",
-    publishAt: "2026-09-18T13:00:00Z",
-    title: "GTA 6 Vehicles: Confirmed Cars, Bikes, Boats and Aircraft",
-    seoTitle: "GTA 6 Vehicles: Confirmed Cars, Bikes, Boats and Aircraft",
-    metaDescription:
-      "Browse confirmed GTA 6 vehicles seen in Rockstar trailers, screenshots and official edition content, including cars, bikes, boats and aircraft.",
-    primaryKeyword: "GTA 6 vehicles",
-    intro: [
-      "Vehicles are everywhere in GTA 6's official media: supercars crawl through Vice City traffic, bikes cut through streets, boats cross Leonida's coastline and aircraft fill the sky.",
-      "GTA 6 is out, but this list still covers only vehicles from Rockstar's official material. Our rule is simple: a vehicle belongs here when it appears in official Rockstar material or is named in official edition content.",
-    ],
-    sections: [
-      {
-        heading: "GTA 6 motorcycles",
-        body: [
-          "GTA 6 has 29 bikes in its Progress menu, according to PowerPyx's post-launch count. Most turn up at random around the map, and riding one once adds it to your list.",
-          "The table shows some of the models GTABase lists. It isn't the full 29.",
-        ],
-        table: {
-          head: ["Maker", "Models"],
-          rows: [
-            ["Dinka", "Double-T, Enduro"],
-            ["Maibatsu", "Manchez, Sanchez"],
-            ["Nagasaki", "Carbon RS"],
-            ["Pegassi", "Bati 801, Faggio"],
-            ["Western", "Cliffhanger, Nightblade, Sovereign, Zombie Chopper"],
-            ["LCC", "Avarus"],
-            ["Principe", "Alvino V1, Lectro"],
-          ],
-        },
-      },
-      {
-        heading: "Vehicle categories already visible",
-        body: [
-          "Cars and supercars",
-          "Sedans and SUVs",
-          "Pickup trucks and off-road vehicles",
-          "Motorcycles",
-          "Boats and personal watercraft",
-          "Airboats",
-          "Helicopters",
-          "Commercial aircraft and smaller planes",
-          "Emergency vehicles",
-        ],
-      },
-      {
-        heading: "Named vehicles from official edition content",
-        body: [
-          "Rockstar's Ultimate Edition benefits provide some of the safest confirmed names because they are written directly on the edition page.",
-          "Examples include the '95 Grotti Cheetah, '67 Vapid Dominator Buggy, Shitzu Squalo, Ganado Retro Build and vehicle-related content tied to Jason's safehouse and customization shops.",
-        ],
-      },
-      {
-        heading: "Returning GTA brands",
-        body: [
-          "Official footage also shows the fictional vehicle-brand ecosystem GTA players already know.",
-          "Identifying a vehicle model from a two-second trailer shot can be difficult, so visual identifications carry confidence labels here. Not every fan match is certain.",
-        ],
-      },
-      {
-        heading: "Boats matter in Leonida",
-        body: [
-          "Leonida's geography makes water transport unusually important. Vice City, the Keys and the wetland regions all create natural routes for boats and airboats.",
-          "That is a meaningful design difference from simply adding more cars to a larger city.",
-        ],
-      },
-      {
-        heading: "Can we say there are “230 confirmed vehicles”?",
-        body: [
-          "Community databases have identified more than 200 vehicle appearances, but the word confirmed needs care.",
-          "A fan can confidently identify a returning vehicle model from bodywork, yet Rockstar may not have published its in-game name. We therefore separate:",
-          "Officially named - Rockstar prints the vehicle name.",
-          "Officially shown - the vehicle is visible in Rockstar footage.",
-          "Community identification - the specific model name is inferred from visual evidence.",
-          "That system is more transparent and more useful than one giant number.",
-        ],
-      },
-      {
-        heading: "Will GTA 6 have vehicle customization?",
-        body: [
-          "Rockstar's Ultimate Edition material names mod shops and custom builds, making vehicle customization a safe part of the discussion.",
-          "The full depth of standard-game customization is still not documented.",
-        ],
-      },
-      {
-        heading: "Explore next",
-        body: [
-          "Deeper vehicle breakdowns are planned for:",
-          "GTA 6 supercars",
-          "motorcycles",
-          "boats",
-          "aircraft",
-          "emergency vehicles",
-          "off-road vehicles",
-          "returning GTA models",
-        ],
-      },
-      {
-        heading: "Evidence, not just count",
-        body: [
-          "GTABase currently says it has identified more than 230 vehicles, while PC Gamer openly notes that many vehicle names are visual identifications rather than official confirmations. We have deliberately not chased the largest total. What follows is organised by how each name was established.",
-          "Each vehicle record carries a name, category, official-name status, first source, latest source, image or frame, real-world resemblance where useful, and a confidence level. A car visible in a trailer is “shown”; it is only “officially named” when Rockstar names it in a screenshot, edition benefit or other first-party text.",
-        ],
-        table: {
-          head: ["Provenance", "What it means"],
-          rows: [
-            ["Officially named", "Rockstar prints the vehicle name in first-party text."],
-            ["Officially shown", "The vehicle is visible in Rockstar footage but not named."],
-            ["Visually identified", "The model is matched from official imagery by eye."],
-            [
-              "Community identification",
-              "The specific name is inferred by the community, not Rockstar.",
-            ],
-            ["Unknown", "Seen but not identifiable with confidence."],
-          ],
-        },
-      },
-      {
-        heading: "Officially named vehicle anchors",
-        body: [
-          "Rockstar’s Ultimate Edition and preorder materials provide several strong named anchors, including the 1995 Grotti Cheetah, 1955 Vapid Stanier Sedan, 1967 Vapid Dominator Buggy, Vapid Ganado/Ganado Retro Build, Dinka Enduro Motorcycle, Crest Kayak, Shitzu Squalo and Jason’s Safehouse Vehicles as a benefit category. These are the officially named set, kept separate from the larger visually identified catalogue.",
-          "That separation means the reliable list stays readable even though the full catalogue contains hundreds of less certain visual matches.",
-        ],
-        table: {
-          head: ["Vehicle", "Named in"],
-          rows: [
-            ["1995 Grotti Cheetah", "Rockstar Ultimate Edition"],
-            ["1955 Vapid Stanier Sedan", "Rockstar Ultimate Edition"],
-            ["1967 Vapid Dominator Buggy", "Rockstar Ultimate Edition"],
-            ["Vapid Ganado / Ganado Retro Build", "Rockstar Ultimate Edition"],
-            ["Dinka Enduro Motorcycle", "Rockstar Ultimate Edition"],
-            ["Crest Kayak", "Rockstar Ultimate Edition"],
-            ["Shitzu Squalo", "Rockstar Ultimate Edition"],
-            ["Jason’s Safehouse Vehicles (benefit category)", "Rockstar Ultimate Edition"],
-          ],
-        },
-      },
-      {
-        heading: "Completeness by category",
-        body: [
-          "A single vehicle total hides how well each category is actually covered. The catalogue is split into cars, motorcycles, bicycles where confirmed, boats and watercraft, aircraft, and service or emergency vehicles — each showing how many entries are officially named and how many are visually identified.",
-          "The result is a picture of what is genuinely known per category, rather than one headline number.",
-        ],
-      },
-      {
-        heading: "Real-world counterparts are not official names",
-        body: [
-          "GTA vehicles intentionally resemble real cars, but a likely Ferrari, Ford or Chevrolet inspiration is not the in-game name. This page lists the in-game name first and uses words like “resembles” or “commonly compared with” for real-world matches.",
-          "The distinction matters because a loose visual comparison is easily repeated until it hardens into a false factual identity.",
-        ],
-      },
-      {
-        heading: "Vehicle functionality observations",
-        body: [
-          "The Extended Look adds context beyond identification. It shows highway driving, police pursuits, in-car shooting, boats and other movement systems. Dedicated records can note observed use - pursuit, robbery escape, leisure, marine travel - without claiming every vehicle supports every mechanic.",
-          "If Rockstar later documents customization, damage, fuel or ownership systems, those become fields on each vehicle record rather than remarks buried in prose.",
-        ],
-      },
-      {
-        heading: "Why provenance beats catalogue size",
-        body: [
-          "Older databases have scale on their side. What this one offers instead is transparency: a stated method, exact source links, confidence filters, last-seen dates and a correction history. For a factual question, a smaller table you can check beats a larger catalogue that mixes official names with community identification.",
-          "Individual vehicles get their own page only when there is enough verified material to justify one.",
-        ],
-      },
-      {
-        heading: "What each vehicle record contains",
-        body: [
-          "Every vehicle entry uses the same record: in-game name, manufacturer, category, official-name status, first official appearance, latest appearance, edition or bonus status, associated character, real-world resemblance, and an evidence link. Price, spawn locations, performance stats and customization will be added once the game is out.",
-          "Keeping the shape consistent is what makes views like “officially named GTA VI cars,” “boats shown in Leonida” or “Ultimate Edition vehicles” possible without writing the same article three times.",
-        ],
-      },
-      {
-        heading: "Preorder and Ultimate vehicles as a reliable seed set",
-        body: [
-          "The preorder and Ultimate Edition material is valuable because Rockstar names specific vehicles rather than leaving identification to visual matching. The 1955 Vapid Stanier Sedan, 1995 Grotti Cheetah and 1967 Vapid Dominator Buggy are examples of vehicles that can carry a Confirmed-by-name badge. The Ganado Retro Build and Jason’s Safehouse Vehicles also create links between vehicle and edition pages.",
-          "When a vehicle is a benefit rather than a universally available base-game item, say so. “Appears in GTA VI” and “included with this edition” are different claims.",
-        ],
-      },
-      {
-        heading: "Watercraft and Leonida geography",
-        body: [
-          "Leonida’s Keys, coastline and wetlands make boats and smaller watercraft unusually important. Rockstar’s edition material names the Shitzu Squalo and Crest Kayak, while official footage shows broader marine travel. Watercraft therefore get the same depth here as cars rather than a footnote.",
-          "Link watercraft records to Leonida Keys, Grassrivers and activities such as diving or kayaking when the evidence supports the connection.",
-        ],
-      },
-      {
-        heading: "Corrections and confidence",
-        body: [
-          "Visual car identification is inherently error-prone. Corrections are welcome and are recorded rather than absorbed silently: if an apparent model is later officially named differently, the record is updated and the correction dated.",
-          "Showing how a claim was verified, and how it was later revised, is the only real basis on which a fan database earns trust.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
-        heading: "What is still not confirmed",
-        body: ["The full in-game vehicle list, stats and prices have not been verified here yet."],
-      },
-    ],
-    evidence: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "PowerPyx - All bikes (motorcycles)",
-        url: "https://www.powerpyx.com/gta-6-all-bikes-motorcycles/",
-      },
-      {
-        label: "GTABase - GTA 6 motorcycles list",
-        url: "https://www.gtabase.com/gta-6/vehicles/best-motorcycles/",
-      },
-      {
-        label: "Rockstar Games - GTA VI Ultimate Edition",
-        url: "https://www.rockstargames.com/VI/ultimate-edition",
-      },
-      {
-        label: "Rockstar Games - GTA VI Screenshots",
-        url: "https://www.rockstargames.com/VI/downloads/screenshots",
-      },
-      {
-        label: "PC Gamer - GTA 6 Cars",
-        url: "https://www.pcgamer.com/gta-6-cars-list/",
-      },
-      {
-        label: "GTABase - GTA 6 Vehicles Database",
-        url: "https://www.gtabase.com/gta-6/vehicles/",
-      },
-      {
-        label: "Rockstar Games - Grand Theft Auto VI: An Extended Look",
-        url: "https://www.rockstargames.com/VI/an-extended-look",
-      },
-    ],
-    related: [
-      {
-        href: "/wiki/gangs/police-system",
-        label: "GTA 6 police system: stars, Heat and how to escape",
-      },
-      {
-        href: "/gta-6-gameplay",
-        label: "GTA 6 Gameplay",
-      },
-      {
-        href: "/gta-6-map",
-        label: "GTA 6 Map",
-      },
-    ],
-    lastVerified: "2026-09-18",
-    breadcrumb: [
-      {
-        label: "GTA 6 Vehicles: Confirmed Cars, Bikes, Boats and Aircraft",
-      },
-    ],
-  },
-  {
-    path: "/gta-6-weapons",
-    status: "scheduled",
-    publishAt: "2026-09-19T13:00:00Z",
-    title: "GTA 6 Weapons: Confirmed Guns, Melee Weapons and Equipment",
-    seoTitle: "GTA 6 Weapons: Confirmed Guns, Melee Weapons and Equipment",
-    metaDescription:
-      "See GTA 6 weapons shown in official footage and Rockstar edition content, from pistols and revolvers to rifles, shotguns and equipment.",
-    primaryKeyword: "GTA 6 weapons",
-    intro: [
-      "GTA 6's official trailers, screenshots, edition benefits and Extended Look show a broad weapon mix spanning handguns, shotguns, rifles, automatic weapons, melee tools and heavy weapons.",
-      "As with vehicles, we separate what Rockstar names from what the community identifies visually.",
-    ],
-    sections: [
-      {
-        heading: "Weapon types officially shown",
-        body: [
-          "Official media supports the presence of:",
-          "pistols and revolvers;",
-          "shotguns;",
-          "assault-style rifles;",
-          "submachine guns;",
-          "sniper/long-range weapons;",
-          "heavy weapons;",
-          "melee weapons;",
-          "throwable/explosive equipment.",
-        ],
-      },
-      {
-        heading: "Officially named edition weapons",
-        body: [
-          "Rockstar's Ultimate Edition page names the Hawk & Little Morgan Revolvers and personalized weapon variants.",
-          "Those names are particularly reliable because they come directly from Rockstar rather than being matched from a trailer frame.",
-        ],
-      },
-      {
-        heading: "How many GTA 6 weapons are confirmed?",
-        body: [
-          "Different databases produce different totals depending on whether they include leaks, visually identified real-world equivalents or unnamed items.",
-          "For example, specialist GTA databases list dozens of weapons, while some mainstream guides restrict themselves to guns identifiable in official trailers and screenshots.",
-          "That is why our database uses evidence labels instead of promoting one misleading “official total.”",
-        ],
-      },
-      {
-        heading: "Does GTA 6 use a limited weapon inventory?",
-        body: [
-          "Pre-release leaks created years of discussion about a more restrictive weapon-carry system inspired by Red Dead Redemption 2.",
-          "The Extended Look gives us better evidence of weapon handling, but Rockstar has not yet published a complete inventory-system specification. We will not present leak-era UI assumptions as final design.",
-        ],
-      },
-      {
-        heading: "Weapon customization",
-        body: [
-          "The Ultimate Edition's personalized weapon variants confirm that weapon appearance/customization is part of at least some premium content.",
-          "The scope available to all Standard Edition players is still to be fully documented.",
-        ],
-      },
-      {
-        heading: "What the Extended Look changes",
-        body: [
-          "The new footage provides longer combat sequences than the early trailers. Guns appear weightier in presentation, and encounters move between cover, close quarters and vehicle-based action.",
-          "That is enough to discuss feel and presentation-not enough to publish fake damage, recoil or ammunition stats.",
-        ],
-      },
-      {
-        heading: "What each weapon record stores",
-        body: [
-          "Every weapon entry records:",
-          "Evidence source: trailer, screenshot, Extended Look or Rockstar edition page.",
-          "Last verified date.",
-          "That is what makes this a reference you can check rather than a list you have to trust.",
-        ],
-      },
-      {
-        heading: "The evidence taxonomy",
-        body: [
-          "PC Gamer currently identifies 19 guns from trailers and screenshots, and GamesRadar has expanded its list after the Extended Look. Those are useful visual catalogues, but we do not adopt any of those totals as a headline figure, because each item still has to be verified under one consistent method.",
-          "Four buckets do that work: Officially Named, Visually Identified, Observed but Unnamed, and Unconfirmed or Reported. They also explain why two sites can publish different weapon totals without either being dishonest.",
-        ],
-        table: {
-          head: ["Provenance", "What it means"],
-          rows: [
-            ["Officially named", "Rockstar names the weapon in first-party text."],
-            ["Visually identified", "The weapon is matched from official imagery by eye."],
-            ["Observed but unnamed", "Clearly present in official footage with no published name."],
-            ["Unconfirmed or reported", "Third-party claim Rockstar has not documented."],
-          ],
-        },
-      },
-      {
-        heading: "Officially named weapons and variants",
-        body: [
-          "Rockstar’s Ultimate Edition material explicitly names the Hawk and Little Morgan Revolvers and personalized weapon variants. The preorder package also includes an exclusive weapon pattern. These are first-party weapon facts, and they anchor the confirmed table below.",
-          "Other guns visible in official trailers are catalogued as visual identification until Rockstar supplies an in-game label or official caption.",
-        ],
-        table: {
-          head: ["Weapon", "Named in"],
-          rows: [
-            ["Hawk & Little Morgan Revolvers", "Rockstar Ultimate Edition"],
-            ["Personalized weapon variants (category)", "Rockstar Ultimate Edition"],
-            ["Exclusive preorder weapon pattern (category)", "Rockstar preorder material"],
-          ],
-        },
-      },
-      {
-        heading: "What the Extended Look adds to weapon-system coverage",
-        body: [
-          "The new footage shows a weapon wheel, gunfights, in-car shooting and more tactical-looking aiming. PC Gamer notes reticle and body-part targeting observations; TechRadar highlights the weapon wheel and chase combat. These are evidence about the weapon system, not merely the weapon list.",
-          "So this page has two halves: the catalogue of what exists, and what the footage shows about how weapons behave.",
-        ],
-      },
-      {
-        heading: "Melee weapons, explosives and equipment",
-        body: [
-          "Uncertain objects are not counted as firearms. Melee weapons, explosives and utility equipment are listed separately, marked by whether they are carried, used, named or only background props.",
-          "This avoids the common error of calling every knife, bat or tool in a cinematic shot a confirmed usable weapon.",
-        ],
-      },
-      {
-        heading: "Customization claims need restraint",
-        body: [
-          "Rockstar officially confirms personalized weapon variants as an Ultimate Edition benefit, but that is not the same as a full public description of GTA VI’s general weapon customization system. If attachments, finishes or gunsmith systems appear in footage, label them as observed until Rockstar explains the rules.",
-          "Combat behaviour is covered on the gameplay hub and premium weapon benefits on the edition pages, so neither is repeated here.",
-        ],
-      },
-      {
-        heading: "Weapon stats and prices",
-        body: [
-          "GTA 6 is out. In-game weapon names, shop prices, ammo, capacity, unlock conditions and stats will be added here once they are verified in the game.",
-        ],
-      },
-      {
-        heading: "How we identify weapons",
-        body: [
-          "For each weapon we note its name (official or inferred), category, the video or screenshot it appears in, who uses it, whether it is fired or only visible, any customization shown, and our confidence.",
-          "That way, a background prop is never treated the same as a weapon that is clearly used.",
-        ],
-      },
-      {
-        heading: "Why the “19 guns” figure needs context",
-        body: [
-          "PC Gamer’s 19-gun count is a careful visual-identification project, not an official Rockstar statement that GTA VI contains exactly 19 guns. It is a reported identification total, and a well-documented one. Our own count can differ because our inclusion rules differ — which is why those rules are stated above rather than left implicit.",
-          "The honest headline is therefore “weapons shown or named so far,” with counts given per category and per evidence status rather than as a single total.",
-        ],
-      },
-      {
-        heading: "Combat evidence from official footage",
-        body: [
-          "The Extended Look gives the weapons page valuable system context: aiming reticles, tactical-looking target selection, a weapon wheel and in-car shooting are visible or highlighted in contemporary breakdowns. These observations can be linked to exact video moments instead of being described as generic “improved combat.”",
-          "Features reported only by press previews, rather than shown in the public video, are labelled as reported.",
-        ],
-      },
-      {
-        heading: "Premium weapons versus base-game arsenal",
-        body: [
-          "Hawk and Little Morgan Revolvers are tied to the Ultimate Edition benefit set. They are not a Standard Edition starting item. Likewise, personalized weapon variants and the preorder weapon pattern are edition/bonus facts, not proof of the entire customization system.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-    ],
-    evidence: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "Rockstar Games - GTA VI Ultimate Edition",
-        url: "https://www.rockstargames.com/VI/ultimate-edition",
-      },
-      {
-        label: "Rockstar Games - GTA VI Screenshots",
-        url: "https://www.rockstargames.com/VI/downloads/screenshots",
-      },
-      {
-        label: "PC Gamer - GTA 6 Weapons List",
-        url: "https://www.pcgamer.com/games/grand-theft-auto/gta-6-weapons-list/",
-      },
-      {
-        label: "GamesRadar - GTA 6 Weapons",
-        url: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-weapons/",
-      },
-      {
-        label: "Rockstar Games - Grand Theft Auto VI: An Extended Look",
-        url: "https://www.rockstargames.com/VI/an-extended-look",
-      },
-    ],
-    related: [
-      {
-        href: "/gta-6-gameplay",
-        label: "GTA 6 Gameplay",
-      },
-      {
-        href: "/wiki/gangs/police-system",
-        label: "Police and Wanted System",
-      },
-    ],
-    lastVerified: "2026-09-19",
-    breadcrumb: [
-      {
-        label: "GTA 6 Weapons: Confirmed Guns, Melee Weapons and Equipment",
-      },
-    ],
-  },
+  vehiclesPage,
+  weaponsPage,
   {
     path: "/system-requirements",
     status: "scheduled",
@@ -2515,12 +1453,6 @@ export const pages: SitePage[] = [
         ],
       },
       {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
         heading: "What is still not confirmed",
         body: [
           "Rockstar has not announced a PC version of GTA 6, a PC release date, or any official PC system requirements.",
@@ -2579,6 +1511,10 @@ export const pages: SitePage[] = [
       },
     ],
   },
+  missionsPage,
+  moneyPage,
+  cheatsPage,
+  completionPage,
 ];
 
 /** Gated accessors — drafts and future-scheduled pages never render. */

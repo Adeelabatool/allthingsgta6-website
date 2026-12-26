@@ -34,7 +34,6 @@ export const ALWAYS_LIVE = new Set([
   "/system-requirements",
   "/tools",
   "/tools/countdown",
-  "/tools/hype-calculator",
   "/wiki",
 ]);
 

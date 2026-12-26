@@ -55,7 +55,6 @@ export interface NewsItem extends Publishable {
 
 export const newsCategories: { slug: NewsCategory; label: string }[] = [
   { slug: "rockstar-updates", label: "Rockstar Updates" },
-  { slug: "leaks", label: "Leaks" },
   { slug: "trailer-news", label: "Trailer News" },
   { slug: "release-updates", label: "Release Updates" },
 ];
@@ -276,7 +275,7 @@ export const news: NewsItem[] = [
       { type: "wiki", href: "/wiki/map/vice-city", label: "Vice City in GTA 6" },
       {
         type: "pillar",
-        href: "/gta-6-leonida",
+        href: "/gta-6-map",
         label: "GTA 6 Leonida: every confirmed region",
       },
       {
@@ -1083,12 +1082,6 @@ export const news: NewsItem[] = [
           "If Rockstar later announces a true disc edition, update this section rather than silently replacing it; the change itself would be newsworthy.",
         ],
       },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
     ],
     evidence: [
       {
@@ -1149,27 +1142,6 @@ export const news: NewsItem[] = [
         label: "GTA 6 Platforms",
       },
     ],
-  },
-  {
-    slug: "insider-leak-analysis",
-    title: "Revisiting the 2022 GTA 6 Leak: What Was Confirmed, What Wasn't",
-    seoTitle: "The 2022 GTA 6 Leak: What Was Confirmed and What Wasn't",
-    metaDescription:
-      "Rockstar confirmed the September 2022 GTA 6 leak was real. We track which leaked details were later confirmed and which ones remain unverified.",
-    summary:
-      "The September 2022 breach leaked dozens of development clips. Here we track which specific claims have since been confirmed by Rockstar — and which remain unverified.",
-    category: "leaks",
-    date: "2026-04-05",
-    source: {
-      label: "Rockstar Newswire (official statement, Sept 2022)",
-      url: "https://www.rockstargames.com/newswire",
-    },
-    whatHappened:
-      "In September 2022, dozens of early development clips were stolen and posted online. Rockstar publicly confirmed the breach was genuine in a Newswire statement. Some elements shown in that footage — the Vice City / Florida-inspired setting and the dual protagonists Jason and Lucia — were later confirmed by the December 2023 reveal trailer. Many other details shown in the clips have never been officially addressed.",
-    analysis:
-      "Rockstar confirmed the leak's authenticity, but 'authentic early build footage' is not the same as 'final feature list' — a lot of what was shown was placeholder or work-in-progress and may not ship. We deliberately avoid publishing a single accuracy percentage, because no complete, sourced tally of every leaked claim vs. its confirmation status exists; any such number circulating online is an estimate, not a measured figure.",
-    meansForGta6:
-      "Confirmed by later official material: the Leonida/Vice City setting and the Jason–Lucia dual protagonists. Still unverified: specific mechanics such as robbery progression, protagonist-swap details, and dynamic AI dialogue. Treat those as plausible-but-unconfirmed until Rockstar shows them.",
   },
 ];
 

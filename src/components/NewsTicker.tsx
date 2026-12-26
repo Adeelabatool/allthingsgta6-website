@@ -81,7 +81,7 @@ function TickerBar({ children }: { children: React.ReactNode }) {
   return (
     <div className="border-b border-border/60 bg-secondary/40">
       <div className="container-page flex items-center gap-3 py-2">
-        <span className="chip chip-hot shrink-0 news-ticker-badge">🔥 Breaking</span>
+        <span className="chip chip-hot shrink-0 news-ticker-badge">Latest news</span>
         {children}
       </div>
     </div>

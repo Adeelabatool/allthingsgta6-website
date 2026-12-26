@@ -2,13 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleJsonLd } from "@/components/StructuredData";
-import { EvidenceStatusTable } from "@/components/Evidence";
+import { GuideBody, ReadTime, readMinutes } from "@/components/GuideBody";
+import { Contents, QuickAnswer } from "@/components/GuideParts";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { LastVerified } from "@/components/LastVerified";
 import { InlineText } from "@/components/InlineText";
 import { analysisBySlug, publicAnalyses } from "@/data/analysis";
 import { SECTION_CRUMBS, articleHead } from "@/lib/seo";
 import { publishedTimestamp } from "@/lib/publishing";
-import { liveLinks } from "@/lib/related";
 
 export const Route = createFileRoute("/analysis/$slug")({
   loader: ({ params }) => {
@@ -47,6 +48,7 @@ function AnalysisPage() {
 
   return (
     <SiteShell>
+      <ReadingProgress />
       {/* Analysis is evergreen editorial, so Article rather than NewsArticle. */}
       <ArticleJsonLd
         type="Article"
@@ -66,10 +68,15 @@ function AnalysisPage() {
         />
         <div className="mt-4 chip chip-neon">Analysis · {a.date}</div>
         <h1 className="heading-display text-3xl md:text-5xl mt-3">{a.title}</h1>
-        <p className="mt-4 text-xl text-foreground/90 italic border-l-2 border-primary pl-4">
-          {a.hook}
-        </p>
         {a.lastVerified && <LastVerified date={a.lastVerified} />}
+        {a.sections?.length ? <ReadTime minutes={readMinutes(a.sections, a.faq, a.intro)} /> : null}
+        {a.quickAnswer ? (
+          <QuickAnswer text={a.quickAnswer} />
+        ) : (
+          <p className="mt-4 text-xl text-foreground/90 italic border-l-2 border-primary pl-4">
+            {a.hook}
+          </p>
+        )}
 
         {a.intro?.map((p, i) => (
           <p key={i} className="mt-3 text-foreground/90 leading-relaxed">
@@ -79,113 +86,70 @@ function AnalysisPage() {
 
         {a.context ? <Section title="Context">{a.context}</Section> : null}
 
-        {a.sections?.length
-          ? a.sections.map((sec) => (
-              <section key={sec.heading} className="mt-8">
-                <h2 className="text-xl md:text-2xl font-extrabold tracking-tight">{sec.heading}</h2>
-                {sec.body?.map((para, i) => (
-                  <p key={i} className="mt-3 text-foreground/90 leading-relaxed">
-                    <InlineText text={para} />
-                  </p>
+        {a.showContents && a.sections?.length ? (
+          <Contents
+            headings={[...a.sections.map((x) => x.heading), ...(a.faq?.length ? ["FAQ"] : [])]}
+          />
+        ) : null}
+
+        <GuideBody
+          self={`/analysis/${a.slug}`}
+          sections={a.sections ?? []}
+          faq={a.faq}
+          related={a.related}
+          sources={a.sources}
+          evidence={a.evidenceStatus}
+        >
+          {!a.sections?.length && a.breakdown?.length ? (
+            <Section title="Deep Breakdown">
+              <div className="space-y-5">
+                {a.breakdown.map((b) => (
+                  <div key={b.heading} className="surface p-4">
+                    <h3 className="font-bold text-accent">{b.heading}</h3>
+                    <p className="mt-1 text-foreground/90">{b.body}</p>
+                  </div>
                 ))}
-              </section>
-            ))
-          : a.breakdown?.length && (
-              <Section title="Deep Breakdown">
-                <div className="space-y-5">
-                  {a.breakdown.map((b) => (
-                    <div key={b.heading} className="surface p-4">
-                      <h3 className="font-bold text-accent">{b.heading}</h3>
-                      <p className="mt-1 text-foreground/90">{b.body}</p>
-                    </div>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-        {a.evidence?.length ? (
-          <Section title="Evidence / References">
-            <ul className="space-y-1.5">
-              {a.evidence.map((e) => (
-                <li key={e.url}>
-                  <a
-                    href={e.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-accent underline"
-                  >
-                    {e.label} →
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        ) : null}
-
-        {a.interpretations?.length ? (
-          <Section title="Different Interpretations">
-            <div className="grid gap-3 sm:grid-cols-2">
-              {a.interpretations.map((i) => (
-                <div key={i.stance} className="surface p-4">
-                  <div className="chip mb-2">{i.stance}</div>
-                  <p className="text-sm text-foreground/90">{i.body}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
-        ) : null}
-
-        {a.finalInsight ? (
-          <Section title="Final Insight">
-            <p className="text-lg font-semibold text-foreground">{a.finalInsight}</p>
-          </Section>
-        ) : null}
-
-        {a.sources?.length ? (
-          <Section title="Sources and verification">
-            <ul className="space-y-1.5">
-              {a.sources.map((src) => (
-                <li key={src.label}>
-                  {src.url ? (
+              </div>
+            </Section>
+          ) : null}
+          {a.evidence?.length ? (
+            <Section title="Evidence / References">
+              <ul className="space-y-1.5">
+                {a.evidence.map((e) => (
+                  <li key={e.url}>
                     <a
-                      href={src.url}
+                      href={e.url}
                       target="_blank"
                       rel="noreferrer"
                       className="text-accent underline"
                     >
-                      {src.label} →
+                      {e.label} →
                     </a>
-                  ) : (
-                    src.label
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Section>
-        ) : null}
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          ) : null}
 
-        {a.evidenceStatus?.length ? (
-          <div className="mt-8">
-            <EvidenceStatusTable rows={a.evidenceStatus} />
-          </div>
-        ) : null}
+          {a.interpretations?.length ? (
+            <Section title="Different Interpretations">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {a.interpretations.map((i) => (
+                  <div key={i.stance} className="surface p-4">
+                    <div className="chip mb-2">{i.stance}</div>
+                    <p className="text-sm text-foreground/90">{i.body}</p>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          ) : null}
 
-        {liveLinks(a.related).length > 0 && (
-          <div className="mt-10 surface p-5">
-            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
-              Related
-            </div>
-            <ul className="space-y-2">
-              {liveLinks(a.related).map((r) => (
-                <li key={r.href}>
-                  <a href={r.href} className="text-accent hover:underline">
-                    {r.label} →
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          {a.finalInsight ? (
+            <Section title="Final Insight">
+              <p className="text-lg font-semibold text-foreground">{a.finalInsight}</p>
+            </Section>
+          ) : null}
+        </GuideBody>
 
         {more.length > 0 && (
           <div className="mt-10">

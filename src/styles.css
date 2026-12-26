@@ -340,3 +340,100 @@
     mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent 100%);
   }
 }
+
+/* Guide pages: call-to-action card, buttons and numbered steps. */
+@utility guide-cta {
+  border-radius: calc(var(--radius) + 6px);
+  border: 1px solid oklch(0.72 0.25 330 / 0.45);
+  background:
+    radial-gradient(ellipse 70% 120% at 100% 0%, oklch(0.72 0.25 330 / 0.28), transparent 65%),
+    radial-gradient(ellipse 60% 120% at 0% 100%, oklch(0.78 0.18 200 / 0.18), transparent 65%),
+    oklch(0.17 0.04 285);
+}
+
+@utility guide-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.375rem;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  color: oklch(0.13 0.03 270);
+  background: linear-gradient(120deg, oklch(0.8 0.17 340), oklch(0.86 0.13 200));
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility guide-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  color: oklch(0.13 0.03 270);
+  background: var(--color-accent);
+}
+
+/* Wide tables become one card per row on phones. */
+@media (max-width: 639px) {
+  .guide-stack,
+  .guide-stack tbody,
+  .guide-stack tr,
+  .guide-stack td {
+    display: block;
+  }
+  .guide-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .guide-stack tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .guide-stack td {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+  .guide-stack td:first-child {
+    display: block;
+    font-size: 1rem;
+    padding-bottom: 0.3rem;
+  }
+  .guide-stack td[data-number]::before {
+    content: attr(data-label) " ";
+  }
+  .guide-stack td:not(:first-child)::before {
+    content: attr(data-label);
+    color: var(--color-muted-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

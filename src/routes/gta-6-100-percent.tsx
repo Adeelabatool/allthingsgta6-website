@@ -5,9 +5,9 @@ import { pageByPath } from "@/data/pages";
 import { articleHead } from "@/lib/seo";
 
 // pageByPath is gated: this URL 404s until the entry's publishAt has passed.
-export const Route = createFileRoute("/gta-6-leonida")({
+export const Route = createFileRoute("/gta-6-100-percent")({
   loader: () => {
-    const page = pageByPath("/gta-6-leonida");
+    const page = pageByPath("/gta-6-100-percent");
     if (!page) throw notFound();
     return page;
   },

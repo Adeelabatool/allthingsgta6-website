@@ -3,13 +3,14 @@ import { SiteShell } from "@/components/SiteShell";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleJsonLd } from "@/components/StructuredData";
 import { EvidenceStatusTable } from "@/components/Evidence";
+import { ReadNext } from "@/components/GuideBody";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { LastVerified } from "@/components/LastVerified";
 import { InlineText } from "@/components/InlineText";
 import { newsBySlug, publicNews, type NewsItem } from "@/data/news";
 import type { ArticleImage } from "@/data/pages";
 import { SECTION_CRUMBS, articleHead, newsCategoryCrumb } from "@/lib/seo";
 import { publishedTimestamp } from "@/lib/publishing";
-import { liveLinks } from "@/lib/related";
 
 export const Route = createFileRoute("/news/$slug")({
   loader: ({ params }) => {
@@ -75,6 +76,7 @@ function NewsArticle() {
 
   return (
     <SiteShell>
+      <ReadingProgress />
       <ArticleJsonLd
         type={n.schemaType ?? "NewsArticle"}
         headline={n.title}
@@ -164,22 +166,7 @@ function NewsArticle() {
           </div>
         ) : null}
 
-        {liveLinks(n.related).length > 0 && (
-          <div className="mt-10 surface p-5">
-            <div className="text-xs uppercase tracking-widest text-muted-foreground mb-3">
-              Related Intel
-            </div>
-            <ul className="space-y-2">
-              {liveLinks(n.related).map((r) => (
-                <li key={r.href}>
-                  <a href={r.href} className="text-accent hover:underline">
-                    {r.label} →
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <ReadNext links={n.related} self={`/news/${n.slug}`} />
 
         {related.length > 0 && (
           <div className="mt-10">

@@ -58,7 +58,7 @@ function SystemReqsPage() {
         <div className="grid gap-3 md:grid-cols-3">
           {[
             { href: "/gta-6-release-date", label: "Release Date Hub" },
-            { href: "/analysis/engine-analysis", label: "Engine Analysis: RAGE 9" },
+            { href: "/analysis/gta-6-vs-gta-5-comparison", label: "GTA 6 vs GTA 5" },
             { href: "/gta-6-platforms", label: "GTA 6 Platforms" },
           ].map((l) => (
             <Link key={l.href} to={l.href} className="surface surface-hover p-4 block">

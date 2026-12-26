@@ -64,9 +64,9 @@ function HubRoute() {
           title: "Related Analysis",
           items: [
             {
-              href: "/analysis/rockstar-storytelling-style",
-              label: "Rockstar's Storytelling Style",
-              desc: "From CJ to Lucia.",
+              href: "/gta-6-missions",
+              label: "GTA 6 missions and chapters",
+              desc: "What each chapter unlocks.",
             },
           ],
         },

@@ -12,12 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AnalysisRouteImport } from './routes/analysis'
+import { Route as Gta6100PercentRouteImport } from './routes/gta-6-100-percent'
 import { Route as Gta6ActivitiesRouteImport } from './routes/gta-6-activities'
 import { Route as Gta6CharactersRouteImport } from './routes/gta-6-characters'
+import { Route as Gta6CheatsRouteImport } from './routes/gta-6-cheats'
 import { Route as Gta6GameplayRouteImport } from './routes/gta-6-gameplay'
-import { Route as Gta6LeonidaRouteImport } from './routes/gta-6-leonida'
 import { Route as Gta6LocationsRouteImport } from './routes/gta-6-locations'
 import { Route as Gta6MapRouteImport } from './routes/gta-6-map'
+import { Route as Gta6MissionsRouteImport } from './routes/gta-6-missions'
+import { Route as Gta6MoneyRouteImport } from './routes/gta-6-money'
 import { Route as Gta6NewsRouteImport } from './routes/gta-6-news'
 import { Route as Gta6OnlineRouteImport } from './routes/gta-6-online'
 import { Route as Gta6PcReleaseDateRouteImport } from './routes/gta-6-pc-release-date'
@@ -38,7 +41,6 @@ import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsCountdownRouteImport } from './routes/tools.countdown'
-import { Route as ToolsHypeCalculatorRouteImport } from './routes/tools.hype-calculator'
 import { Route as WikiIndexRouteImport } from './routes/wiki.index'
 import { Route as NewsCategoryCategoryRouteImport } from './routes/news.category.$category'
 import { Route as WikiTypeSlugRouteImport } from './routes/wiki.$type.$slug'
@@ -58,6 +60,11 @@ const AnalysisRoute = AnalysisRouteImport.update({
   path: '/analysis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Gta6100PercentRoute = Gta6100PercentRouteImport.update({
+  id: '/gta-6-100-percent',
+  path: '/gta-6-100-percent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Gta6ActivitiesRoute = Gta6ActivitiesRouteImport.update({
   id: '/gta-6-activities',
   path: '/gta-6-activities',
@@ -68,14 +75,14 @@ const Gta6CharactersRoute = Gta6CharactersRouteImport.update({
   path: '/gta-6-characters',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Gta6CheatsRoute = Gta6CheatsRouteImport.update({
+  id: '/gta-6-cheats',
+  path: '/gta-6-cheats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Gta6GameplayRoute = Gta6GameplayRouteImport.update({
   id: '/gta-6-gameplay',
   path: '/gta-6-gameplay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Gta6LeonidaRoute = Gta6LeonidaRouteImport.update({
-  id: '/gta-6-leonida',
-  path: '/gta-6-leonida',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Gta6LocationsRoute = Gta6LocationsRouteImport.update({
@@ -86,6 +93,16 @@ const Gta6LocationsRoute = Gta6LocationsRouteImport.update({
 const Gta6MapRoute = Gta6MapRouteImport.update({
   id: '/gta-6-map',
   path: '/gta-6-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Gta6MissionsRoute = Gta6MissionsRouteImport.update({
+  id: '/gta-6-missions',
+  path: '/gta-6-missions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Gta6MoneyRoute = Gta6MoneyRouteImport.update({
+  id: '/gta-6-money',
+  path: '/gta-6-money',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Gta6NewsRoute = Gta6NewsRouteImport.update({
@@ -188,11 +205,6 @@ const ToolsCountdownRoute = ToolsCountdownRouteImport.update({
   path: '/countdown',
   getParentRoute: () => ToolsRoute,
 } as any)
-const ToolsHypeCalculatorRoute = ToolsHypeCalculatorRouteImport.update({
-  id: '/hype-calculator',
-  path: '/hype-calculator',
-  getParentRoute: () => ToolsRoute,
-} as any)
 const WikiIndexRoute = WikiIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -213,12 +225,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/analysis': typeof AnalysisRouteWithChildren
+  '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
+  '/gta-6-cheats': typeof Gta6CheatsRoute
   '/gta-6-gameplay': typeof Gta6GameplayRoute
-  '/gta-6-leonida': typeof Gta6LeonidaRoute
   '/gta-6-locations': typeof Gta6LocationsRoute
   '/gta-6-map': typeof Gta6MapRoute
+  '/gta-6-missions': typeof Gta6MissionsRoute
+  '/gta-6-money': typeof Gta6MoneyRoute
   '/gta-6-news': typeof Gta6NewsRoute
   '/gta-6-online': typeof Gta6OnlineRoute
   '/gta-6-pc-release-date': typeof Gta6PcReleaseDateRoute
@@ -236,7 +251,6 @@ export interface FileRoutesByFullPath {
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/tools/countdown': typeof ToolsCountdownRoute
-  '/tools/hype-calculator': typeof ToolsHypeCalculatorRoute
   '/analysis/': typeof AnalysisIndexRoute
   '/news/': typeof NewsIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -247,12 +261,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
+  '/gta-6-cheats': typeof Gta6CheatsRoute
   '/gta-6-gameplay': typeof Gta6GameplayRoute
-  '/gta-6-leonida': typeof Gta6LeonidaRoute
   '/gta-6-locations': typeof Gta6LocationsRoute
   '/gta-6-map': typeof Gta6MapRoute
+  '/gta-6-missions': typeof Gta6MissionsRoute
+  '/gta-6-money': typeof Gta6MoneyRoute
   '/gta-6-news': typeof Gta6NewsRoute
   '/gta-6-online': typeof Gta6OnlineRoute
   '/gta-6-pc-release-date': typeof Gta6PcReleaseDateRoute
@@ -267,7 +284,6 @@ export interface FileRoutesByTo {
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/tools/countdown': typeof ToolsCountdownRoute
-  '/tools/hype-calculator': typeof ToolsHypeCalculatorRoute
   '/analysis': typeof AnalysisIndexRoute
   '/news': typeof NewsIndexRoute
   '/tools': typeof ToolsIndexRoute
@@ -280,12 +296,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/analysis': typeof AnalysisRouteWithChildren
+  '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
+  '/gta-6-cheats': typeof Gta6CheatsRoute
   '/gta-6-gameplay': typeof Gta6GameplayRoute
-  '/gta-6-leonida': typeof Gta6LeonidaRoute
   '/gta-6-locations': typeof Gta6LocationsRoute
   '/gta-6-map': typeof Gta6MapRoute
+  '/gta-6-missions': typeof Gta6MissionsRoute
+  '/gta-6-money': typeof Gta6MoneyRoute
   '/gta-6-news': typeof Gta6NewsRoute
   '/gta-6-online': typeof Gta6OnlineRoute
   '/gta-6-pc-release-date': typeof Gta6PcReleaseDateRoute
@@ -303,7 +322,6 @@ export interface FileRoutesById {
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/tools/countdown': typeof ToolsCountdownRoute
-  '/tools/hype-calculator': typeof ToolsHypeCalculatorRoute
   '/analysis/': typeof AnalysisIndexRoute
   '/news/': typeof NewsIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -317,12 +335,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/analysis'
+    | '/gta-6-100-percent'
     | '/gta-6-activities'
     | '/gta-6-characters'
+    | '/gta-6-cheats'
     | '/gta-6-gameplay'
-    | '/gta-6-leonida'
     | '/gta-6-locations'
     | '/gta-6-map'
+    | '/gta-6-missions'
+    | '/gta-6-money'
     | '/gta-6-news'
     | '/gta-6-online'
     | '/gta-6-pc-release-date'
@@ -340,7 +361,6 @@ export interface FileRouteTypes {
     | '/analysis/$slug'
     | '/news/$slug'
     | '/tools/countdown'
-    | '/tools/hype-calculator'
     | '/analysis/'
     | '/news/'
     | '/tools/'
@@ -351,12 +371,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/gta-6-100-percent'
     | '/gta-6-activities'
     | '/gta-6-characters'
+    | '/gta-6-cheats'
     | '/gta-6-gameplay'
-    | '/gta-6-leonida'
     | '/gta-6-locations'
     | '/gta-6-map'
+    | '/gta-6-missions'
+    | '/gta-6-money'
     | '/gta-6-news'
     | '/gta-6-online'
     | '/gta-6-pc-release-date'
@@ -371,7 +394,6 @@ export interface FileRouteTypes {
     | '/analysis/$slug'
     | '/news/$slug'
     | '/tools/countdown'
-    | '/tools/hype-calculator'
     | '/analysis'
     | '/news'
     | '/tools'
@@ -383,12 +405,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/analysis'
+    | '/gta-6-100-percent'
     | '/gta-6-activities'
     | '/gta-6-characters'
+    | '/gta-6-cheats'
     | '/gta-6-gameplay'
-    | '/gta-6-leonida'
     | '/gta-6-locations'
     | '/gta-6-map'
+    | '/gta-6-missions'
+    | '/gta-6-money'
     | '/gta-6-news'
     | '/gta-6-online'
     | '/gta-6-pc-release-date'
@@ -406,7 +431,6 @@ export interface FileRouteTypes {
     | '/analysis/$slug'
     | '/news/$slug'
     | '/tools/countdown'
-    | '/tools/hype-calculator'
     | '/analysis/'
     | '/news/'
     | '/tools/'
@@ -419,12 +443,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AnalysisRoute: typeof AnalysisRouteWithChildren
+  Gta6100PercentRoute: typeof Gta6100PercentRoute
   Gta6ActivitiesRoute: typeof Gta6ActivitiesRoute
   Gta6CharactersRoute: typeof Gta6CharactersRoute
+  Gta6CheatsRoute: typeof Gta6CheatsRoute
   Gta6GameplayRoute: typeof Gta6GameplayRoute
-  Gta6LeonidaRoute: typeof Gta6LeonidaRoute
   Gta6LocationsRoute: typeof Gta6LocationsRoute
   Gta6MapRoute: typeof Gta6MapRoute
+  Gta6MissionsRoute: typeof Gta6MissionsRoute
+  Gta6MoneyRoute: typeof Gta6MoneyRoute
   Gta6NewsRoute: typeof Gta6NewsRoute
   Gta6OnlineRoute: typeof Gta6OnlineRoute
   Gta6PcReleaseDateRoute: typeof Gta6PcReleaseDateRoute
@@ -464,6 +491,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalysisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gta-6-100-percent': {
+      id: '/gta-6-100-percent'
+      path: '/gta-6-100-percent'
+      fullPath: '/gta-6-100-percent'
+      preLoaderRoute: typeof Gta6100PercentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gta-6-activities': {
       id: '/gta-6-activities'
       path: '/gta-6-activities'
@@ -478,18 +512,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Gta6CharactersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gta-6-cheats': {
+      id: '/gta-6-cheats'
+      path: '/gta-6-cheats'
+      fullPath: '/gta-6-cheats'
+      preLoaderRoute: typeof Gta6CheatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gta-6-gameplay': {
       id: '/gta-6-gameplay'
       path: '/gta-6-gameplay'
       fullPath: '/gta-6-gameplay'
       preLoaderRoute: typeof Gta6GameplayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gta-6-leonida': {
-      id: '/gta-6-leonida'
-      path: '/gta-6-leonida'
-      fullPath: '/gta-6-leonida'
-      preLoaderRoute: typeof Gta6LeonidaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gta-6-locations': {
@@ -504,6 +538,20 @@ declare module '@tanstack/react-router' {
       path: '/gta-6-map'
       fullPath: '/gta-6-map'
       preLoaderRoute: typeof Gta6MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gta-6-missions': {
+      id: '/gta-6-missions'
+      path: '/gta-6-missions'
+      fullPath: '/gta-6-missions'
+      preLoaderRoute: typeof Gta6MissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gta-6-money': {
+      id: '/gta-6-money'
+      path: '/gta-6-money'
+      fullPath: '/gta-6-money'
+      preLoaderRoute: typeof Gta6MoneyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gta-6-news': {
@@ -646,13 +694,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsCountdownRouteImport
       parentRoute: typeof ToolsRoute
     }
-    '/tools/hype-calculator': {
-      id: '/tools/hype-calculator'
-      path: '/hype-calculator'
-      fullPath: '/tools/hype-calculator'
-      preLoaderRoute: typeof ToolsHypeCalculatorRouteImport
-      parentRoute: typeof ToolsRoute
-    }
     '/wiki/': {
       id: '/wiki/'
       path: '/'
@@ -707,13 +748,11 @@ const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
 
 interface ToolsRouteChildren {
   ToolsCountdownRoute: typeof ToolsCountdownRoute
-  ToolsHypeCalculatorRoute: typeof ToolsHypeCalculatorRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
 }
 
 const ToolsRouteChildren: ToolsRouteChildren = {
   ToolsCountdownRoute: ToolsCountdownRoute,
-  ToolsHypeCalculatorRoute: ToolsHypeCalculatorRoute,
   ToolsIndexRoute: ToolsIndexRoute,
 }
 
@@ -735,12 +774,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AnalysisRoute: AnalysisRouteWithChildren,
+  Gta6100PercentRoute: Gta6100PercentRoute,
   Gta6ActivitiesRoute: Gta6ActivitiesRoute,
   Gta6CharactersRoute: Gta6CharactersRoute,
+  Gta6CheatsRoute: Gta6CheatsRoute,
   Gta6GameplayRoute: Gta6GameplayRoute,
-  Gta6LeonidaRoute: Gta6LeonidaRoute,
   Gta6LocationsRoute: Gta6LocationsRoute,
   Gta6MapRoute: Gta6MapRoute,
+  Gta6MissionsRoute: Gta6MissionsRoute,
+  Gta6MoneyRoute: Gta6MoneyRoute,
   Gta6NewsRoute: Gta6NewsRoute,
   Gta6OnlineRoute: Gta6OnlineRoute,
   Gta6PcReleaseDateRoute: Gta6PcReleaseDateRoute,

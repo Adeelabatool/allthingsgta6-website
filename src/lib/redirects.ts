@@ -35,6 +35,14 @@ export const REDIRECTS: Record<string, string> = {
   // Weapons
   "/wiki/weapons/guns-overview": "/gta-6-weapons",
   "/wiki/weapons/melee-weapons": "/gta-6-weapons",
+  "/gta-6-leonida": "/gta-6-map",
+  // Short opinion pieces and toys retired in December 2026
+  "/analysis/engine-analysis": "/gta-6-gameplay",
+  "/analysis/rockstar-storytelling-style": "/gta-6-missions",
+  "/analysis/marketing-strategy-breakdown": "/gta-6-trailers",
+  "/news/insider-leak-analysis": "/gta-6-news",
+  "/news/category/leaks": "/news",
+  "/tools/hype-calculator": "/tools",
   // Online, price, PC
   "/analysis/multiplayer-expectations": "/gta-6-online",
   "/news/pre-order-rumors": "/gta-6-price",

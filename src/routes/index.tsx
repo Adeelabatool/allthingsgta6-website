@@ -32,34 +32,49 @@ const HOME_SCHEMA = {
 
 const START_HERE = [
   {
+    href: "/gta-6-missions",
+    title: "Missions and points of no return",
+    desc: "The mission to stop before in every chapter.",
+  },
+  {
+    href: "/gta-6-money",
+    title: "How to make money",
+    desc: "The best method for the chapter you're in.",
+  },
+  {
     href: "/wiki/gangs/police-system",
-    title: "How to lose the cops in GTA 6",
+    title: "How to lose the cops",
     desc: "Six stars, every Heat icon and how to clear it.",
   },
   {
+    href: "/gta-6-cheats",
+    title: "All 61 cheats",
+    desc: "Search any code and see how to unlock it.",
+  },
+  {
     href: "/gta-6-map",
-    title: "GTA 6 map: size, counties and cities",
+    title: "Map, counties and towns",
     desc: "All five counties, and why size figures differ.",
   },
   {
+    href: "/gta-6-vehicles",
+    title: "Fastest cars and bikes",
+    desc: "Ranked by the game's own stats.",
+  },
+  {
+    href: "/gta-6-weapons",
+    title: "All 53 guns and prices",
+    desc: "And the cheap ones that hit just as hard.",
+  },
+  {
+    href: "/wiki/gangs/main-gangs-overview",
+    title: "All gangs and hideouts",
+    desc: "Eight gangs, 39 hideouts and who buys the loot.",
+  },
+  {
     href: "/gta-6-characters",
-    title: "GTA 6 characters and full cast",
-    desc: "Who everyone is, who plays them and who is playable.",
-  },
-  {
-    href: "/wiki/characters/jason",
-    title: "Jason Duval: age, height and is he a cop?",
-    desc: "Every fact with its source.",
-  },
-  {
-    href: "/wiki/characters/lucia",
-    title: "Lucia Caminos: age, ethnicity and why she was in jail",
-    desc: "What the game confirms, and what is still unclear.",
-  },
-  {
-    href: "/gta-6-gameplay",
-    title: "GTA 6 gameplay",
-    desc: "Switching characters, robberies, driving and activities.",
+    title: "Characters and full cast",
+    desc: "Who everyone is and who plays them.",
   },
 ];
 
@@ -121,7 +136,7 @@ function Index() {
                 color: "var(--color-primary)",
               }}
             >
-              📡 Intelligence Platform
+              Out now on PS5 and Xbox Series X|S
             </div>
             <h1
               className="text-5xl md:text-[52px] font-bold leading-[1.05] mb-4"
@@ -132,21 +147,22 @@ function Index() {
               <span className="text-accent">All in one place.</span>
             </h1>
             <p className="text-base leading-relaxed mb-7 max-w-[480px] text-muted-foreground">
-              News, wiki, analysis and tools — built for fans who want more than headlines.
+              Clear guides for missions, money, police and 100%. Every page shows where its facts
+              come from.
             </p>
             <div className="flex flex-wrap gap-2.5">
               <Link
-                to="/news"
+                to="/gta-6-missions"
                 className="inline-flex items-center gap-1.5 rounded-md px-5 py-2.5 text-[13px] font-semibold text-white border-0 transition-transform hover:scale-[1.02]"
                 style={{
                   background:
                     "linear-gradient(135deg, oklch(0.72 0.25 330) 0%, oklch(0.6 0.2 300) 50%, oklch(0.78 0.18 200) 100%)",
                 }}
               >
-                Latest News →
+                Start with the missions →
               </Link>
               <Link
-                to="/tools"
+                to="/gta-6-100-percent"
                 className="inline-flex items-center gap-1.5 rounded-md px-5 py-2.5 text-[13px] font-semibold transition-colors hover:bg-accent/15"
                 style={{
                   border: "1px solid oklch(0.78 0.18 200 / 0.4)",
@@ -154,7 +170,7 @@ function Index() {
                   color: "var(--color-accent)",
                 }}
               >
-                Explore Tools
+                100% checklist
               </Link>
             </div>
           </div>
@@ -163,7 +179,7 @@ function Index() {
       </section>
 
       {/* Start Here: the guides most readers search for */}
-      <Section title="Start Here" subtitle="The questions GTA 6 players ask most">
+      <Section title="Start Here" subtitle="Guides for playing right now">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {START_HERE.map((g) => (
             <a key={g.href} href={g.href} className="surface surface-hover p-5 block">
@@ -233,8 +249,8 @@ function Index() {
       </Section>
 
       {/* Tools Preview */}
-      <Section title="Interactive Tools" subtitle="Engage with the data" href="/tools">
-        <div className="grid gap-4 md:grid-cols-2">
+      <Section title="Interactive Tools" subtitle="Free, no sign-up" href="/tools">
+        <div className="grid gap-4 md:grid-cols-3">
           <ToolCard
             href="/tools/countdown"
             title="Release Countdown"
@@ -242,10 +258,16 @@ function Index() {
             icon="🟢"
           />
           <ToolCard
-            href="/tools/hype-calculator"
-            title="Hype Calculator"
-            desc="Quantify your anticipation."
-            icon="📈"
+            href="/gta-6-100-percent"
+            title="100% Checklist"
+            desc="Tick off all 35 requirements as you play."
+            icon="✅"
+          />
+          <ToolCard
+            href="/gta-6-cheats"
+            title="Cheat Finder"
+            desc="Search all 61 cheat codes."
+            icon="🎮"
           />
         </div>
       </Section>

@@ -3,7 +3,12 @@ import { SiteShell } from "@/components/SiteShell";
 import type { ReactNode } from "react";
 
 export function PillarHub({
-  eyebrow, title, lede, intro, relaxedTitle, sections,
+  eyebrow,
+  title,
+  lede,
+  intro,
+  relaxedTitle,
+  sections,
 }: {
   eyebrow: string;
   title: string;
@@ -16,7 +21,11 @@ export function PillarHub({
     <SiteShell>
       <header className="container-page pt-12 pb-8">
         <span className="chip chip-hot">{eyebrow}</span>
-        <h1 className={`heading-display text-4xl md:text-7xl mt-4 max-w-4xl${relaxedTitle ? " leading-tight" : ""}`}>{title}</h1>
+        <h1
+          className={`heading-display text-4xl md:text-7xl mt-4 max-w-4xl${relaxedTitle ? " leading-tight" : ""}`}
+        >
+          {title}
+        </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-3xl">{lede}</p>
         {intro && <p className="mt-4 max-w-3xl text-foreground/90 leading-relaxed">{intro}</p>}
       </header>

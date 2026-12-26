@@ -28,9 +28,7 @@ export function Countdown({ variant = "default" }: { variant?: "default" | "larg
     { label: t.released ? "Seconds" : "Seconds", value: t.seconds },
   ];
 
-  const sizing = variant === "large"
-    ? "text-5xl md:text-7xl"
-    : "text-3xl md:text-4xl";
+  const sizing = variant === "large" ? "text-5xl md:text-7xl" : "text-3xl md:text-4xl";
 
   if (t.released) {
     return (
@@ -61,9 +59,7 @@ export function Countdown({ variant = "default" }: { variant?: "default" | "larg
               key={c.label}
               className="text-center rounded-md bg-green-500/10 py-3 md:py-4 border border-green-500/20"
             >
-              <div
-                className={`font-display font-extrabold tabular-nums ${sizing} text-green-400`}
-              >
+              <div className={`font-display font-extrabold tabular-nums ${sizing} text-green-400`}>
                 {String(c.value).padStart(2, "0")}
               </div>
               <div className="mt-1 text-[10px] md:text-xs uppercase tracking-widest text-green-400/70">
@@ -95,7 +91,10 @@ export function Countdown({ variant = "default" }: { variant?: "default" | "larg
       </div>
       <div className="grid grid-cols-4 gap-2 md:gap-4">
         {cells.map((c) => (
-          <div key={c.label} className="text-center rounded-md bg-secondary/60 py-3 md:py-4 border border-border">
+          <div
+            key={c.label}
+            className="text-center rounded-md bg-secondary/60 py-3 md:py-4 border border-border"
+          >
             <div className={`font-display font-extrabold tabular-nums ${sizing} text-foreground`}>
               {String(c.value).padStart(2, "0")}
             </div>

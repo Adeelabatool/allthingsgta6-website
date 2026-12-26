@@ -69,6 +69,12 @@ export const charactersPage: SitePage = {
     },
     {
       heading: "Who knows who: the four circles",
+      cta: {
+        title: "Follow them through the story",
+        text: "Five chapters, 91 missions and no plot spoilers.",
+        href: "/gta-6-missions",
+        label: "Mission guide",
+      },
       body: ["The cast makes more sense in groups. Jason and Lucia are the link between them."],
       table: {
         head: ["Circle", "Who is in it", "What they do"],
@@ -133,6 +139,12 @@ export const charactersPage: SitePage = {
     },
     {
       heading: "Ages and heights of GTA 6 characters",
+      cta: {
+        title: "Is Jason really a cop?",
+        text: "See every clue fans found and what the game shows.",
+        href: "/wiki/characters/jason",
+        label: "Get the answer",
+      },
       body: [
         "These come from driver's licences found in the game. Rockstar hasn't published ages for the rest of the cast.",
       ],

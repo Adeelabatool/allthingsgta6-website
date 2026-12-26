@@ -1,3 +1,5 @@
+import { gangs } from "@/data/guides/gangs";
+import { viceCity } from "@/data/guides/vice-city";
 import { jason } from "@/data/guides/jason";
 import { lucia } from "@/data/guides/lucia";
 import { policeSystem } from "@/data/guides/police";
@@ -16,7 +18,7 @@ export interface WikiEntry extends Publishable {
   background?: string;
   roleInGta6?: string;
   details?: { label: string; value: string }[];
-  related?: { type: WikiType | "pillar"; href: string; label: string }[];
+  related?: { type: WikiType | "pillar"; href: string; label: string; desc?: string }[];
   trivia?: string[];
   updates?: string;
   seoTitle?: string;
@@ -132,12 +134,6 @@ export const wiki: WikiEntry[] = [
         heading: "Fact versus interpretation",
         body: [
           "Confirmed: friendship with Jason, association with Brian, Coast Guard monitoring and a paranoid personality. Interpretation: Cal may provide information, surveillance or mission leads.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
         ],
       },
       {
@@ -258,16 +254,8 @@ export const wiki: WikiEntry[] = [
         ],
       },
       {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
         heading: "What is still not confirmed",
-        body: [
-          "Rockstar has not revealed Boobie's role in the story's missions.",
-        ],
+        body: ["Rockstar has not revealed Boobie's role in the story's missions."],
       },
     ],
     evidence: [
@@ -381,12 +369,6 @@ export const wiki: WikiEntry[] = [
           "Rockstar has not detailed Raul's crew, named heists, vehicles, weapons or safehouses, or whether he is a recurring planner or a temporary partner.",
         ],
       },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
     ],
     evidence: [
       {
@@ -434,174 +416,9 @@ export const wiki: WikiEntry[] = [
   jason,
   lucia,
   // Map
-  {
-    slug: "vice-city",
-    pendingRevision: {
-      publishAt: "2026-09-09T13:00:00Z",
-      lastVerified: "2026-09-09",
-      note: "Day 13 of the 30-day plan: upgraded entity page.",
-      changes: {
-        seoTitle: "GTA 6 Vice City: What Rockstar’s Modern Miami Looks Like",
-        metaDescription:
-          "Vice City returns in GTA 6 as a modern Miami-inspired metropolis inside Leonida. Here’s what Rockstar has officially shown so far.",
-        overview:
-          "Vice City is back, but GTA 6's version is much larger in concept than the city players remember from 2002.",
-        intro: [
-          "Rockstar now places Vice City inside the wider state of Leonida, allowing the series to move between neon nightlife, beaches, high-rise business districts, suburbs, ports and a much larger road network.",
-        ],
-        sections: [
-          {
-            heading: "Is Vice City based on Miami?",
-            body: [
-              "Yes. Vice City has always been Rockstar's fictional interpretation of Miami, and GTA 6 makes the connection unmistakable.",
-              "Official footage includes pastel hotels, broad beaches, luxury towers, causeways, nightlife, exotic cars, marinas and neighborhoods that echo modern Miami culture.",
-              "The important distinction is that GTA 6 is satire, not a geographic simulator. Rockstar combines and exaggerates real-world influences.",
-            ],
-          },
-          {
-            heading: "What has changed since GTA: Vice City?",
-            body: [
-              "The biggest change is time.",
-              "The 2002 game was heavily shaped by 1980s Miami. GTA 6 is explicitly contemporary. Phones, livestream-style clips, viral behavior, influencer culture and modern nightlife all form part of the city's identity.",
-              "That gives Rockstar a new social target while retaining the neon visual language associated with Vice City.",
-            ],
-          },
-          {
-            heading: "Vice City is not the whole GTA 6 map",
-            body: [
-              "This is one of the easiest misconceptions to correct.",
-              "GTA 6 takes place across Leonida. Rockstar has also named the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park.",
-              "Vice City is the center of gravity, not the border of the game.",
-            ],
-          },
-          {
-            heading: "What can players do in Vice City?",
-            body: [
-              "The Extended Look shows driving, robberies, police pursuits, nightlife, apartment scenes, sports, shopping/customization environments and criminal activity across the city.",
-              "Rockstar has not yet published a final activity directory, so our [GTA 6 activities guide](/gta-6-activities) separates clearly playable activities from things merely visible in footage.",
-            ],
-          },
-          {
-            heading: "Does Vice City have enterable interiors?",
-            body: [
-              "Official footage shows a wide range of interior spaces.",
-              "That supports the conclusion that interiors matter to GTA 6's world design. It does not confirm the common rumor that “every building” or a fixed percentage of buildings can be entered.",
-            ],
-          },
-          {
-            heading: "Real Miami vs Vice City",
-            body: [
-              "Part of the fun is recognizing inspirations. South Beach, downtown/Brickell-style towers, Wynwood-like art districts and Miami's boating culture all appear to influence Rockstar's design.",
-              "We recommend framing comparison pages around visual evidence rather than claiming exact one-to-one matches.",
-            ],
-          },
-          {
-            heading: "Bottom line",
-            body: [
-              "GTA 6's Vice City keeps the sun, neon and excess of the classic setting but relocates it into the social-media era and a far larger state-scale world.",
-              "See the [GTA 6 map](/gta-6-map) and [all confirmed locations](/gta-6-locations).",
-            ],
-          },
-          {
-            heading: "Vice City’s role in GTA VI",
-            body: [
-              "Rockstar’s tagline “Vice City, USA” makes the city the cultural centre of the game, but GTA VI clearly extends beyond it into the wider state of Leonida. Vice City is therefore a city within Leonida, not a synonym for the whole map.",
-              "Official imagery shows beaches, high-rise districts, nightlife, highways, ports, shopping, dense pedestrian spaces and social-media satire. The city is both a location and a narrative machine for fame, crime, money and spectacle.",
-            ],
-          },
-          {
-            heading: "What is new compared with the 2002 Vice City",
-            body: [
-              "The modern version is not a simple remake of the 2002 game world. Rockstar is depicting a contemporary metropolis with smartphone-era culture, viral video behavior, modern vehicles and a wider state around it. The useful comparison is thematic continuity plus a new scale and era, not street-for-street equivalence.",
-            ],
-          },
-          {
-            heading: "Named places in Vice City",
-            body: [
-              "Rockstar has named some Vice City businesses and places, such as Boobie Ike’s businesses, Only Raw Records and the Ultimate Edition service locations. More will be added here as Rockstar names them.",
-            ],
-          },
-          {
-            heading: "How to read the evidence labels",
-            body: [
-              "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-            ],
-          },
-          {
-            heading: "What is still not confirmed",
-            body: [
-              "Rockstar has not published a full list of Vice City districts or a final activity directory.",
-            ],
-          },
-        ],
-        evidence: [
-          {
-            kind: "confirmed",
-            usage: "Primary-source facts are stated directly and dated.",
-          },
-          {
-            kind: "observed",
-            usage:
-              "Details visible in official footage are described as observations, not automatically named features.",
-          },
-          {
-            kind: "reported",
-            usage:
-              "Third-party context is attributed and kept separate from Rockstar confirmation.",
-          },
-          {
-            kind: "speculation",
-            usage: "Open questions are identified instead of converted into facts.",
-          },
-        ],
-        sources: [
-          {
-            label: "Rockstar Games - Only in Leonida: People & Places",
-            url: "https://www.rockstargames.com/VI/only-in-leonida",
-          },
-          {
-            label: "Rockstar Games - GTA VI Screenshots",
-            url: "https://www.rockstargames.com/VI/downloads/screenshots",
-          },
-          {
-            label: "PC Gamer - GTA 6 Map",
-            url: "https://www.pcgamer.com/games/grand-theft-auto/gta6-map/",
-          },
-        ],
-      },
-    },
-    type: "map",
-    name: "Vice City",
-    overview:
-      "Vice City returns as the central urban setting of GTA VI, reimagined as a modern Miami analog within the state of Leonida.",
-    background:
-      "Vice City debuted in 2002 as a 1980s-themed standalone. GTA VI brings the city into contemporary 2026, with neon corridors, art-deco neighborhoods, and beachfront sprawl.",
-    roleInGta6:
-      "Primary city hub. Most missions, story beats, and online content are expected to center here.",
-    details: [
-      { label: "State", value: "Leonida" },
-      { label: "Inspired by", value: "Miami, FL" },
-      { label: "Era", value: "Contemporary 2026" },
-    ],
-    related: [
-      { type: "pillar", href: "/gta-6-map", label: "GTA 6 Map Hub" },
-    ],
-    trivia: ["Trailer shows a Spring Breakers-inspired beach sequence."],
-  },
+  viceCity,
   // Gangs
-  {
-    slug: "main-gangs-overview",
-    type: "gangs",
-    name: "Main Gangs Overview",
-    overview:
-      "Vice City's gang ecosystem includes street crews, cartels, biker MCs, and corporate-criminal hybrids.",
-    background:
-      "Gangs historically gate territory, missions, and reputation systems. GTA VI is expected to use dynamic gang-territory shifts.",
-    roleInGta6: "Enemies, allies, and territory-control opponents.",
-    details: [{ label: "Number of factions", value: "Not announced" }],
-    related: [{ type: "gangs", href: "/wiki/gangs/police-system", label: "Police System" }],
-    trivia: ["Cartel storylines tie into the swamp/Keys smuggling regions."],
-  },
+  gangs,
   policeSystem,
 ];
 

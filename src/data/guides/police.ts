@@ -160,6 +160,12 @@ export const policeSystem: WikiEntry = {
     },
     {
       heading: "Why the cops keep finding you",
+      cta: {
+        title: "Robbing for money?",
+        text: "Pick the jobs that pay best for the risk in your chapter.",
+        href: "/gta-6-money",
+        label: "See the payouts",
+      },
       body: ["These are the mistakes the guides warn about:"],
       table: {
         head: ["Mistake", "What to do instead"],
@@ -207,6 +213,12 @@ export const policeSystem: WikiEntry = {
     },
     {
       heading: "GTA 6 police vs GTA 5 police",
+      cta: {
+        title: "Coming from GTA 5?",
+        text: "Police aren't the only change. See what else works differently.",
+        href: "/analysis/gta-6-vs-gta-5-comparison",
+        label: "GTA 6 vs GTA 5",
+      },
       table: {
         head: ["Feature", "GTA 5", "GTA 6"],
         rows: [
@@ -240,7 +252,7 @@ export const policeSystem: WikiEntry = {
     },
     {
       q: "Is there a cheat to remove the wanted level?",
-      a: "One guide that lists the cheats says no code lowers your wanted level or clears Heat. The codes it lists only raise them.",
+      a: "No. None of the [61 cheats](/gta-6-cheats) lowers your wanted level or clears Heat. Two of them raise it.",
     },
     {
       q: "Can you respray a car to lose the cops?",

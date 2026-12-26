@@ -2,10 +2,11 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleJsonLd } from "@/components/StructuredData";
-import { EvidenceStatusTable } from "@/components/Evidence";
 import { LastVerified } from "@/components/LastVerified";
 import { InlineText } from "@/components/InlineText";
-import { Contents, FaqList, GuideFigure, QuickAnswer, headingId } from "@/components/GuideParts";
+import { GuideBody, ReadTime, readMinutes } from "@/components/GuideBody";
+import { Contents, QuickAnswer } from "@/components/GuideParts";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { allWiki, wikiBySlug, publicWiki, wikiTypes, type WikiEntry } from "@/data/wiki";
 import { parsePublishAt } from "@/lib/publishing";
 import { SECTION_CRUMBS, articleHead, type Crumb } from "@/lib/seo";
@@ -80,6 +81,7 @@ function WikiEntryPage() {
 
   return (
     <SiteShell>
+      <ReadingProgress />
       {/* Entity pages are evergreen reference, so Article rather than NewsArticle. */}
       <ArticleJsonLd
         type="Article"
@@ -102,6 +104,9 @@ function WikiEntryPage() {
             {w.title ?? w.name}
           </h1>
           {w.lastVerified && <LastVerified date={w.lastVerified} />}
+          {w.sections?.length ? (
+            <ReadTime minutes={readMinutes(w.sections, w.faq, w.intro)} />
+          ) : null}
 
           {w.quickAnswer ? <QuickAnswer text={w.quickAnswer} /> : null}
 
@@ -117,89 +122,46 @@ function WikiEntryPage() {
             />
           ) : null}
 
-          {w.sections?.length ? (
-            w.sections.map((sec) => (
-              <section key={sec.heading} className="mt-8">
-                <h2
-                  id={headingId(sec.heading)}
-                  className="scroll-mt-32 text-xl md:text-2xl font-extrabold tracking-tight"
-                >
-                  {sec.heading}
-                </h2>
-                {sec.body?.map((para, i) => (
-                  <p key={i} className="mt-3 text-foreground/90 leading-relaxed">
-                    <InlineText text={para} />
-                  </p>
-                ))}
-                {sec.table ? <EntryTable table={sec.table} /> : null}
-                {sec.image ? <GuideFigure image={sec.image} /> : null}
-              </section>
-            ))
-          ) : (
-            <>
-              <Section title="Overview">{w.overview}</Section>
-              <Section title="Background">{w.background}</Section>
-              <Section title="Role in GTA 6">{w.roleInGta6}</Section>
-            </>
-          )}
-
-          {w.faq?.length ? <FaqList items={w.faq} /> : null}
-
-          {w.details?.length ? (
-            <Section title="Details">
-              <dl className="grid sm:grid-cols-2 gap-3">
-                {w.details.map((d) => (
-                  <div key={d.label} className="surface p-3">
-                    <dt className="text-xs uppercase tracking-widest text-muted-foreground">
-                      {d.label}
-                    </dt>
-                    <dd className="mt-1 font-semibold">{d.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Section>
-          ) : null}
-
-          {w.trivia?.length ? (
-            <Section title="Trivia / Notes">
-              <ul className="list-disc pl-5 space-y-1.5">
-                {w.trivia.map((t, i) => (
-                  <li key={i}>{t}</li>
-                ))}
-              </ul>
-            </Section>
-          ) : null}
-
-          {w.updates && <Section title="Updates">{w.updates}</Section>}
-
-          {w.sources?.length ? (
-            <Section title="Sources and verification">
-              <ul className="space-y-1.5">
-                {w.sources.map((src) => (
-                  <li key={src.label}>
-                    {src.url ? (
-                      <a
-                        href={src.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-accent underline"
-                      >
-                        {src.label} →
-                      </a>
-                    ) : (
-                      src.label
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Section>
-          ) : null}
-
-          {w.evidence?.length ? (
-            <div className="mt-8">
-              <EvidenceStatusTable rows={w.evidence} />
-            </div>
-          ) : null}
+          <GuideBody
+            self={`/wiki/${w.type}/${w.slug}`}
+            sections={w.sections ?? []}
+            faq={w.faq}
+            related={w.related}
+            sources={w.sources}
+            evidence={w.evidence}
+          >
+            {w.sections?.length ? null : (
+              <>
+                <Section title="Overview">{w.overview}</Section>
+                <Section title="Background">{w.background}</Section>
+                <Section title="Role in GTA 6">{w.roleInGta6}</Section>
+              </>
+            )}
+            {w.details?.length ? (
+              <Section title="Details">
+                <dl className="grid sm:grid-cols-2 gap-3">
+                  {w.details.map((d) => (
+                    <div key={d.label} className="surface p-3">
+                      <dt className="text-xs uppercase tracking-widest text-muted-foreground">
+                        {d.label}
+                      </dt>
+                      <dd className="mt-1 font-semibold">{d.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Section>
+            ) : null}
+            {w.trivia?.length ? (
+              <Section title="Trivia / Notes">
+                <ul className="list-disc pl-5 space-y-1.5">
+                  {w.trivia.map((t, i) => (
+                    <li key={i}>{t}</li>
+                  ))}
+                </ul>
+              </Section>
+            ) : null}
+            {w.updates && <Section title="Updates">{w.updates}</Section>}
+          </GuideBody>
         </div>
 
         <aside className="space-y-6">
@@ -242,45 +204,6 @@ function WikiEntryPage() {
         </aside>
       </article>
     </SiteShell>
-  );
-}
-
-function EntryTable({
-  table,
-}: {
-  table: NonNullable<NonNullable<WikiEntry["sections"]>[number]["table"]>;
-}) {
-  return (
-    <div className="mt-4 overflow-x-auto surface">
-      <table className="w-full text-sm">
-        <thead>
-          <tr>
-            {table.head.map((h) => (
-              <th
-                key={h}
-                className="text-left px-4 py-2.5 text-xs uppercase tracking-widest text-muted-foreground border-b border-border"
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row, i) => (
-            <tr key={i}>
-              {row.map((cell, j) => (
-                <td
-                  key={j}
-                  className={`px-4 py-2.5 border-b border-border/50 ${j === 0 ? "font-semibold text-foreground" : "text-foreground/90"}`}
-                >
-                  <InlineText text={cell} />
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 

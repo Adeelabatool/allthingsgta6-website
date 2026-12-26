@@ -70,6 +70,12 @@ export const jason: WikiEntry = {
     },
     {
       heading: "Is Jason a cop or a fed?",
+      cta: {
+        title: "Meet the rest of the cast",
+        text: "See who works with Jason, who plays them, and who is playable.",
+        href: "/gta-6-characters",
+        label: "See the full cast",
+      },
       body: [
         "No. Guides written after launch agree that nothing in the story makes Jason a police officer, a federal agent or an informant.",
         "The theory spread in May 2025, after Trailer 2. This is where each clue led:",
@@ -109,6 +115,12 @@ export const jason: WikiEntry = {
     },
     {
       heading: "Playing as Jason",
+      cta: {
+        title: "Starting as Jason?",
+        text: "Save $5,000 the right way before Chapter 1 ends, or you lose it.",
+        href: "/gta-6-missions",
+        label: "Points of no return",
+      },
       table: {
         head: ["Question", "Answer"],
         rows: [

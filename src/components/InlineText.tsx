@@ -17,8 +17,7 @@ import { isLinkTargetLive } from "@/lib/related";
 const INLINE_LINK = /\[([^\]\n]+)\]\((\/[^)\s]*)\)/g;
 
 export type InlineSegment =
-  | { kind: "text"; text: string }
-  | { kind: "link"; text: string; href: string };
+  { kind: "text"; text: string } | { kind: "link"; text: string; href: string };
 
 /** Splits a string into text and internal-link segments. */
 export function parseInlineLinks(text: string): InlineSegment[] {

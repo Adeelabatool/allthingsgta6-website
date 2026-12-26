@@ -1,5 +1,7 @@
+import { mapVsGta5 } from "@/data/guides/map-vs-gta5";
+import { vsGta5 } from "@/data/guides/vs-gta5";
 import type { EvidenceRow } from "@/lib/evidence";
-import type { PageSection } from "@/data/pages";
+import type { Faq, PageSection } from "@/data/pages";
 import { publicEntry, publicOnly, type PendingRevision, type Publishable } from "@/lib/publishing";
 
 export interface AnalysisArticle extends Publishable {
@@ -10,6 +12,11 @@ export interface AnalysisArticle extends Publishable {
   context?: string;
   breakdown?: { heading: string; body: string }[];
   evidence?: { label: string; url: string }[];
+  /** Two or three sentences that fully answer the title. Replaces the hook. */
+  quickAnswer?: string;
+  /** Adds an "In this guide" list of jump links. */
+  showContents?: boolean;
+  faq?: Faq[];
   /** Direct-answer paragraphs above the first heading. */
   intro?: string[];
   /** Long-form body. When present it replaces `context` and `breakdown`. */
@@ -19,7 +26,7 @@ export interface AnalysisArticle extends Publishable {
   /** Optional: omitted when the piece closes with a plain conclusion section. */
   finalInsight?: string;
   date: string;
-  related?: { type: "wiki" | "news" | "pillar"; href: string; label: string }[];
+  related?: { type: "wiki" | "news" | "pillar"; href: string; label: string; desc?: string }[];
   seoTitle?: string;
   metaDescription?: string;
   /** Per-article evidence status table. */
@@ -131,12 +138,6 @@ export const analyses: AnalysisArticle[] = [
         heading: "Value beyond raw item count",
         body: [
           "Counting bonuses alone can be misleading. A player who cares about cars and customization may value the Cheetah, safehouse vehicles and mod shops heavily, while a story-only player may not. So the better choice depends on what kind of player you are.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
         ],
       },
     ],
@@ -276,12 +277,6 @@ export const analyses: AnalysisArticle[] = [
           "The August 2026 presentation confirms that many of Trailer 2’s cinematic-looking situations sit inside a broader game with extensive in-game footage. Where the Extended Look shows related mechanics directly, update the Trailer 2 article with a “now confirmed by later footage” note.",
         ],
       },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
     ],
     evidenceStatus: [
       {
@@ -343,171 +338,7 @@ export const analyses: AnalysisArticle[] = [
       },
     ],
   },
-  {
-    slug: "gta-6-map-vs-gta-5",
-    title: "GTA 6 Map vs GTA 5: How Leonida Compares With Los Santos and Blaine County",
-    hook: "GTA 6's map is not simply “GTA V but bigger.”",
-    status: "scheduled",
-    publishAt: "2026-09-28T13:00:00Z",
-    date: "2026-09-26",
-    lastVerified: "2026-09-28",
-    seoTitle: "GTA 6 Map vs GTA 5: How Leonida Compares With Los Santos and Blaine County",
-    metaDescription:
-      "Compare GTA 6’s Leonida map with GTA 5’s Los Santos and Blaine County using official regions, world design and clearly labeled size evidence.",
-    intro: [
-      "The more meaningful difference is structure. GTA V centers on Los Santos and Blaine County inside a single island version of Southern San Andreas. GTA 6 is explicitly framed around the state of Leonida, with multiple named regions built around very different types of travel and activity.",
-    ],
-    sections: [
-      {
-        heading: "GTA 6 vs GTA 5 world structure",
-        table: {
-          head: ["GTA V", "GTA 6"],
-          rows: [
-            ["Los Santos", "Vice City"],
-            ["Blaine County", "Multiple Leonida regions"],
-            [
-              "Desert/mountain countryside",
-              "Wetlands, Keys, national park, coastal and industrial regions",
-            ],
-            ["2013 simulation target", "2026 current-generation target"],
-            ["Three protagonists", "Two protagonists: Jason and Lucia"],
-          ],
-        },
-      },
-      {
-        heading: "Urban density",
-        body: [
-          "Los Santos was extraordinary in 2013, but much of its city environment was built for PS3/Xbox 360-era constraints.",
-          "GTA 6's official footage shows denser crowds, richer interiors, more complex lighting and a much more socially active Vice City.",
-          "That generational difference may matter more to day-to-day play than raw square mileage.",
-        ],
-      },
-      {
-        heading: "Region variety",
-        body: [
-          "Rockstar has officially named six major GTA 6 areas: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park.",
-          "The variety suggests more deliberate regional identities than a simple urban-versus-desert split.",
-        ],
-      },
-      {
-        heading: "Is GTA 6's map twice as big?",
-        body: [
-          "“2x GTA V” is not an official Rockstar figure.",
-          "Community mapping projects and leak-based reconstructions have produced estimates, and recent reporting has described a very large world. But Rockstar has not published a final square-mile comparison with GTA V.",
-          "Our map hub labels numerical estimates separately from official geography.",
-        ],
-      },
-      {
-        heading: "Water matters more",
-        body: [
-          "GTA V had a huge coastline, but much of the surrounding ocean functioned as a boundary.",
-          "Leonida's Keys, wetlands, marinas, airboats and diving footage suggest water routes may be woven more deeply into normal travel and activities.",
-        ],
-      },
-      {
-        heading: "GTA 6 has a different density goal",
-        body: [
-          "The Extended Look's strongest contrast with GTA V is not distance. It is how many things appear to happen within that distance.",
-          "More visible interiors, richer pedestrian behavior, activity spaces and environmental interactions can make a map feel larger because players have more reasons to stop.",
-        ],
-      },
-      {
-        heading: "Bottom line",
-        body: [
-          "GTA 6 is clearly a generational expansion over GTA V, but an unofficial square-mile multiplier does not capture that difference.",
-          "The best comparison is scale + density + regional variety + simulation.",
-          "See the [GTA 6 map hub](/gta-6-map) for continuously updated geography.",
-        ],
-      },
-      {
-        heading: "The comparison problem",
-        body: [
-          "GTA VI map-size claims are currently a mixture of official marketing language, preview reporting, leaked-map discussion and community reconstruction. GTA V has a known released world that can be measured, while GTA VI does not yet have an official final map image or square-mile figure.",
-          "A credible comparison starts by stating that asymmetry instead of placing two precise numbers side by side.",
-        ],
-      },
-      {
-        heading: "What can be compared safely",
-        body: [
-          "We can compare world composition: GTA V centers Los Santos and Blaine County, while GTA VI officially spans Vice City plus at least five additional named Leonida regions. We can compare environmental variety and the number of headline regions. We can also discuss reported size claims as reported, not confirmed.",
-          "This is more defensible than promising “2x” or “3x” without a shared measurement method.",
-        ],
-      },
-      {
-        heading: "Reported size comparisons vs official measurements",
-        body: [
-          "When an outlet reports that Rockstar representatives or invited creators compared the world with another Rockstar game, we cite that outlet and label it “reported.” It moves to the confirmed table only if Rockstar publishes it directly.",
-          "Community map dimensions are kept separate, with their method and date, because reconstructions change as new evidence appears.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
-        heading: "What is still not confirmed",
-        body: [
-          "Rockstar has not published an official measurement of the GTA 6 map.",
-        ],
-      },
-    ],
-    evidenceStatus: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "Rockstar Games - Only in Leonida: People & Places",
-        url: "https://www.rockstargames.com/VI/only-in-leonida",
-      },
-      {
-        label: "PC Gamer - GTA 6 Map",
-        url: "https://www.pcgamer.com/games/grand-theft-auto/gta6-map/",
-      },
-      {
-        label: "GTABase - GTA 6 Map",
-        url: "https://www.gtabase.com/gta-6/map/",
-      },
-      {
-        label: "PC Gamer - GTA 6: What We Know",
-        url: "https://www.pcgamer.com/grand-theft-auto/gta-6-guide/",
-      },
-    ],
-    related: [
-      {
-        type: "pillar",
-        href: "/gta-6-map",
-        label: "GTA 6 Map",
-      },
-      {
-        type: "pillar",
-        href: "/gta-6-locations",
-        label: "GTA 6 Locations",
-      },
-      {
-        type: "pillar",
-        href: "/gta-6-leonida",
-        label: "Leonida",
-      },
-    ],
-  },
+  mapVsGta5,
   {
     slug: "trailer-1-breakdown",
     pendingRevision: {
@@ -606,12 +437,6 @@ export const analyses: AnalysisArticle[] = [
               "Jason’s biography, Lucia’s fuller backstory, the six headline regions and the named supporting cast all came later. Those are marked here as “later confirmed” rather than folded back into Trailer 1, which would imply the trailer said more than it did.",
             ],
           },
-          {
-            heading: "How to read the evidence labels",
-            body: [
-              "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-            ],
-          },
         ],
         evidenceStatus: [
           {
@@ -684,160 +509,9 @@ export const analyses: AnalysisArticle[] = [
     finalInsight:
       "Even discounted for cinematic license, the trailer signals a generational leap. The density and lighting alone justify the 7-year dev cycle.",
     date: "2026-05-10",
-    related: [
-      { type: "wiki", href: "/wiki/map/vice-city", label: "Vice City" },
-    ],
+    related: [{ type: "wiki", href: "/wiki/map/vice-city", label: "Vice City" }],
   },
-  {
-    slug: "gta-6-vs-gta-5-comparison",
-    pendingRevision: {
-      publishAt: "2026-09-29T13:00:00Z",
-      lastVerified: "2026-09-29",
-      note: "Repositioned away from map scope when the dedicated map comparison publishes on Day 29.",
-      changes: {
-        title: "GTA 6 vs GTA 5: Simulation, Systems and the Generational Gap",
-        seoTitle: "GTA 6 vs GTA 5: Simulation, Systems and the Generational Gap",
-        hook: "Setting the map aside, how does a game shipping 13 years after its predecessor justify the wait?",
-      },
-    },
-    title: "GTA 6 vs GTA 5: The Generational Gap",
-    metaDescription:
-      "How does GTA 6 compare with GTA 5? Our analysis of scope, simulation depth, economy and online play, and whether GTA 6 is a real generational leap.",
-    hook: "How does a game shipping 13 years after its predecessor justify the wait?",
-    context:
-      "GTA V (2013) defined the seventh-console-generation open world. GTA VI ships into a 2026 market dominated by live-service games and rising production costs.",
-    breakdown: [
-      {
-        heading: "Scope",
-        body: "Map estimated ~2x Los Santos plus rural Leonida. Interior count significantly higher. NPC density approximately 3-4x.",
-      },
-      {
-        heading: "Simulation depth",
-        body: "Dynamic wildlife, weather, and crowd AI move GTA VI closer to RDR2's simulationist philosophy than GTA V's scripted-mission model.",
-      },
-      {
-        heading: "Economy and online",
-        body: "Online is expected to launch with a heist-driven economy from day one rather than the slow rollout GTA Online required.",
-      },
-    ],
-    evidence: [
-      { label: "Trailer comparison", url: "https://www.youtube.com" },
-      { label: "Take-Two earnings transcripts", url: "https://www.take2games.com/ir" },
-    ],
-    interpretations: [
-      { stance: "Generational leap", body: "Density, fidelity, and simulation justify the wait." },
-      {
-        stance: "Iterative",
-        body: "Core driving/shooting loop will feel familiar; the 'leap' is mostly fidelity.",
-      },
-    ],
-    finalInsight:
-      "GTA VI is best understood as RDR2's design philosophy applied to a modern open-world crime sandbox.",
-    date: "2026-05-08",
-  },
-  {
-    slug: "rockstar-storytelling-style",
-    title: "Rockstar's Storytelling Style: From CJ to Lucia",
-    seoTitle: "Rockstar Storytelling: From CJ to GTA 6's Jason and Lucia",
-    metaDescription:
-      "How Rockstar's storytelling evolved from GTA 3's silent hero to GTA V's three leads and GTA 6's Jason and Lucia, and what that means for GTA 6's story.",
-    hook: "How has Rockstar's narrative voice evolved across two decades of protagonists?",
-    context:
-      "From GTA III's silent Claude to GTA V's tri-protagonist structure to GTA VI's Bonnie-and-Clyde duo, Rockstar's storytelling has progressively centered character relationships.",
-    breakdown: [
-      {
-        heading: "Era 1: Archetypes (III, VC, SA)",
-        body: "Protagonists embodied genre tropes — silent gangster, 80s climber, 90s LA dreamer.",
-      },
-      {
-        heading: "Era 2: Anti-heroes (IV, V)",
-        body: "Niko, Michael, Trevor, Franklin each carried internal contradiction. Story focused on disillusionment.",
-      },
-      {
-        heading: "Era 3: Relational (RDR2, GTA VI)",
-        body: "Arthur Morgan's bonds with Dutch's gang anchored RDR2. Jason-Lucia is the logical next step.",
-      },
-    ],
-    evidence: [
-      { label: "Rockstar interview history", url: "https://www.rockstargames.com/newswire" },
-    ],
-    interpretations: [
-      { stance: "Maturation", body: "Rockstar is moving toward prestige-TV narrative density." },
-      {
-        stance: "Brand evolution",
-        body: "Audience demand drives the shift, not creative ambition.",
-      },
-    ],
-    finalInsight: "GTA VI's story will be Rockstar's most character-driven mainline GTA to date.",
-    date: "2026-05-02",
-  },
-  {
-    slug: "engine-analysis",
-    title: "Engine Analysis: What's New in Rockstar's Engine for GTA 6",
-    seoTitle: "GTA 6 Engine Analysis: What Changed in Rockstar's RAGE",
-    metaDescription:
-      "What's new in the RAGE engine behind GTA 6? A pre-launch look at rendering, NVMe streaming and tooling, and why RAGE 9 is only a community nickname.",
-    hook: "Rockstar's RAGE engine powers every modern title. What changed for GTA VI?",
-    context:
-      "RAGE has evolved across GTA IV, RDR, GTA V, and RDR2. GTA VI represents the largest single-version jump since GTA V. One caveat before anything below: \u201cRAGE 9\u201d is community shorthand, not a version Rockstar has published. Treat the name as unconfirmed and the analysis as being about observable changes, not a numbered release.",
-    breakdown: [
-      {
-        heading: "Renderer",
-        body: "Likely fully deferred with hardware-accelerated RT for reflections on PS5/XSX.",
-      },
-      {
-        heading: "Streaming",
-        body: "NVMe-first streaming architecture replaces GTA V's HDD-compatible approach.",
-      },
-      {
-        heading: "Tooling",
-        body: "Internal tooling rebuilt to support density and content scale; explains development time.",
-      },
-    ],
-    evidence: [{ label: "Rockstar tech presentations", url: "https://www.rockstargames.com" }],
-    interpretations: [
-      {
-        stance: "Generational",
-        body: "A new engine generation would enable a decade of forward content.",
-      },
-      { stance: "Iterative", body: "Major upgrades, but core architecture unchanged." },
-    ],
-    finalInsight:
-      "Whatever Rockstar ends up calling this version, the engine work is the foundation for its next decade of releases.",
-    date: "2026-04-10",
-  },
-  {
-    slug: "marketing-strategy-breakdown",
-    title: "Marketing Strategy Breakdown: The Anti-Marketing Playbook",
-    seoTitle: "GTA 6 Marketing Strategy: Rockstar's Anti-Marketing Playbook",
-    metaDescription:
-      "Rockstar barely markets GTA 6, yet it dominates the conversation. How scarcity, controlled reveals and free press coverage do the work instead.",
-    hook: "Rockstar barely markets. How does that work?",
-    context:
-      "Most AAA games rely on aggressive marketing. Rockstar uses scarcity, controlled reveals, and earned media to dominate cultural conversation.",
-    breakdown: [
-      {
-        heading: "Scarcity",
-        body: "Two trailers and a handful of screenshots will likely be the full pre-launch output.",
-      },
-      {
-        heading: "Earned media",
-        body: "Every Rockstar Newswire post triggers global coverage at zero ad cost.",
-      },
-      {
-        heading: "Community amplification",
-        body: "Frame-by-frame trailer analysis turns fans into a free marketing army.",
-      },
-    ],
-    evidence: [{ label: "Rockstar Newswire", url: "https://www.rockstargames.com/newswire" }],
-    interpretations: [
-      { stance: "Genius", body: "Restraint compounds anticipation." },
-      { stance: "Risky", body: "Modern audiences expect more touchpoints; silence can backfire." },
-    ],
-    finalInsight:
-      "Rockstar's anti-marketing strategy works because the product reliably delivers. It's not transferable.",
-    date: "2026-04-05",
-  },
+  vsGta5,
 ];
 
 /** Gated accessors — drafts and future-scheduled analysis never render. */

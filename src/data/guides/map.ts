@@ -22,7 +22,7 @@ export const mapPage: SitePage = {
       table: {
         head: ["Question", "Answer"],
         rows: [
-          ["Where is it set?", "[Leonida](/gta-6-leonida), a fictional Florida"],
+          ["Where is it set?", "Leonida, a fictional Florida"],
           ["Counties", "5"],
           ["Main regions", "6"],
           ["Main city", "[Vice City](/wiki/map/vice-city), based on Miami"],
@@ -34,6 +34,12 @@ export const mapPage: SitePage = {
     },
     {
       heading: "All five counties and their towns",
+      cta: {
+        title: "What's in each town?",
+        text: "Gangs, shops, landmarks and the chapter that takes you there.",
+        href: "/gta-6-locations",
+        label: "Browse the towns",
+      },
       table: {
         head: ["County", "Where", "Towns and places in it"],
         rows: [
@@ -110,6 +116,12 @@ export const mapPage: SitePage = {
     },
     {
       heading: "How long does it take to cross the map?",
+      cta: {
+        title: "Get there faster",
+        text: "The quickest cars and bikes by the game's own ratings.",
+        href: "/gta-6-vehicles",
+        label: "See the fastest cars",
+      },
       body: [
         "We worked these out from straight-line distances on the official map. Roads bend, so real drives take longer.",
       ],

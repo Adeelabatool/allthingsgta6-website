@@ -21,7 +21,13 @@ const CONSOLE_ROWS: string[][] = [
 
 // Official launch-day PC minimum specs for prior Rockstar releases, with the
 // gap between console and PC launch. Reference only.
-const PC_PRECEDENT: { game: string; consoleLaunch: string; pcLaunch: string; gap: string; min: string }[] = [
+const PC_PRECEDENT: {
+  game: string;
+  consoleLaunch: string;
+  pcLaunch: string;
+  gap: string;
+  min: string;
+}[] = [
   {
     game: "Grand Theft Auto V",
     consoleLaunch: "Sep 2013",
@@ -64,7 +70,8 @@ export function SystemReqsTable({ compact = false }: { compact?: boolean }) {
           </tbody>
         </table>
         <div className="px-5 py-3 border-t border-border/60 text-xs text-muted-foreground">
-          Console figures are published hardware specifications. GTA 6 is confirmed for PS5 and Xbox Series X|S only at launch.
+          Console figures are published hardware specifications. GTA 6 is confirmed for PS5 and Xbox
+          Series X|S only at launch.
         </div>
       </div>
 
@@ -74,9 +81,10 @@ export function SystemReqsTable({ compact = false }: { compact?: boolean }) {
             PC — not yet announced
           </div>
           <div className="px-5 py-4 text-sm text-muted-foreground">
-            Rockstar has <strong className="text-foreground">not</strong> confirmed a PC version or published PC system
-            requirements. We won't invent GPU/CPU numbers. For context, here are the actual launch-day minimum
-            requirements and console-to-PC gaps for Rockstar's last two releases:
+            Rockstar has <strong className="text-foreground">not</strong> confirmed a PC version or
+            published PC system requirements. We won't invent GPU/CPU numbers. For context, here are
+            the actual launch-day minimum requirements and console-to-PC gaps for Rockstar's last
+            two releases:
           </div>
           <table className="w-full text-sm">
             <thead>
@@ -88,7 +96,10 @@ export function SystemReqsTable({ compact = false }: { compact?: boolean }) {
             </thead>
             <tbody>
               {PC_PRECEDENT.map((p) => (
-                <tr key={p.game} className="border-t border-border/60 hover:bg-secondary/30 align-top">
+                <tr
+                  key={p.game}
+                  className="border-t border-border/60 hover:bg-secondary/30 align-top"
+                >
                   <td className="px-5 py-3 font-semibold">{p.game}</td>
                   <td className="px-5 py-3 text-muted-foreground whitespace-nowrap">
                     {p.consoleLaunch} → {p.pcLaunch}
@@ -100,8 +111,8 @@ export function SystemReqsTable({ compact = false }: { compact?: boolean }) {
             </tbody>
           </table>
           <div className="px-5 py-3 border-t border-border/60 text-xs text-muted-foreground">
-            Historical precedent only — not a prediction of GTA 6's PC requirements. This table will be replaced with
-            official figures if and when Rockstar publishes them.
+            Historical precedent only — not a prediction of GTA 6's PC requirements. This table will
+            be replaced with official figures if and when Rockstar publishes them.
           </div>
         </div>
       )}
