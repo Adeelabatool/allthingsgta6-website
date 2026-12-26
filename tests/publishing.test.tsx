@@ -238,6 +238,7 @@ const knownPaths = new Set<string>([
   "/tools",
   "/about",
   "/contact",
+  "/privacy",
   "/system-requirements",
   "/gta-6-release-date",
   "/gta-6-map",

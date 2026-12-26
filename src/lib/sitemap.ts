@@ -43,6 +43,7 @@ const STATIC_PAGES: [path: string, changefreq: string, priority: string][] = [
   ["/tools/countdown", "monthly", "0.6"],
   ["/about", "monthly", "0.5"],
   ["/contact", "monthly", "0.4"],
+  ["/privacy", "monthly", "0.3"],
 ];
 
 export interface SitemapUrl {

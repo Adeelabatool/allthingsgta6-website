@@ -32,6 +32,7 @@ import { Route as Gta6UltimateEditionRouteImport } from './routes/gta-6-ultimate
 import { Route as Gta6VehiclesRouteImport } from './routes/gta-6-vehicles'
 import { Route as Gta6WeaponsRouteImport } from './routes/gta-6-weapons'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SystemRequirementsRouteImport } from './routes/system-requirements'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as WikiRouteImport } from './routes/wiki'
@@ -160,6 +161,11 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SystemRequirementsRoute = SystemRequirementsRouteImport.update({
   id: '/system-requirements',
   path: '/system-requirements',
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
   '/news': typeof NewsRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/system-requirements': typeof SystemRequirementsRoute
   '/tools': typeof ToolsRouteWithChildren
   '/wiki': typeof WikiRouteWithChildren
@@ -280,6 +287,7 @@ export interface FileRoutesByTo {
   '/gta-6-ultimate-edition': typeof Gta6UltimateEditionRoute
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
+  '/privacy': typeof PrivacyRoute
   '/system-requirements': typeof SystemRequirementsRoute
   '/analysis/$slug': typeof AnalysisSlugRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -316,6 +324,7 @@ export interface FileRoutesById {
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
   '/news': typeof NewsRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/system-requirements': typeof SystemRequirementsRoute
   '/tools': typeof ToolsRouteWithChildren
   '/wiki': typeof WikiRouteWithChildren
@@ -355,6 +364,7 @@ export interface FileRouteTypes {
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
     | '/news'
+    | '/privacy'
     | '/system-requirements'
     | '/tools'
     | '/wiki'
@@ -390,6 +400,7 @@ export interface FileRouteTypes {
     | '/gta-6-ultimate-edition'
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
+    | '/privacy'
     | '/system-requirements'
     | '/analysis/$slug'
     | '/news/$slug'
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
     | '/news'
+    | '/privacy'
     | '/system-requirements'
     | '/tools'
     | '/wiki'
@@ -463,6 +475,7 @@ export interface RootRouteChildren {
   Gta6VehiclesRoute: typeof Gta6VehiclesRoute
   Gta6WeaponsRoute: typeof Gta6WeaponsRoute
   NewsRoute: typeof NewsRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
   SystemRequirementsRoute: typeof SystemRequirementsRoute
   ToolsRoute: typeof ToolsRouteWithChildren
   WikiRoute: typeof WikiRouteWithChildren
@@ -631,6 +644,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/system-requirements': {
       id: '/system-requirements'
       path: '/system-requirements'
@@ -794,6 +814,7 @@ const rootRouteChildren: RootRouteChildren = {
   Gta6VehiclesRoute: Gta6VehiclesRoute,
   Gta6WeaponsRoute: Gta6WeaponsRoute,
   NewsRoute: NewsRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
   SystemRequirementsRoute: SystemRequirementsRoute,
   ToolsRoute: ToolsRouteWithChildren,
   WikiRoute: WikiRouteWithChildren,
