@@ -113,7 +113,7 @@ export const news: NewsItem[] = [
       {
         heading: "2. Character switching is visibly part of the game",
         body: [
-          "The presentation shows the player moving between Jason and Lucia. The mechanic recalls GTA V, but the context is different: these two characters frequently operate in the same story thread. That could make switching feel more tactical during jobs, although Rockstar has not yet published a full mechanical explanation.",
+          "The presentation shows the player moving between Jason and Lucia. The mechanic recalls GTA V, but the context is different: these two characters frequently operate in the same story thread. That could make switching feel more tactical during jobs, and the finished game works this way. See [how switching works](/gta-6-gameplay).",
         ],
       },
       {

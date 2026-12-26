@@ -44,7 +44,6 @@ export const systemRequirementsPage: SitePage = {
             "September 17, 2026",
             "He said the company releases on platforms with a meaningful audience",
           ],
-          ["November 9, 2026", "Take-Two's results listed only PS5 and Xbox Series X|S"],
         ],
       },
       body: ["None of this rules PC out, and none of it is a promise."],

@@ -61,11 +61,11 @@ export const dualsense: NewsItem = {
         },
         {
           title: "Check shops near you",
-          text: "Restock trackers have shown local Target stores with stock while the website was sold out.",
+          text: "Target's website and its local stores can differ. One can have stock when the other is sold out.",
         },
         {
           title: "Move quickly",
-          text: "One tracker found that half of recent restocks sold out within about an hour.",
+          text: "One tracker found that half of the last 25 Target restocks sold out within two hours.",
         },
         {
           title: "Try Amazon and PlayStation Direct",

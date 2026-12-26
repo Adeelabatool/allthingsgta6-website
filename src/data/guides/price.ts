@@ -41,7 +41,7 @@ export const pricePage: SitePage = {
       tip: "US prices don't include sales tax. UK and European prices already include VAT, so they aren't as different as they look.",
       cta: {
         title: "Which edition should you get?",
-        text: "Answer one question and save $20.",
+        text: "See if you can skip the extra $20.",
         href: "/analysis/gta-6-standard-vs-ultimate",
         label: "Help me choose",
       },
@@ -98,6 +98,10 @@ export const pricePage: SitePage = {
     },
   ],
   faq: [
+    {
+      q: "Is GTA 6 on Game Pass?",
+      a: "No. It wasn't on Game Pass or PlayStation Plus when checked on December 3, 2026.",
+    },
     {
       q: "How much is GTA 6 on PS5?",
       a: "$79.99 for Standard and $99.99 for Ultimate in the US.",
