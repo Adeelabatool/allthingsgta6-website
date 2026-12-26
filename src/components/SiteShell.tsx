@@ -94,9 +94,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link to="/contact" className="mt-1 block text-accent hover:underline">
               Contact →
             </Link>
-            <Link to="/privacy" className="mt-1 block text-accent hover:underline">
-              Privacy →
-            </Link>
           </div>
         </div>
         <div className="border-t border-border/40 py-4 text-center text-xs text-muted-foreground">

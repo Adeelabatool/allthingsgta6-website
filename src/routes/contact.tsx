@@ -6,9 +6,8 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 
 const sections: PageSection[] = [
   {
-    heading: "Email",
+    heading: "What happens after you write",
     body: [
-      `Write to ${CONTACT_EMAIL}.`,
       "We read every message, but we're a small team, so we can't promise a reply to each one. Mistakes come first.",
     ],
   },
@@ -76,6 +75,7 @@ export const Route = createFileRoute("/contact")({
       title="Contact us"
       lede="Found a mistake, or have a question about the site? Email us, and tell us which page you're writing about."
       updated="December 26, 2026"
+      email={CONTACT_EMAIL}
       sections={sections}
     />
   ),

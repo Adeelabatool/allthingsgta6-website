@@ -74,7 +74,7 @@ const sections: PageSection[] = [
     heading: "How the site makes money",
     body: [
       "The site may earn money from affiliate links. That means a shop can pay us a commission if you buy something after using our link, and you pay the same price.",
-      "Commissions don't decide what we recommend. Our advice is to buy the cheaper Standard Edition, because we think it's right for most people. Read more on the [privacy page](/privacy).",
+      "Commissions don't decide what we recommend. Our advice is to buy the cheaper Standard Edition, because we think it's right for most people.",
     ],
   },
   {

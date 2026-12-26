@@ -10,12 +10,15 @@ export function TextPage({
   title,
   lede,
   updated,
+  email,
   sections,
 }: {
   eyebrow: string;
   title: string;
   lede: string;
   updated: string;
+  /** Shown as a tap-to-write link under the introduction. */
+  email?: string;
   sections: PageSection[];
 }) {
   return (
@@ -25,6 +28,16 @@ export function TextPage({
         <h1 className="heading-display text-4xl md:text-6xl mt-4">{title}</h1>
         <p className="mt-3 text-xs text-muted-foreground">Last updated {updated}</p>
         <p className="mt-4 text-lg text-foreground/90">{lede}</p>
+        {email && (
+          <p className="mt-4 text-lg">
+            <a
+              href={`mailto:${email}`}
+              className="font-bold text-accent underline underline-offset-4 break-all hover:text-foreground"
+            >
+              {email}
+            </a>
+          </p>
+        )}
         <Contents headings={sections.map((s) => s.heading)} />
         <div className="space-y-10 mt-10">
           {sections.map((s) => (
