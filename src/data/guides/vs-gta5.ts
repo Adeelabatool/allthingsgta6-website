@@ -134,7 +134,7 @@ export const vsGta5: AnalysisArticle = {
         },
         {
           title: "Look at aim assist",
-          text: "The default may not feel like GTA 5.",
+          text: "The default may not feel like GTA 5. See our [best settings](/gta-6-best-settings).",
         },
         {
           title: "Learn L3 and R3 together",

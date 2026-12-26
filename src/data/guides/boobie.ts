@@ -52,7 +52,10 @@ export const boobieIke: WikiEntry = {
         rows: [
           ["Welcome to Vice City", "You meet Boobie and get the Bayside apartment"],
           ["Dealer's Choice", "A deal with Dre'Quan. Street races open after it"],
-          ["Boobie Time", "Opens Yasmani's jewelry jobs and his fence in Little Cuba"],
+          [
+            "Boobie Time",
+            "Opens Yasmani's [jewelry jobs](/gta-6-jewelry-stores) and his fence in Little Cuba",
+          ],
           ["Bricked Up", "Another delivery job for Boobie"],
         ],
       },

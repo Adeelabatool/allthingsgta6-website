@@ -93,10 +93,15 @@ export const moneyPage: SitePage = {
           ["Hunting for Bret", "Chapter 2, Jason only", "A few hundred to $2,500", "Low"],
           ["Cars to Pay 'n' Spray", "Chapter 3", "$2,000 to $4,000 each", "Low"],
           ["Randy's supercars", "Chapter 3", "$5,000 to $30,000 or more", "Medium"],
-          ["Jewelry stores", "Chapter 3", "$10,000 to $25,000", "Medium"],
+          ["[Jewelry stores](/gta-6-jewelry-stores)", "Chapter 3", "$10,000 to $25,000", "Medium"],
           ["ATMs", "Chapter 3", "$7,000 to $13,000 each", "Medium"],
-          ["Small banks (14)", "Chapter 3", "$5,000 to $45,000", "High"],
-          ["Bank vaults (8)", "End of Chapter 4", "$65,000 to $205,000", "Very high, four stars"],
+          ["[Small banks (14)](/gta-6-bank-vaults)", "Chapter 3", "$5,000 to $45,000", "High"],
+          [
+            "[Bank vaults (8)](/gta-6-bank-vaults)",
+            "End of Chapter 4",
+            "$65,000 to $205,000",
+            "Very high, four stars",
+          ],
         ],
       },
       cta: {

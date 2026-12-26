@@ -1,3 +1,7 @@
+import { bestSettingsPage } from "@/data/guides/best-settings";
+import { trophiesPage } from "@/data/guides/trophies";
+import { jewelryStoresPage } from "@/data/guides/jewelry-stores";
+import { bankVaultsPage } from "@/data/guides/bank-vaults";
 import { activitiesPage } from "@/data/guides/activities";
 import { onlinePage } from "@/data/guides/online";
 import { platformsPage } from "@/data/guides/platforms";
@@ -276,6 +280,10 @@ export const pages: SitePage[] = [
   systemRequirementsPage,
   missionsPage,
   moneyPage,
+  bestSettingsPage,
+  trophiesPage,
+  jewelryStoresPage,
+  bankVaultsPage,
   cheatsPage,
   completionPage,
 ];

@@ -179,7 +179,7 @@ export const completionPage: SitePage = {
     {
       heading: "What do you get for 100%?",
       body: [
-        "A gold trophy or achievement called A Long Road. You need it for the platinum on PS5. No guide we checked describes an in-game reward.",
+        "A gold trophy or achievement called A Long Road. See [all 55 trophies](/gta-6-trophies). You need it for the platinum on PS5. No guide we checked describes an in-game reward.",
         "Expect about 100 hours after the story by one estimate, and more if you don't follow a map.",
       ],
       cta: {

@@ -46,7 +46,7 @@ export const platformsPage: SitePage = {
           ["Xbox Series S", "720p, upscaled to 1080p", "30 fps", "Up to 212 GB"],
         ],
       },
-      tip: "No console has a 60 fps mode. Don't buy a PS5 Pro for a higher frame rate. You get a sharper picture and better shadows, not smoother motion.",
+      tip: "No console has a 60 fps mode. Don't buy a PS5 Pro for a higher frame rate. The right [settings](/gta-6-best-settings) help more. You get a sharper picture and better shadows, not smoother motion.",
     },
     {
       heading: "Which console is best for GTA 6?",

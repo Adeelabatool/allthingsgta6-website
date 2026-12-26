@@ -64,7 +64,7 @@ export const activitiesPage: SitePage = {
           ["Unlock cheats", "Shooting range medals and stunt jumps", "Drone races"],
         ],
       },
-      tip: "The trophy Master of None asks you to try nine kinds of activity once. Most take a few minutes each.",
+      tip: "The trophy Master of None asks you to try nine kinds of activity once. See the [trophy guide](/gta-6-trophies). Most take a few minutes each.",
       cta: {
         title: "Want bigger payouts?",
         text: "Compare activities with robberies, cars and bank vaults.",

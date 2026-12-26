@@ -229,7 +229,7 @@ export const missionsPage: SitePage = {
         },
         {
           title: "That's Where the Money Is... (end of Chapter 4)",
-          text: "Yasmani's job opens bank vaults, the best-paid robberies in the game.",
+          text: "Yasmani's job opens [bank vaults](/gta-6-bank-vaults), the best-paid robberies in the game.",
         },
         {
           title: "Island Dreams (Chapter 1)",

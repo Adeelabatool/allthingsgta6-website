@@ -15,9 +15,12 @@ import { Route as AnalysisRouteImport } from './routes/analysis'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as Gta6100PercentRouteImport } from './routes/gta-6-100-percent'
 import { Route as Gta6ActivitiesRouteImport } from './routes/gta-6-activities'
+import { Route as Gta6BankVaultsRouteImport } from './routes/gta-6-bank-vaults'
+import { Route as Gta6BestSettingsRouteImport } from './routes/gta-6-best-settings'
 import { Route as Gta6CharactersRouteImport } from './routes/gta-6-characters'
 import { Route as Gta6CheatsRouteImport } from './routes/gta-6-cheats'
 import { Route as Gta6GameplayRouteImport } from './routes/gta-6-gameplay'
+import { Route as Gta6JewelryStoresRouteImport } from './routes/gta-6-jewelry-stores'
 import { Route as Gta6LocationsRouteImport } from './routes/gta-6-locations'
 import { Route as Gta6MapRouteImport } from './routes/gta-6-map'
 import { Route as Gta6MissionsRouteImport } from './routes/gta-6-missions'
@@ -28,6 +31,7 @@ import { Route as Gta6PlatformsRouteImport } from './routes/gta-6-platforms'
 import { Route as Gta6PriceRouteImport } from './routes/gta-6-price'
 import { Route as Gta6ReleaseDateRouteImport } from './routes/gta-6-release-date'
 import { Route as Gta6TrailersRouteImport } from './routes/gta-6-trailers'
+import { Route as Gta6TrophiesRouteImport } from './routes/gta-6-trophies'
 import { Route as Gta6UltimateEditionRouteImport } from './routes/gta-6-ultimate-edition'
 import { Route as Gta6VehiclesRouteImport } from './routes/gta-6-vehicles'
 import { Route as Gta6WeaponsRouteImport } from './routes/gta-6-weapons'
@@ -75,6 +79,16 @@ const Gta6ActivitiesRoute = Gta6ActivitiesRouteImport.update({
   path: '/gta-6-activities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Gta6BankVaultsRoute = Gta6BankVaultsRouteImport.update({
+  id: '/gta-6-bank-vaults',
+  path: '/gta-6-bank-vaults',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Gta6BestSettingsRoute = Gta6BestSettingsRouteImport.update({
+  id: '/gta-6-best-settings',
+  path: '/gta-6-best-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Gta6CharactersRoute = Gta6CharactersRouteImport.update({
   id: '/gta-6-characters',
   path: '/gta-6-characters',
@@ -88,6 +102,11 @@ const Gta6CheatsRoute = Gta6CheatsRouteImport.update({
 const Gta6GameplayRoute = Gta6GameplayRouteImport.update({
   id: '/gta-6-gameplay',
   path: '/gta-6-gameplay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Gta6JewelryStoresRoute = Gta6JewelryStoresRouteImport.update({
+  id: '/gta-6-jewelry-stores',
+  path: '/gta-6-jewelry-stores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Gta6LocationsRoute = Gta6LocationsRouteImport.update({
@@ -138,6 +157,11 @@ const Gta6ReleaseDateRoute = Gta6ReleaseDateRouteImport.update({
 const Gta6TrailersRoute = Gta6TrailersRouteImport.update({
   id: '/gta-6-trailers',
   path: '/gta-6-trailers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Gta6TrophiesRoute = Gta6TrophiesRouteImport.update({
+  id: '/gta-6-trophies',
+  path: '/gta-6-trophies',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Gta6UltimateEditionRoute = Gta6UltimateEditionRouteImport.update({
@@ -228,9 +252,12 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
+  '/gta-6-bank-vaults': typeof Gta6BankVaultsRoute
+  '/gta-6-best-settings': typeof Gta6BestSettingsRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
   '/gta-6-cheats': typeof Gta6CheatsRoute
   '/gta-6-gameplay': typeof Gta6GameplayRoute
+  '/gta-6-jewelry-stores': typeof Gta6JewelryStoresRoute
   '/gta-6-locations': typeof Gta6LocationsRoute
   '/gta-6-map': typeof Gta6MapRoute
   '/gta-6-missions': typeof Gta6MissionsRoute
@@ -241,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/gta-6-price': typeof Gta6PriceRoute
   '/gta-6-release-date': typeof Gta6ReleaseDateRoute
   '/gta-6-trailers': typeof Gta6TrailersRoute
+  '/gta-6-trophies': typeof Gta6TrophiesRoute
   '/gta-6-ultimate-edition': typeof Gta6UltimateEditionRoute
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
@@ -264,9 +292,12 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
+  '/gta-6-bank-vaults': typeof Gta6BankVaultsRoute
+  '/gta-6-best-settings': typeof Gta6BestSettingsRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
   '/gta-6-cheats': typeof Gta6CheatsRoute
   '/gta-6-gameplay': typeof Gta6GameplayRoute
+  '/gta-6-jewelry-stores': typeof Gta6JewelryStoresRoute
   '/gta-6-locations': typeof Gta6LocationsRoute
   '/gta-6-map': typeof Gta6MapRoute
   '/gta-6-missions': typeof Gta6MissionsRoute
@@ -277,6 +308,7 @@ export interface FileRoutesByTo {
   '/gta-6-price': typeof Gta6PriceRoute
   '/gta-6-release-date': typeof Gta6ReleaseDateRoute
   '/gta-6-trailers': typeof Gta6TrailersRoute
+  '/gta-6-trophies': typeof Gta6TrophiesRoute
   '/gta-6-ultimate-edition': typeof Gta6UltimateEditionRoute
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
@@ -299,9 +331,12 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/gta-6-100-percent': typeof Gta6100PercentRoute
   '/gta-6-activities': typeof Gta6ActivitiesRoute
+  '/gta-6-bank-vaults': typeof Gta6BankVaultsRoute
+  '/gta-6-best-settings': typeof Gta6BestSettingsRoute
   '/gta-6-characters': typeof Gta6CharactersRoute
   '/gta-6-cheats': typeof Gta6CheatsRoute
   '/gta-6-gameplay': typeof Gta6GameplayRoute
+  '/gta-6-jewelry-stores': typeof Gta6JewelryStoresRoute
   '/gta-6-locations': typeof Gta6LocationsRoute
   '/gta-6-map': typeof Gta6MapRoute
   '/gta-6-missions': typeof Gta6MissionsRoute
@@ -312,6 +347,7 @@ export interface FileRoutesById {
   '/gta-6-price': typeof Gta6PriceRoute
   '/gta-6-release-date': typeof Gta6ReleaseDateRoute
   '/gta-6-trailers': typeof Gta6TrailersRoute
+  '/gta-6-trophies': typeof Gta6TrophiesRoute
   '/gta-6-ultimate-edition': typeof Gta6UltimateEditionRoute
   '/gta-6-vehicles': typeof Gta6VehiclesRoute
   '/gta-6-weapons': typeof Gta6WeaponsRoute
@@ -338,9 +374,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gta-6-100-percent'
     | '/gta-6-activities'
+    | '/gta-6-bank-vaults'
+    | '/gta-6-best-settings'
     | '/gta-6-characters'
     | '/gta-6-cheats'
     | '/gta-6-gameplay'
+    | '/gta-6-jewelry-stores'
     | '/gta-6-locations'
     | '/gta-6-map'
     | '/gta-6-missions'
@@ -351,6 +390,7 @@ export interface FileRouteTypes {
     | '/gta-6-price'
     | '/gta-6-release-date'
     | '/gta-6-trailers'
+    | '/gta-6-trophies'
     | '/gta-6-ultimate-edition'
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
@@ -374,9 +414,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gta-6-100-percent'
     | '/gta-6-activities'
+    | '/gta-6-bank-vaults'
+    | '/gta-6-best-settings'
     | '/gta-6-characters'
     | '/gta-6-cheats'
     | '/gta-6-gameplay'
+    | '/gta-6-jewelry-stores'
     | '/gta-6-locations'
     | '/gta-6-map'
     | '/gta-6-missions'
@@ -387,6 +430,7 @@ export interface FileRouteTypes {
     | '/gta-6-price'
     | '/gta-6-release-date'
     | '/gta-6-trailers'
+    | '/gta-6-trophies'
     | '/gta-6-ultimate-edition'
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
@@ -408,9 +452,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gta-6-100-percent'
     | '/gta-6-activities'
+    | '/gta-6-bank-vaults'
+    | '/gta-6-best-settings'
     | '/gta-6-characters'
     | '/gta-6-cheats'
     | '/gta-6-gameplay'
+    | '/gta-6-jewelry-stores'
     | '/gta-6-locations'
     | '/gta-6-map'
     | '/gta-6-missions'
@@ -421,6 +468,7 @@ export interface FileRouteTypes {
     | '/gta-6-price'
     | '/gta-6-release-date'
     | '/gta-6-trailers'
+    | '/gta-6-trophies'
     | '/gta-6-ultimate-edition'
     | '/gta-6-vehicles'
     | '/gta-6-weapons'
@@ -446,9 +494,12 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   Gta6100PercentRoute: typeof Gta6100PercentRoute
   Gta6ActivitiesRoute: typeof Gta6ActivitiesRoute
+  Gta6BankVaultsRoute: typeof Gta6BankVaultsRoute
+  Gta6BestSettingsRoute: typeof Gta6BestSettingsRoute
   Gta6CharactersRoute: typeof Gta6CharactersRoute
   Gta6CheatsRoute: typeof Gta6CheatsRoute
   Gta6GameplayRoute: typeof Gta6GameplayRoute
+  Gta6JewelryStoresRoute: typeof Gta6JewelryStoresRoute
   Gta6LocationsRoute: typeof Gta6LocationsRoute
   Gta6MapRoute: typeof Gta6MapRoute
   Gta6MissionsRoute: typeof Gta6MissionsRoute
@@ -459,6 +510,7 @@ export interface RootRouteChildren {
   Gta6PriceRoute: typeof Gta6PriceRoute
   Gta6ReleaseDateRoute: typeof Gta6ReleaseDateRoute
   Gta6TrailersRoute: typeof Gta6TrailersRoute
+  Gta6TrophiesRoute: typeof Gta6TrophiesRoute
   Gta6UltimateEditionRoute: typeof Gta6UltimateEditionRoute
   Gta6VehiclesRoute: typeof Gta6VehiclesRoute
   Gta6WeaponsRoute: typeof Gta6WeaponsRoute
@@ -512,6 +564,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Gta6ActivitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gta-6-bank-vaults': {
+      id: '/gta-6-bank-vaults'
+      path: '/gta-6-bank-vaults'
+      fullPath: '/gta-6-bank-vaults'
+      preLoaderRoute: typeof Gta6BankVaultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gta-6-best-settings': {
+      id: '/gta-6-best-settings'
+      path: '/gta-6-best-settings'
+      fullPath: '/gta-6-best-settings'
+      preLoaderRoute: typeof Gta6BestSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gta-6-characters': {
       id: '/gta-6-characters'
       path: '/gta-6-characters'
@@ -531,6 +597,13 @@ declare module '@tanstack/react-router' {
       path: '/gta-6-gameplay'
       fullPath: '/gta-6-gameplay'
       preLoaderRoute: typeof Gta6GameplayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gta-6-jewelry-stores': {
+      id: '/gta-6-jewelry-stores'
+      path: '/gta-6-jewelry-stores'
+      fullPath: '/gta-6-jewelry-stores'
+      preLoaderRoute: typeof Gta6JewelryStoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gta-6-locations': {
@@ -601,6 +674,13 @@ declare module '@tanstack/react-router' {
       path: '/gta-6-trailers'
       fullPath: '/gta-6-trailers'
       preLoaderRoute: typeof Gta6TrailersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gta-6-trophies': {
+      id: '/gta-6-trophies'
+      path: '/gta-6-trophies'
+      fullPath: '/gta-6-trophies'
+      preLoaderRoute: typeof Gta6TrophiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gta-6-ultimate-edition': {
@@ -777,9 +857,12 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   Gta6100PercentRoute: Gta6100PercentRoute,
   Gta6ActivitiesRoute: Gta6ActivitiesRoute,
+  Gta6BankVaultsRoute: Gta6BankVaultsRoute,
+  Gta6BestSettingsRoute: Gta6BestSettingsRoute,
   Gta6CharactersRoute: Gta6CharactersRoute,
   Gta6CheatsRoute: Gta6CheatsRoute,
   Gta6GameplayRoute: Gta6GameplayRoute,
+  Gta6JewelryStoresRoute: Gta6JewelryStoresRoute,
   Gta6LocationsRoute: Gta6LocationsRoute,
   Gta6MapRoute: Gta6MapRoute,
   Gta6MissionsRoute: Gta6MissionsRoute,
@@ -790,6 +873,7 @@ const rootRouteChildren: RootRouteChildren = {
   Gta6PriceRoute: Gta6PriceRoute,
   Gta6ReleaseDateRoute: Gta6ReleaseDateRoute,
   Gta6TrailersRoute: Gta6TrailersRoute,
+  Gta6TrophiesRoute: Gta6TrophiesRoute,
   Gta6UltimateEditionRoute: Gta6UltimateEditionRoute,
   Gta6VehiclesRoute: Gta6VehiclesRoute,
   Gta6WeaponsRoute: Gta6WeaponsRoute,

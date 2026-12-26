@@ -61,10 +61,15 @@ export const gameplayPage: SitePage = {
         rows: [
           ["Small stores", "Start of the game", "A few hundred to $2,000", "Medium"],
           ["Gang hideouts", "Chapter 1", "$1,400 to $32,000", "High"],
-          ["Jewelry stores", "Chapter 3", "$10,000 to $25,000", "Medium"],
+          ["[Jewelry stores](/gta-6-jewelry-stores)", "Chapter 3", "$10,000 to $25,000", "Medium"],
           ["ATMs", "Chapter 3", "$7,000 to $13,000", "Medium"],
           ["Small banks", "Chapter 3", "$5,000 to $45,000", "High"],
-          ["Bank vaults", "End of Chapter 4", "$65,000 to $205,000", "Very high"],
+          [
+            "[Bank vaults](/gta-6-bank-vaults)",
+            "End of Chapter 4",
+            "$65,000 to $205,000",
+            "Very high",
+          ],
         ],
       },
       cta: {
@@ -146,7 +151,7 @@ export const gameplayPage: SitePage = {
       heading: "Is there a difficulty setting?",
       body: [
         "Not in the usual sense. There are two switches in the Gameplay menu: Accessible Combat and Reduced Vehicle Damage. One outlet reports that they don't turn off trophies.",
-        "If you're used to GTA 5, change the control scheme from Default to Classic. It puts running back on Cross (A on Xbox).",
+        "If you're used to GTA 5, change the control scheme from Default to Classic. It puts running back on Cross (A on Xbox). See the [best settings](/gta-6-best-settings) for the rest.",
       ],
     },
     {

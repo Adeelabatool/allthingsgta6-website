@@ -42,6 +42,21 @@ const START_HERE = [
     desc: "The best method for the chapter you're in.",
   },
   {
+    href: "/gta-6-bank-vaults",
+    title: "All 8 bank vaults",
+    desc: "Up to $205,000 each, and how to get in.",
+  },
+  {
+    href: "/gta-6-jewelry-stores",
+    title: "All 20 jewelry stores",
+    desc: "Locations, payouts and safe codes.",
+  },
+  {
+    href: "/gta-6-trophies",
+    title: "Trophy guide",
+    desc: "All 55 trophies and a simple platinum plan.",
+  },
+  {
     href: "/wiki/gangs/police-system",
     title: "How to lose the cops",
     desc: "Six stars, every Heat icon and how to clear it.",

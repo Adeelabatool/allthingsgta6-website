@@ -186,7 +186,7 @@ export const jason: WikiEntry = {
       list: [
         "Hunt for Bret Vogel. All 15 Target Decks count toward 100%.",
         "Wear Cal's hat and glasses, if you pick them up in Chapter 1.",
-        "Use the balcony meditation spot at his house during Chapter 1.",
+        "Do an early high-rise mission that only he can play.",
       ],
       cta: {
         title: "Start hunting",
