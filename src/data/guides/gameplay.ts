@@ -88,6 +88,83 @@ export const gameplayPage: SitePage = {
       },
     },
     {
+      heading: "How fast travel works",
+      body: ["You can't jump to a place from the map. These are the quick ways to get around:"],
+      table: {
+        head: ["Method", "When", "Cost"],
+        rows: [
+          ["Paradise Taxi", "Early in Chapter 1", "The fare, plus $100 to skip the ride"],
+          ["RydeMe app", "Most guides say Chapter 2", "The fare, plus $100 to skip the ride"],
+          ["Bus and metro", "No date given", "Low"],
+          ["Switch to the other lead", "Chapter 2", "Free"],
+        ],
+      },
+      tip: "To skip a ride, hold L2 (LT on Xbox) on the driver, then press Triangle (Y). Your partner is often near the safehouse, so switching is the cheapest trip home.",
+    },
+    {
+      heading: "Focus: the most useful button in the game",
+      body: [
+        "Click both sticks to turn on Focus. In a fight it slows time. Outside a fight you can leave it on and look around.",
+      ],
+      after: [
+        "Focus gets stronger with calm activities such as fishing and pool. Unlike strength and cardio, it doesn't fade if you stop.",
+      ],
+      table: {
+        head: ["Colour in Focus", "What it means"],
+        rows: [
+          ["Red", "Enemies and weapons"],
+          ["Yellow", "Things you can use"],
+          ["Green", "Cash"],
+        ],
+      },
+    },
+    {
+      heading: "Saving, and why you need more than one save",
+      body: [
+        "There are 15 manual save slots under Pause, Game, Save Game. Autosave is reported to run when a mission ends, and you can't save inside a mission.",
+      ],
+      steps: [
+        {
+          title: "Save when a chapter starts",
+          text: "This is your safety net if you miss something.",
+        },
+        {
+          title: "Save before a big mission",
+          text: "Missions can't be replayed.",
+        },
+        {
+          title: "Save before you experiment",
+          text: "A violent rampage can hurt your Criminal Profile for good.",
+        },
+        {
+          title: "Never use one slot only",
+          text: "A bug in your only save means starting again.",
+        },
+      ],
+    },
+    {
+      heading: "Is there a difficulty setting?",
+      body: [
+        "Not in the usual sense. There are two switches in the Gameplay menu: Accessible Combat and Reduced Vehicle Damage. One outlet reports that they don't turn off trophies.",
+        "If you're used to GTA 5, change the control scheme from Default to Classic. It puts running back on Cross (A on Xbox).",
+      ],
+    },
+    {
+      heading: "Food, sleep and training",
+      after: [
+        "Both leads have their own body and their own stats. Strength and cardio fade if you stop training, so a short session now and then is better than one long one.",
+      ],
+      table: {
+        head: ["Do this", "What it helps"],
+        rows: [
+          ["Eat and drink", "Health, stamina and Focus for a while"],
+          ["Sleep", "A bonus, and it changes the time of day"],
+          ["Shower", "Washes off blood, which police can notice"],
+          ["Train", "Strength raises health, and cardio raises stamina"],
+        ],
+      },
+    },
+    {
       heading: "Cars, guns and gear",
       list: [
         "Cars: 157 base models. The Truffade Thrax is the fastest normal one. See [all vehicles](/gta-6-vehicles).",
@@ -134,7 +211,10 @@ export const gameplayPage: SitePage = {
     },
   ],
   faq: [
-    { q: "Is GTA 6 single player?", a: "Yes. It launched with a story mode only and no co-op." },
+    {
+      q: "Is GTA 6 single player?",
+      a: "Yes. It launched with a story mode only and no co-op.",
+    },
     {
       q: "How long is GTA 6?",
       a: "Most guides say 50 to 65 hours for the story, and well over 100 for everything.",
@@ -149,17 +229,32 @@ export const gameplayPage: SitePage = {
     },
     {
       q: "Is there a fast travel option?",
-      a: "The guides we checked mention a ride service called RydeMe. We haven't confirmed how far it can take you.",
+      a: "Not from the map. Take a taxi or a RydeMe and pay $100 on top of the fare to skip the ride.",
     },
   ],
   evidence: [
-    { kind: "confirmed", usage: "Two playable leads and the single-player format, from Rockstar." },
-    { kind: "observed", usage: "None of our own. We haven't played the game for this guide." },
-    { kind: "reported", usage: "Unlocks, payouts and counts, from launch guides." },
-    { kind: "speculation", usage: "None used. Points we couldn't confirm are marked." },
+    {
+      kind: "confirmed",
+      usage: "Two playable leads and the single-player format, from Rockstar.",
+    },
+    {
+      kind: "observed",
+      usage: "None of our own. We haven't played the game for this guide.",
+    },
+    {
+      kind: "reported",
+      usage: "Unlocks, payouts and counts, from launch guides.",
+    },
+    {
+      kind: "speculation",
+      usage: "None used. Points we couldn't confirm are marked.",
+    },
   ],
   sources: [
-    { label: "GTA Playbook - Chapters and unlocks", url: "https://gtaplaybook.com/gta6/chapters/" },
+    {
+      label: "GTA Playbook - Chapters and unlocks",
+      url: "https://gtaplaybook.com/gta6/chapters/",
+    },
     {
       label: "Conquest Capped - Money and limits",
       url: "https://conquestcapped.com/guides/gta-6/make-money-fast/",
@@ -183,7 +278,11 @@ export const gameplayPage: SitePage = {
       label: "Missions and points of no return",
       desc: "What to finish before each chapter ends",
     },
-    { href: "/gta-6-money", label: "How to make money", desc: "The best method for each chapter" },
+    {
+      href: "/gta-6-money",
+      label: "How to make money",
+      desc: "The best method for each chapter",
+    },
     {
       href: "/wiki/gangs/police-system",
       label: "How to lose the cops",
@@ -194,13 +293,25 @@ export const gameplayPage: SitePage = {
       label: "Weapons and prices",
       desc: "The best guns for the least cash",
     },
-    { href: "/gta-6-vehicles", label: "Fastest cars and bikes", desc: "And how to keep one" },
+    {
+      href: "/gta-6-vehicles",
+      label: "Fastest cars and bikes",
+      desc: "And how to keep one",
+    },
     {
       href: "/gta-6-characters",
       label: "Characters and cast",
       desc: "Who everyone is, without spoilers",
     },
-    { href: "/gta-6-100-percent", label: "100% checklist", desc: "Track all 35 requirements" },
+    {
+      href: "/gta-6-100-percent",
+      label: "100% checklist",
+      desc: "Track all 35 requirements",
+    },
   ],
-  breadcrumb: [{ label: "GTA 6 Gameplay" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 Gameplay",
+    },
+  ],
 };

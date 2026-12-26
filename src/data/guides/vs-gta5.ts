@@ -100,10 +100,73 @@ export const vsGta5: AnalysisArticle = {
       },
     },
     {
+      heading: "How playing as the leads changed",
+      table: {
+        head: ["Feature", "GTA 5", "GTA 6"],
+        rows: [
+          ["Special ability", "One for each lead", "Both use Focus"],
+          ["Stats", "Separate", "Separate, and strength and cardio can fade"],
+          ["Weight and muscle", "Doesn't change", "Changes with food and training"],
+          ["Outfits", "Looks only", "Can end a police chase"],
+          ["Relationship", "Fixed by the story", "Changes with time spent together"],
+        ],
+      },
+    },
+    {
+      heading: "How cars and garages changed",
+      body: [
+        "In GTA 5 you could buy almost any car online. In GTA 6 you have to steal it and pay to register it. The first one is free, and expensive cars can cost over $20,000.",
+        "Garages matter more too. There are eight to buy, from $5,000 to $50,000, and each holds a single car. Losing a car can mean a trip to the impound lot.",
+      ],
+      cta: {
+        title: "See cars and garages",
+        text: "Prices, trackers and the fastest models.",
+        href: "/gta-6-vehicles",
+        label: "Vehicle guide",
+      },
+    },
+    {
+      heading: "Settings to change if you come from GTA 5",
+      steps: [
+        {
+          title: "Switch the controls to Classic",
+          text: "It puts running back on Cross (A on Xbox).",
+        },
+        {
+          title: "Look at aim assist",
+          text: "The default may not feel like GTA 5.",
+        },
+        {
+          title: "Learn L3 and R3 together",
+          text: "That's Focus, and you'll use it all the time.",
+        },
+        {
+          title: "Practise the weapon wheel",
+          text: "You carry fewer guns, so know where your long gun is.",
+        },
+      ],
+    },
+    {
+      heading: "What stayed the same?",
+      list: [
+        "The humour. Radio, adverts and phone apps still make fun of modern life.",
+        "Free roam. You can ignore the story for hours.",
+        "Pay 'n' Spray, Ammu-Nation and tattoo shops.",
+        "Cheats, although now you have to unlock them first.",
+        "Skipping a taxi ride to travel quickly.",
+      ],
+    },
+    {
       heading: "How the story is built differently",
       body: [
         "GTA 5 let you jump between three men almost from the start. GTA 6 begins with Lucia, moves to Jason, and only opens switching in Chapter 2. It's split into five chapters, and each one moves your home to a new part of the map.",
         "That makes it feel closer to Red Dead Redemption 2 than to GTA 5. It also means some things close behind you, so finish local jobs before you move on.",
+      ],
+    },
+    {
+      heading: "Should you sell or delete GTA 5?",
+      body: [
+        "Keep it if you still play GTA Online, because GTA 6 has no online mode to replace it. If you've finished the story and need room, delete it. GTA 6 can need up to 212 GB.",
       ],
     },
     {
@@ -125,7 +188,10 @@ export const vsGta5: AnalysisArticle = {
       q: "Is GTA 6 better than GTA 5?",
       a: "For a single-player story, it's bigger and more detailed. For online or PC, GTA 5 is still the better choice.",
     },
-    { q: "Do you need to play GTA 5 first?", a: "No. GTA 6 has a new story, city and leads." },
+    {
+      q: "Do you need to play GTA 5 first?",
+      a: "No. GTA 6 has a new story, city and leads.",
+    },
     {
       q: "Is GTA 6 longer than GTA 5?",
       a: "Yes. It has 22 more story missions, and one guide puts the story at almost twice the length.",
@@ -170,7 +236,12 @@ export const vsGta5: AnalysisArticle = {
       label: "GTA 6 price",
       desc: "Standard and Ultimate costs",
     },
-    { type: "pillar", href: "/system-requirements", label: "GTA 6 on PC", desc: "Current status" },
+    {
+      type: "pillar",
+      href: "/system-requirements",
+      label: "GTA 6 on PC",
+      desc: "Current status",
+    },
   ],
   sources: [
     {
@@ -181,7 +252,10 @@ export const vsGta5: AnalysisArticle = {
       label: "Hablamos de Gamers - Mission counts compared",
       url: "https://hablamosdegamers.com/en/gta6/gta-6-missions-how-long-to-beat/",
     },
-    { label: "Daily Game - Map sizes", url: "https://www.dailygame.net/gta-6-map/" },
+    {
+      label: "Daily Game - Map sizes",
+      url: "https://www.dailygame.net/gta-6-map/",
+    },
     {
       label: "GTABase - Wanted level in GTA 5 and GTA 6",
       url: "https://www.gtabase.com/articles/gta-6/gta-6-wanted-level-explained-police-system-guide",

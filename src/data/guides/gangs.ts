@@ -7,10 +7,10 @@ export const gangs: WikiEntry = {
   publishAt: "2026-12-26T09:00:00Z",
   lastVerified: "2026-12-26",
   name: "GTA 6 Gangs",
-  title: "GTA 6 Gangs: All 8 Gangs, Territories and 39 Hideouts",
-  seoTitle: "GTA 6 Gangs: All 8 Gangs, Territories and Hideouts",
+  title: "GTA 6 Gangs and Hideouts: All 39 Locations and Safe Codes",
+  seoTitle: "GTA 6 Gang Hideouts: All 39 Locations and Codes",
   metaDescription:
-    "GTA 6 has eight named gangs and 39 hideouts you can rob. See where each gang is, what it deals in, where to sell the loot, and whether you can join one.",
+    "GTA 6 has eight named gangs and 39 hideouts you can rob. See every location, the known safe codes, the best loot and who to sell it to.",
   overview: "All eight gangs, where they operate, and the 39 hideouts you can rob.",
   quickAnswer:
     "GTA 6 has eight named gangs, plus a group called Other Criminals. Together they run 39 hideouts you can rob. You can't join a gang, and there is no turf war to win.",
@@ -97,32 +97,113 @@ export const gangs: WikiEntry = {
       tip: "Keep marked bills until Chapter 3. Sell drugs to Tyrone, and jewelry and marked bills to Yasmani.",
     },
     {
-      heading: "Known hideouts by gang",
-      body: ["Guides don't name all 39 yet. These are the ones we could confirm by name."],
+      heading: "All 39 hideouts, with locations and safe codes",
+      body: [
+        "A dash means the guides we checked don't list a code. In those places, look for a note, a laptop or a wall map, or break the safe open.",
+      ],
       table: {
-        head: ["Gang", "Named hideouts"],
+        head: ["Hideout", "Gang", "Where", "Safe code"],
         rows: [
-          ["Kingfishers", "Fishing Shacks, Sunrise RV Park, Manatee Motel"],
-          [
-            "Kolt & Associates",
-            "Kingpin Bowling, June Warehouse, La Cascara Motel, Brooks Boatworks",
-          ],
-          ["M7", "M7 Compound"],
-          ["La Polilla Negra", "Palmer Fishing Warehouse"],
-          ["Final Chapter", "Farm Fix Meth Lab, Irons Building Supply"],
-          [
-            "San4San",
-            "Sound4Sound Studio, La Perle Trap House, JanJak's Garage, Parlor Apartments, an illegal sneaker trade",
-          ],
-          ["Guardia Brothers", "Casa Guardia"],
+          ["Sunrise RV Park", "Kingfishers", "Cottonmouth Lake, Grassrivers", "6769"],
+          ["Fishing Shacks", "Kingfishers", "Island in Wetman Bay. Take a boat", "-"],
+          ["Manatee Motel", "Kingfishers", "South of Hamlet", "-"],
+          ["Brooks Boatworks", "Kolt & Associates", "Port Gellhorn, north waterfront", "6823"],
+          ["Kingpin Bowling", "Kolt & Associates", "Port Gellhorn, south side", "0300"],
+          ["La Cascara Motel", "Kolt & Associates", "Port Gellhorn, west side", "6969"],
+          ["June Warehouse", "Kolt & Associates", "Port Gellhorn, centre", "Break it open"],
+          ["Stash House", "Kolt & Associates", "Port Gellhorn, north side", "-"],
+          ["M7 Compound", "M7", "East Hamlet", "7777"],
+          ["Weed Grow", "M7", "East of Lake Tallaloko", "-"],
+          ["Watson Bay Safehouse", "La Polilla Negra", "Watson Bay", "1819"],
+          ["Palmer Fishing Warehouse", "La Polilla Negra", "Bobcat Key", "1886"],
+          ["Biker Hideout", "Final Chapter", "Thirsty Wolf bar, east of Ambrosia", "1982"],
+          ["Farm Fix Meth Lab", "Final Chapter", "North of Belville", "2121"],
+          ["Hog Stars Garage", "Final Chapter", "Central Ambrosia", "-"],
+          ["Irons Building Supply", "Final Chapter", "West Ambrosia", "-"],
+          ["Illegal Sneaker Trade", "San4San", "Central La Perle", "4124"],
+          ["JanJak's Garage", "San4San", "Between La Perle and Rockridge", "4444"],
+          ["La Perle Trap House", "San4San", "North La Perle", "-"],
+          ["Sound4Sound Studio", "San4San", "Stockyard", "-"],
+          ["Parlor Apartments", "San4San", "South-west Rockridge", "-"],
+          ["Kamar Devon Community Center", "PTT Youngin$", "North Southside", "-"],
+          ["Southside Trap House", "PTT Youngin$", "Central Southside", "-"],
+          ["Casa Guardia", "Guardia Brothers", "North-east Little Cuba", "1965"],
+          ["Saber Shipping Yard", "Guardia Brothers", "River, Little Cuba to Balsero", "8046"],
+          ["Saber Shipping Facility", "Guardia Brothers", "River, Little Cuba to Balsero", "1122"],
+          ["Exotic Animals Front", "Other Criminals", "Key Lento", "-"],
+          ["Mill Station Radar Base", "Other Criminals", "North of Watson Bay", "-"],
+          ["Industrial Weed Grow", "Other Criminals", "North-east of Tola Bay", "-"],
+          ["Backroom Weed Front", "Other Criminals", "Port Gellhorn", "-"],
+          ["Gas Station Meth Front", "Other Criminals", "Emerald Springs", "-"],
+          ["Walker Farm", "Other Criminals", "Frogswater, west of Ambrosia", "-"],
+          ["Carter Mining Boathouse", "Other Criminals", "Bonanza", "-"],
+          ["Cigar Import Front", "Other Criminals", "La Perle", "Door: 1426"],
+          ["Leonida Carrier Warehouse", "Other Criminals", "South Balsero", "9256"],
+          ["Slator Towing", "Other Criminals", "South-west of Tequesta", "-"],
+          ["Chatfield Storage", "Other Criminals", "Waxman Island", "5800"],
+          ["Vespucci Mansion", "Other Criminals", "Vespucci Island", "-"],
+          ["Ocean Beach Lab", "Other Criminals", "Central Ocean Beach", "-"],
         ],
       },
-      tip: "Brooks Boatworks is worth an early visit. One weapons guide says a free rocket launcher is there.",
+      tip: "Ultimate Edition owners get one more hideout, so some sites say 40. It isn't on the 100% list.",
+      cta: {
+        title: "Tick them off as you go",
+        text: "All 39 count toward 100%.",
+        href: "/gta-6-100-percent",
+        label: "Open the checklist",
+      },
+    },
+    {
+      heading: "Best hideouts for cars and guns",
+      body: [
+        "Many hideouts have a car or a special gun that you can't buy. These are worth a trip, and the cars don't come back a second time.",
+      ],
+      table: {
+        head: ["Hideout", "What to take"],
+        rows: [
+          ["Chatfield Storage", "Purple Drank Emerus, one of the fastest cars"],
+          ["Vespucci Mansion", "Royal Ruby Emerus and a Heathen rifle"],
+          ["Casa Guardia", "Nightlight Schafter, FRA rifle and a watch"],
+          ["Hog Stars Garage", "A bulletproof Gauntlet and a Shortstraw shotgun"],
+          ["Sound4Sound Studio", "A bulletproof Windsor and a K17 pistol"],
+          ["Watson Bay Safehouse", "Black Moth Kamacho, VF-G1 rifle and a watch"],
+        ],
+      },
+      cta: {
+        title: "How fast is an Emerus?",
+        text: "Compare the ten quickest cars.",
+        href: "/gta-6-vehicles",
+        label: "See the ranking",
+      },
+    },
+    {
+      heading: "Which hideouts are easiest?",
+      body: [
+        "Start with the small fronts run by Other Criminals. Several have only a safe and a few guards: Exotic Animals Front in Key Lento, Backroom Weed Front in Port Gellhorn and Walker Farm near Ambrosia.",
+      ],
+      steps: [
+        {
+          title: "Use a suppressor",
+          text: "Loud shots bring the police as well as the gang.",
+        },
+        {
+          title: "Take guards one at a time",
+          text: "Stay at the edge until the yard is clear.",
+        },
+        {
+          title: "Turn on Focus inside",
+          text: "It highlights notes and laptops that hold safe codes.",
+        },
+        {
+          title: "Bank the cash at once",
+          text: "You lose what you carry if you're killed or arrested.",
+        },
+      ],
     },
     {
       heading: "Do gang hideouts come back?",
       body: [
-        "Yes. A cleared hideout turns grey on the map, then restocks later so you can rob it again. The guides we checked don't give an exact waiting time.",
+        "Yes. A cleared hideout turns grey on the map, then restocks later so you can rob it again. Guides say it takes one to a few days in the game, and nobody has found an exact timer.",
         "That makes hideouts a repeatable income. One money guide puts them between about $1,400 and $32,000 each.",
       ],
       cta: {
@@ -140,13 +221,22 @@ export const gangs: WikiEntry = {
     },
   ],
   faq: [
-    { q: "How many gangs are in GTA 6?", a: "Eight named gangs, plus Other Criminals." },
-    { q: "Which gang has the most hideouts?", a: "Kolt & Associates and San4San, with five each." },
+    {
+      q: "How many gangs are in GTA 6?",
+      a: "Eight named gangs, plus Other Criminals.",
+    },
+    {
+      q: "Which gang has the most hideouts?",
+      a: "Kolt & Associates and San4San, with five each.",
+    },
     {
       q: "Which gangs are in Vice City?",
       a: "San4San, PTT Youngin$ and the Guardia Brothers. See the [Vice City guide](/wiki/map/vice-city).",
     },
-    { q: "Are the Vercettis in GTA 6?", a: "None of the gang lists we checked include them." },
+    {
+      q: "Are the Vercettis in GTA 6?",
+      a: "None of the gang lists we checked include them.",
+    },
     {
       q: "Do gangs attack you for no reason?",
       a: "You mostly meet them at hideouts and in missions. We found no guide describing a hatred or reputation system.",
@@ -191,8 +281,14 @@ export const gangs: WikiEntry = {
     },
   ],
   sources: [
-    { label: "GTA 6 Info - Gangs", url: "https://gta6info.com/wiki/Gangs" },
-    { label: "GTA Town - Gangs and operations", url: "https://gtatown.com/gangs" },
+    {
+      label: "GTA 6 Info - Gangs",
+      url: "https://gta6info.com/wiki/Gangs",
+    },
+    {
+      label: "GTA Town - Gangs and operations",
+      url: "https://gtatown.com/gangs",
+    },
     {
       label: "Mobsters Daily - Gangs by district",
       url: "https://mobstersdaily.com/blogs/articles/gta-6-gangs-by-district",

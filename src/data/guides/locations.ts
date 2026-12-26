@@ -131,6 +131,40 @@ export const locationsPage: SitePage = {
       ],
     },
     {
+      heading: "How to get between towns",
+      body: ["There's no fast travel from the map, so distance matters."],
+      table: {
+        head: ["Way to travel", "Good for"],
+        rows: [
+          ["Taxi or RydeMe", "Long trips. Pay $100 extra to skip the ride"],
+          ["Bus and metro", "Cheap trips in and near the city"],
+          ["Boat", "The Keys, Watson Bay and Grassrivers"],
+          ["Dirt bike", "Mount Kalaga and the swamp trails"],
+          ["Switching leads", "Getting back to the safehouse for free"],
+        ],
+      },
+      cta: {
+        title: "Pick the right bike or car",
+        text: "Speed and off-road ratings side by side.",
+        href: "/gta-6-vehicles",
+        label: "See vehicles",
+      },
+    },
+    {
+      heading: "What to do in each town before you leave it",
+      table: {
+        head: ["Town", "Do this"],
+        rows: [
+          ["Key Lento", "Cal's fishing challenges, pool at the Rusty Anchor, Exotic Animals Front"],
+          ["Hamlet", "Boone Speedway, pool at Skeeter's, the M7 Compound"],
+          ["Port Gellhorn", "Sell and register cars, Gellhorn Raceway, five Kolt hideouts"],
+          ["Ambrosia", "Demolition derby, pool at the Thirsty Wolf, four Final Chapter hideouts"],
+          ["Watson Bay", "Two La Polilla Negra hideouts. Bring a boat"],
+          ["Bonanza", "Carter Mining Boathouse, far in the north"],
+        ],
+      },
+    },
+    {
       heading: "Landmarks worth visiting",
       table: {
         head: ["Landmark", "Where", "Real-life match"],
@@ -148,6 +182,45 @@ export const locationsPage: SitePage = {
         ],
       },
       tip: "Mount Kalaga explains why sites disagree about its real location. It mixes a Georgia canyon, North Carolina cliffs and a Florida river.",
+    },
+    {
+      heading: "Where you can store a car in each area",
+      table: {
+        head: ["Area", "Garage", "Full price"],
+        rows: [
+          ["Port Gellhorn", "Mitchell Auto Center", "$5,000"],
+          ["Belville", "Persistence Road Garage", "$9,500"],
+          ["Ambrosia", "Store n' Bolt", "$21,000"],
+          ["Ambrosia", "Wyatt Motors", "$27,000"],
+          ["Capri", "Vela Rota Drive Garage", "$30,000"],
+          ["Vice City", "Three garages", "$15,000 to $50,000"],
+        ],
+      },
+      tip: "The cheap garages are outside Vice City. Keep the car you use daily in the city, and your collection in Belville or Port Gellhorn.",
+    },
+    {
+      heading: "Which town should you explore first?",
+      body: [
+        "Follow the story. Each chapter puts you beside the towns that suit your level, so you don't need to drive north on day one.",
+      ],
+      steps: [
+        {
+          title: "Chapter 1",
+          text: "Stay between Key Lento and Hamlet. Try the Grassrivers hideouts by boat.",
+        },
+        {
+          title: "Chapter 2",
+          text: "Work Port Gellhorn, then visit Bret's cabin in the far north.",
+        },
+        {
+          title: "Chapter 3",
+          text: "Move into Vice City. Go to Ambrosia for the derby when you need quiet money.",
+        },
+        {
+          title: "After the story",
+          text: "Clear one county at a time for 100%.",
+        },
+      ],
     },
     {
       heading: "Best places for each job",
@@ -195,18 +268,36 @@ export const locationsPage: SitePage = {
       usage:
         "Region and county names, from Rockstar's official map as described by the listed sites.",
     },
-    { kind: "observed", usage: "Real-life matches, made by comparing the game with real places." },
-    { kind: "reported", usage: "Gangs, shops and chapter areas, from launch guides." },
-    { kind: "speculation", usage: "None used. Places without a clear match are marked." },
+    {
+      kind: "observed",
+      usage: "Real-life matches, made by comparing the game with real places.",
+    },
+    {
+      kind: "reported",
+      usage: "Gangs, shops and chapter areas, from launch guides.",
+    },
+    {
+      kind: "speculation",
+      usage: "None used. Places without a clear match are marked.",
+    },
   ],
   sources: [
     {
       label: "OpenLeonida - Real-life locations",
       url: "https://openleonida.com/guides/gta-vi-locations-real-life/",
     },
-    { label: "Daily Game - Counties and towns", url: "https://www.dailygame.net/gta-6-map/" },
-    { label: "GTA 6 Info - Gangs by area", url: "https://gta6info.com/wiki/Gangs" },
-    { label: "GTA Playbook - Chapters and areas", url: "https://gtaplaybook.com/gta6/chapters/" },
+    {
+      label: "Daily Game - Counties and towns",
+      url: "https://www.dailygame.net/gta-6-map/",
+    },
+    {
+      label: "GTA 6 Info - Gangs by area",
+      url: "https://gta6info.com/wiki/Gangs",
+    },
+    {
+      label: "GTA Playbook - Chapters and areas",
+      url: "https://gtaplaybook.com/gta6/chapters/",
+    },
     {
       label: "Conquest Capped - Fences and jobs",
       url: "https://conquestcapped.com/guides/gta-6/make-money-fast/",
@@ -228,9 +319,25 @@ export const locationsPage: SitePage = {
       label: "All gangs and hideouts",
       desc: "Who runs each town",
     },
-    { href: "/gta-6-missions", label: "Missions and chapters", desc: "When you reach each area" },
-    { href: "/gta-6-money", label: "How to make money", desc: "The best job in each area" },
-    { href: "/gta-6-characters", label: "Characters and cast", desc: "Who lives where" },
+    {
+      href: "/gta-6-missions",
+      label: "Missions and chapters",
+      desc: "When you reach each area",
+    },
+    {
+      href: "/gta-6-money",
+      label: "How to make money",
+      desc: "The best job in each area",
+    },
+    {
+      href: "/gta-6-characters",
+      label: "Characters and cast",
+      desc: "Who lives where",
+    },
   ],
-  breadcrumb: [{ label: "GTA 6 Locations" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 Locations",
+    },
+  ],
 };

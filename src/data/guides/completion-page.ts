@@ -17,7 +17,10 @@ export const completionPage: SitePage = {
     "Tick items below as you finish them. The in-game list is under Progress, then Stats, once you complete the story.",
   ],
   sections: [
-    { heading: "Your 100% checklist", widget: "completion" },
+    {
+      heading: "Your 100% checklist",
+      widget: "completion",
+    },
     {
       heading: "What you can skip",
       body: [
@@ -88,12 +91,90 @@ export const completionPage: SitePage = {
       },
     },
     {
+      heading: "How long does each part take to finish?",
+      body: [
+        "We can't give tested times. But these are the ones that need the most travel, so plan them well.",
+      ],
+      table: {
+        head: ["Requirement", "Why it's slow"],
+        rows: [
+          ["Stunts", "397 spots, all over the map"],
+          ["Vehicles to scan", "You have to find 200 different models"],
+          ["Drone trials", "There are 42 to finish, and you can't skip any"],
+          ["Flamingos", "Small targets in 125 places"],
+          ["Hideouts", "39 fights, and one missed item means it doesn't count"],
+        ],
+      },
+    },
+    {
+      heading: "Requirements that finish themselves",
+      body: ["Don't chase these. Normal play covers most of them."],
+      list: [
+        "Selling $200,000 of vehicles, once you sell to Randy.",
+        "Selling $250,000 of marked bills, once you rob banks and vaults.",
+        "Finding 50 weapons, if you pick up what enemies drop.",
+        "Scanning vehicles, if you use the WAiNK app whenever you see something new.",
+      ],
+    },
+    {
+      heading: "If an item won't tick off",
+      steps: [
+        {
+          title: "Hideouts: look for what you missed",
+          text: "It only counts when you take every key valuable, including the safe, the special gun and the car.",
+        },
+        {
+          title: "Hoops: move to a new one",
+          text: "A second basket at the same hoop doesn't count.",
+        },
+        {
+          title: "Hunting: switch to Jason",
+          text: "Bret only works with him.",
+        },
+        {
+          title: "Pool: find a new opponent",
+          text: "You need five different people, not five wins.",
+        },
+        {
+          title: "Still stuck? Update the game",
+          text: "Install the latest version, then check the list again.",
+        },
+      ],
+      cta: {
+        title: "Find every hideout",
+        text: "Locations and safe codes for all 39.",
+        href: "/wiki/gangs/main-gangs-overview",
+        label: "Hideout list",
+      },
+    },
+    {
+      heading: "Trophies you can get along the way",
+      table: {
+        head: ["Trophy", "How"],
+        rows: [
+          ["Master of None", "Try nine kinds of activity"],
+          ["Baited My Tackle", "Finish Cal's first fishing challenge"],
+          ["Pest Control", "Rob one hideout from each of the nine groups"],
+          ["Little Boxes", "Buy all eight garages"],
+          ["A Long Road", "Finish the 100% checklist"],
+        ],
+      },
+      tip: "Pest Control only needs nine hideouts, so you can get it long before you clear all 39.",
+    },
+    {
       heading: "Is anything missable?",
       body: [
         "Not for 100%. PowerPyx and GTABase both say everything can be finished in free roam after the story.",
         "One thing to watch: the meditation spot at Jason's first house is reported as Chapter 1 only. You need 15 of 18, so missing it is fine for the checklist, but a separate trophy may need all of them.",
       ],
       tip: "Cheats turn off trophies and saving for the session. Don't use them while you're working toward 100%.",
+    },
+    {
+      heading: "Should you go for 100% at all?",
+      body: [
+        "Do it if you like exploring and don't mind repeating things. The trophy is the only reward we could confirm, so don't do it for a prize.",
+        "A good middle way is to do the parts that pay. Hideouts, bank jobs, vaults and selling loot are all on the list, and they make you rich while you tick them off.",
+      ],
     },
     {
       heading: "What do you get for 100%?",
@@ -110,7 +191,10 @@ export const completionPage: SitePage = {
     },
   ],
   faq: [
-    { q: "How many requirements are there for 100% in GTA 6?", a: "35." },
+    {
+      q: "How many requirements are there for 100% in GTA 6?",
+      a: "35.",
+    },
     {
       q: "Do you need every collectible?",
       a: "No. You need 15 of 18 card sets, 100 of 125 flamingos and 300 of 397 stunts, for example.",
@@ -133,12 +217,18 @@ export const completionPage: SitePage = {
       kind: "confirmed",
       usage: "None directly. Rockstar hasn't published the list outside the game.",
     },
-    { kind: "observed", usage: "None of our own. We haven't tested this in the game." },
+    {
+      kind: "observed",
+      usage: "None of our own. We haven't tested this in the game.",
+    },
     {
       kind: "reported",
       usage: "Requirements and totals, from guides that copy the in-game checklist.",
     },
-    { kind: "speculation", usage: "None used. The suggested order is our own." },
+    {
+      kind: "speculation",
+      usage: "None used. The suggested order is our own.",
+    },
   ],
   sources: [
     {
@@ -164,11 +254,35 @@ export const completionPage: SitePage = {
       label: "Gangs and hideouts",
       desc: "All 39 are required",
     },
-    { href: "/gta-6-missions", label: "Missions and chapters", desc: "What opens when" },
-    { href: "/gta-6-vehicles", label: "Vehicles", desc: "You need 200 scans" },
-    { href: "/gta-6-weapons", label: "Weapons", desc: "You need 50 of 66" },
-    { href: "/gta-6-money", label: "How to make money", desc: "Hit the fencing totals faster" },
-    { href: "/gta-6-map", label: "GTA 6 map", desc: "Plan a route by county" },
+    {
+      href: "/gta-6-missions",
+      label: "Missions and chapters",
+      desc: "What opens when",
+    },
+    {
+      href: "/gta-6-vehicles",
+      label: "Vehicles",
+      desc: "You need 200 scans",
+    },
+    {
+      href: "/gta-6-weapons",
+      label: "Weapons",
+      desc: "You need 50 of 66",
+    },
+    {
+      href: "/gta-6-money",
+      label: "How to make money",
+      desc: "Hit the fencing totals faster",
+    },
+    {
+      href: "/gta-6-map",
+      label: "GTA 6 map",
+      desc: "Plan a route by county",
+    },
   ],
-  breadcrumb: [{ label: "GTA 6 100% Checklist" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 100% Checklist",
+    },
+  ],
 };

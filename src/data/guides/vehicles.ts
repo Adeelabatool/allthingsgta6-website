@@ -129,10 +129,13 @@ export const vehiclesPage: SitePage = {
           title: "Steal the car you want",
           text: "Check it for a tracker first. Advanced trackers can call the police by themselves.",
         },
-        { title: "Avoid damage", text: "A damaged car sells for less." },
+        {
+          title: "Avoid damage",
+          text: "A damaged car sells for less.",
+        },
         {
           title: "Decide: sell or keep",
-          text: "Registration costs thousands. One money guide suggests keeping only cars worth over $5,000.",
+          text: "Your first registration is free. After that it can cost thousands. One money guide suggests keeping only cars worth over $5,000.",
         },
         {
           title: "Buy a garage",
@@ -145,6 +148,107 @@ export const vehiclesPage: SitePage = {
         href: "/gta-6-money",
         label: "Compare payouts",
       },
+    },
+    {
+      heading: "All eight garages you can buy",
+      body: [
+        "Garages open after the Chapter 2 mission Daily Driver. You buy them in the Vice City Real Estate app on your phone. Each one holds one car.",
+      ],
+      after: [
+        "All eight cost $200,000, or $160,000 with the discount from Family Savings. Many sites list only the lower prices, which is why two guides can give you different numbers for the same garage.",
+      ],
+      table: {
+        head: ["Garage", "Where", "Full price", "With 20% off"],
+        rows: [
+          ["Mitchell Auto Center", "Port Gellhorn area", "$5,000", "$4,000"],
+          ["Persistence Road Garage", "Belville", "$9,500", "$7,600"],
+          ["7th Avenue Garage", "Salton, Vice City", "$15,000", "$12,000"],
+          ["Store n' Bolt", "Ambrosia", "$21,000", "$16,800"],
+          ["Wyatt Motors", "Ambrosia", "$27,000", "$21,600"],
+          ["Vela Rota Drive Garage", "Capri", "$30,000", "$24,000"],
+          ["Bonita Court Garage", "Washington Beach", "$42,500", "$34,000"],
+          ["Atlantic Court Garage", "Ocean Beach", "$50,000", "$40,000"],
+        ],
+      },
+      cta: {
+        title: "Get the discount first",
+        text: "See what each Family Savings goal unlocks.",
+        href: "/gta-6-money",
+        label: "Savings goals",
+      },
+    },
+    {
+      heading: "Garages you get for free",
+      table: {
+        head: ["Garage", "How to get it"],
+        rows: [
+          ["Port Gellhorn Station", "Finish Daily Driver in Chapter 2"],
+          [
+            "Scuttlebutt Drive, Key Lento",
+            "Finish [Cal's fishing challenges](/wiki/characters/cal-hampton)",
+          ],
+          ["Thompson Court, Ocean Beach", "Finish Company Cars in Chapter 4. It holds two cars"],
+          ["NE 15th Street, Stockyard", "Finish a later story mission. It holds two cars"],
+          ["Shore Court, Vice City", "Vintage Vice City Pack"],
+          ["Crosstown", "GTA+ membership, Chapter 3"],
+        ],
+      },
+      tip: "If you're short of money, do Cal's challenges. A free garage is worth at least $5,000.",
+    },
+    {
+      heading: "How to register a car, step by step",
+      after: [
+        "Your first registration is free. After that the fee grows with the car's value, and a top sports car can cost over $20,000. So use the free one on something expensive if you can.",
+      ],
+      steps: [
+        {
+          title: "Check it before you steal it",
+          text: "Scan the car with the WAiNK app on your phone. It shows the type of tracker and what it would cost to register.",
+        },
+        {
+          title: "Pick one with no tracker",
+          text: "In Chapter 2, Moses only takes those.",
+        },
+        {
+          title: "Respray it first",
+          text: "This clears it from police reports.",
+        },
+        {
+          title: "Choose Register, not Sell",
+          text: "At Moses' shop, or at a Pay 'n' Spray from Chapter 3.",
+        },
+      ],
+    },
+    {
+      heading: "Which trackers can you deal with?",
+      table: {
+        head: ["Tracker", "What it does", "When you can register the car"],
+        rows: [
+          ["None", "Nothing", "Chapter 2, at Moses' shop"],
+          ["Standard", "Police can find the car", "Chapter 3, after you meet Randy"],
+          [
+            "Advanced",
+            "Calls the police by itself",
+            "Later in Chapter 3, after Randy's delivery job",
+          ],
+        ],
+      },
+    },
+    {
+      heading: "What happens if you lose your car?",
+      body: [
+        "A registered car isn't gone for good. If you leave it near a crime, police can take it to the impound lot.",
+      ],
+      table: {
+        head: ["How to get it back", "Reported cost"],
+        rows: [
+          ["Normal delivery with the Scooter Bros app", "About $100, plus repairs"],
+          ["Impound recovery with the app", "About $700 to $900"],
+          ["Break into the police lot", "Free, but you get a Wanted Level"],
+          ["Scooter Bros Premium", "$12,500 once, for three free recoveries per game day"],
+        ],
+      },
+      tip: "Pick the car up yourself if there are stash bags in the trunk. They can disappear in a delivery.",
     },
     {
       heading: "Ultimate Edition vehicles",
@@ -176,16 +280,28 @@ export const vehiclesPage: SitePage = {
     },
   ],
   evidence: [
-    { kind: "confirmed", usage: "Ultimate Edition vehicle names, from Rockstar's edition page." },
-    { kind: "observed", usage: "None of our own. We haven't driven these vehicles." },
+    {
+      kind: "confirmed",
+      usage: "Ultimate Edition vehicle names, from Rockstar's edition page.",
+    },
+    {
+      kind: "observed",
+      usage: "None of our own. We haven't driven these vehicles.",
+    },
     {
       kind: "reported",
       usage: "Counts and ratings, from sites that list the in-game vehicle cards.",
     },
-    { kind: "speculation", usage: "None used. Comparisons are our own reading of the ratings." },
+    {
+      kind: "speculation",
+      usage: "None used. Comparisons are our own reading of the ratings.",
+    },
   ],
   sources: [
-    { label: "Gameta - Cars list and stats", url: "https://gameta.gg/gta6/vehicles/cars/" },
+    {
+      label: "Gameta - Cars list and stats",
+      url: "https://gameta.gg/gta6/vehicles/cars/",
+    },
     {
       label: "PlayDay - Every bike with ratings",
       url: "https://playday.one/2026/11/18/every-bike-in-gta-6/",
@@ -194,8 +310,14 @@ export const vehiclesPage: SitePage = {
       label: "GTABoss - Cars list including special versions",
       url: "https://www.gtaboss.gg/gta-6/vehicles/cars",
     },
-    { label: "MeowDB - Vehicles and tuning stats", url: "https://meowdb.com/gta6/vehicles" },
-    { label: "Dexerto - Fastest cars", url: "https://www.dexerto.com/wikis/gta-6/fastest-cars/" },
+    {
+      label: "MeowDB - Vehicles and tuning stats",
+      url: "https://meowdb.com/gta6/vehicles",
+    },
+    {
+      label: "Dexerto - Fastest cars",
+      url: "https://www.dexerto.com/wikis/gta-6/fastest-cars/",
+    },
     {
       label: "SixShore - 100% requirements",
       url: "https://sixshore.com/gta-6/guides/100-percent-completion/",
@@ -217,13 +339,25 @@ export const vehiclesPage: SitePage = {
       label: "Vehicle spawn cheats",
       desc: "Codes for a Thrax, a tank and a jet",
     },
-    { href: "/gta-6-map", label: "GTA 6 map", desc: "Counties, towns and distances" },
-    { href: "/gta-6-weapons", label: "Weapons and prices", desc: "All 53 guns" },
+    {
+      href: "/gta-6-map",
+      label: "GTA 6 map",
+      desc: "Counties, towns and distances",
+    },
+    {
+      href: "/gta-6-weapons",
+      label: "Weapons and prices",
+      desc: "All 53 guns",
+    },
     {
       href: "/gta-6-100-percent",
       label: "100% checklist",
       desc: "Including the 200 vehicle scans",
     },
   ],
-  breadcrumb: [{ label: "GTA 6 Vehicles" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 Vehicles",
+    },
+  ],
 };

@@ -176,6 +176,42 @@ export const weaponsPage: SitePage = {
       },
     },
     {
+      heading: "Ammo, armour and attachments: what they cost",
+      after: [
+        "Ammo is cheap, so spend on armour and a suppressor first. A suppressor lets you clear a hideout without the whole street calling the police.",
+      ],
+      table: {
+        head: ["Item", "Reported price"],
+        rows: [
+          ["Pistol ammo, 50 rounds", "$24"],
+          ["Shotgun ammo, 10 shells", "$15"],
+          ["Assault rifle ammo, 30 rounds", "$22"],
+          ["Sniper ammo, 20 rounds", "$45"],
+          ["Ammo Pack, refills everything", "$950"],
+          ["Body armour", "$250"],
+          ["Small sight for the Duke 556", "$150"],
+          ["Larger magazine for the Duke 556", "$235 to $260"],
+          ["Suppressor for the Duke 556", "$900"],
+        ],
+      },
+    },
+    {
+      heading: "Owned, picked up or unique: why it matters",
+      after: [
+        "When one lead buys a gun, both can use it. Each one sets up their own copy, and they don't share ammo.",
+        "Small sales come out of your pocket. Anything over about $1,000 is paid from your bank account, so put money in BuckMe before you go shopping.",
+      ],
+      table: {
+        head: ["Type", "Can you change it?", "If you die or get arrested"],
+        rows: [
+          ["Bought at Ammu-Nation", "Yes", "Get it back from your trunk or a locker"],
+          ["Picked up from an enemy", "No", "Gone"],
+          ["Unique variant", "No", "Kept once you've found it"],
+        ],
+      },
+      tip: "Long guns can't be hidden under clothes. Keep them in the trunk until you need them.",
+    },
+    {
       heading: "Why weapon totals differ: 53, 59 or 196",
       table: {
         head: ["Number", "What it counts"],
@@ -223,7 +259,10 @@ export const weaponsPage: SitePage = {
       kind: "confirmed",
       usage: "The Hawk & Little Morgan as an Ultimate Edition item, from Rockstar's edition page.",
     },
-    { kind: "observed", usage: "None of our own. We haven't tested these weapons in the game." },
+    {
+      kind: "observed",
+      usage: "None of our own. We haven't tested these weapons in the game.",
+    },
     {
       kind: "reported",
       usage: "Prices, damage ratings and stores, from guides that list the in-game shop figures.",
@@ -262,18 +301,30 @@ export const weaponsPage: SitePage = {
       label: "All gangs and hideouts",
       desc: "Where to find rare guns and loot",
     },
-    { href: "/gta-6-cheats", label: "All 61 cheats", desc: "Infinite ammo, no reload and more" },
+    {
+      href: "/gta-6-cheats",
+      label: "All 61 cheats",
+      desc: "Infinite ammo, no reload and more",
+    },
     {
       href: "/wiki/gangs/police-system",
       label: "How to lose the cops",
       desc: "Why a visible gun gets you spotted",
     },
-    { href: "/gta-6-vehicles", label: "Fastest cars in GTA 6", desc: "Get away quicker" },
+    {
+      href: "/gta-6-vehicles",
+      label: "Fastest cars in GTA 6",
+      desc: "Get away quicker",
+    },
     {
       href: "/gta-6-100-percent",
       label: "100% checklist",
       desc: "Including the 50 weapons you need",
     },
   ],
-  breadcrumb: [{ label: "GTA 6 Weapons" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 Weapons",
+    },
+  ],
 };

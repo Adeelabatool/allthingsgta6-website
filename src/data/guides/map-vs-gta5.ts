@@ -87,6 +87,42 @@ export const mapVsGta5: AnalysisArticle = {
       ],
     },
     {
+      heading: "How long does it take to cross each map?",
+      body: [
+        "We used the measured lengths and a steady 60 mph in a straight line. Real roads bend, so real trips take longer.",
+      ],
+      after: [
+        "So the longest trip takes about 60% more time. That's the difference you'll feel most, because every robbery starts with a drive.",
+      ],
+      table: {
+        head: ["Trip", "GTA 5", "GTA 6"],
+        rows: [
+          ["North to south", "10.8 km, about 6 min 43 s", "17.6 km, about 10 min 56 s"],
+          ["East to west", "7.3 km, about 4 min 32 s", "12.3 km, about 7 min 39 s"],
+        ],
+      },
+    },
+    {
+      heading: "What about fast travel?",
+      table: {
+        head: ["Method", "GTA 5", "GTA 6"],
+        rows: [
+          ["Jump from the map", "No", "No"],
+          ["Skip a taxi ride", "Yes, for a fee", "Yes, for $100 on top of the fare"],
+          ["Order a ride by app", "No", "Yes, with RydeMe"],
+          ["Public transport", "Trains and trams", "Buses, trains and a metro"],
+          ["Switch character to move", "Yes", "Yes, from Chapter 2"],
+        ],
+      },
+    },
+    {
+      heading: "GTA map sizes compared with other Rockstar games",
+      body: [
+        "Rockstar has given two simple comparisons. It says GTA 6's map is about twice the size of GTA 5's, and about three times the size of Red Dead Redemption 2's.",
+        "That second one surprises people, because Red Dead's map feels huge. The reason is speed. You cross Red Dead on a horse and GTA 6 in a car, so the same distance feels much shorter.",
+      ],
+    },
+    {
       heading: "Which size figure should you trust?",
       body: [
         "Use the land figures if you care about driving. They come from Rockstar's own printed map, which shows a scale of one inch to half a mile. Hub of GTA measured 81 km² that way, and a separate community database got 82.7 km², about 2% apart.",
@@ -100,6 +136,49 @@ export const mapVsGta5: AnalysisArticle = {
           ["60 to 70 square miles", "The whole map, sea included"],
           ["Twice GTA 5", "Rockstar's own comparison"],
         ],
+      },
+    },
+    {
+      heading: "Does bigger mean better?",
+      body: [
+        "Not by itself. GTA 5 was criticised for its north, which is mostly empty hills and desert. A bigger map with nothing in it would only add driving time.",
+      ],
+      after: [
+        "The question is how that content is spread. Vice City has the most, but every county has hideouts, races or activities of its own. You can see [what's in each town](/gta-6-locations) before you drive there.",
+      ],
+      table: {
+        head: ["Content", "GTA 6"],
+        rows: [
+          ["Counties", "5"],
+          ["Towns and small places outside the city", "15"],
+          ["Gang hideouts", "39"],
+          ["Basketball hoops", "100"],
+          ["Stunts", "397"],
+          ["Bank jobs and vaults", "30"],
+        ],
+      },
+    },
+    {
+      heading: "Land or water: what fills the extra space?",
+      body: [
+        "Much of the difference between the smallest and largest figures is sea. By the numbers above, land is under half of the map's full rectangle.",
+      ],
+      after: [
+        "That isn't wasted space. There are 28 boats and watercraft, 33 underwater discoveries and Kenton's treasure dives. GTA 5 had sea all around it too, but gave you fewer reasons to go there.",
+      ],
+      table: {
+        head: ["Part of the GTA 6 map", "Area", "Share"],
+        rows: [
+          ["Land, lowest figure", "81 km²", "46%"],
+          ["Sea and water around it", "About 94 km²", "54%"],
+          ["Full rectangle", "About 175 km²", "100%"],
+        ],
+      },
+      cta: {
+        title: "Make use of the water",
+        text: "Dives, fishing and boats, with locations.",
+        href: "/gta-6-activities",
+        label: "See activities",
       },
     },
     {
@@ -119,7 +198,10 @@ export const mapVsGta5: AnalysisArticle = {
     },
   ],
   faq: [
-    { q: "Is GTA 6's map bigger than GTA 5's?", a: "Yes, by about 1.6 to 1.8 times on land." },
+    {
+      q: "Is GTA 6's map bigger than GTA 5's?",
+      a: "Yes, by about 1.6 to 1.8 times on land.",
+    },
     {
       q: "Is GTA 6's map bigger than Red Dead Redemption 2's?",
       a: "Yes. Rockstar describes it as about three times that map.",
@@ -128,7 +210,10 @@ export const mapVsGta5: AnalysisArticle = {
       q: "Does GTA 6 have more cities than GTA 5?",
       a: "Both have one large city. GTA 6 has more small towns, spread over five counties.",
     },
-    { q: "Can you visit Los Santos in GTA 6?", a: "No. The game takes place in Leonida." },
+    {
+      q: "Can you visit Los Santos in GTA 6?",
+      a: "No. The game takes place in Leonida.",
+    },
   ],
   related: [
     {
@@ -177,7 +262,10 @@ export const mapVsGta5: AnalysisArticle = {
       label: "Daily Game - Map size, counties and developer quotes",
       url: "https://www.dailygame.net/gta-6-map/",
     },
-    { label: "Beebom - GTA 6 map and GTA 5 comparison", url: "https://beebom.com/gta-6-map/" },
+    {
+      label: "Beebom - GTA 6 map and GTA 5 comparison",
+      url: "https://beebom.com/gta-6-map/",
+    },
     {
       label: "OpenLeonida - Real-life locations",
       url: "https://openleonida.com/guides/gta-vi-locations-real-life/",

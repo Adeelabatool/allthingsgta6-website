@@ -103,6 +103,48 @@ export const missionsPage: SitePage = {
       },
     },
     {
+      heading: "Chapter 1 mission list, in order",
+      body: ["These are names only, with no plot details."],
+      table: {
+        head: ["Missions 1 to 11", "Missions 12 to 22"],
+        rows: [
+          ["Prologue", "Buck Me"],
+          ["Gone Fishing", "Clean Up After Donnie"],
+          ["Gear Up", "Down to Earth"],
+          ["Just a Scratch", "Clear Skies"],
+          ["Lab Fees", "Day Release"],
+          ["Unwanted Attention", "Swamped"],
+          ["Pipework", "Don Gone"],
+          ["Hey Arnold!", "Recalibration"],
+          ["Island Dreams", "Tourist Trap"],
+          ["Feng Shui", "Home Sweet Home"],
+          ["Coming Home", "Discharge Time"],
+        ],
+      },
+      tip: "A few early missions can come in a different order, such as Pipework before Unwanted Attention. That's normal.",
+    },
+    {
+      heading: "Three missions that unlock the most",
+      after: [
+        "If you feel poor or stuck, check whether you've done these. Most of the game's money and freedom sits behind them.",
+      ],
+      table: {
+        head: ["Mission", "Chapter", "What you get"],
+        rows: [
+          ["Buck Me", "1", "A bank account, ATMs and Family Savings"],
+          ["Daily Driver", "2", "A free garage, and the app to buy more"],
+          ["Coffee Break", "2", "Switching between Jason and Lucia"],
+          ["Credit Check", "3", "Small banks, payday loan stores and the Dye Pack Jammer"],
+        ],
+      },
+      cta: {
+        title: "Turn unlocks into cash",
+        text: "The best job to do after each one.",
+        href: "/gta-6-money",
+        label: "Money guide",
+      },
+    },
+    {
       heading: "How long is GTA 6?",
       table: {
         head: ["How you play", "Time reported"],
@@ -142,6 +184,43 @@ export const missionsPage: SitePage = {
       ],
     },
     {
+      heading: "How to save safely around missions",
+      after: [
+        "Chapter 5 is different. Its first missions run one after another with no free time between them. Finish the things you care about before the end of Chapter 4.",
+      ],
+      steps: [
+        {
+          title: "Finish one mission fully",
+          text: "Autosave is reported to run at the end of a mission, not in the middle.",
+        },
+        {
+          title: "Make a manual save",
+          text: "Use Pause, Game, Save Game. You have 15 slots.",
+        },
+        {
+          title: "Keep one save per chapter",
+          text: "Don't overwrite the one from the start of each chapter.",
+        },
+        {
+          title: "Never quit halfway",
+          text: "You'd have to play the whole mission again.",
+        },
+      ],
+    },
+    {
+      heading: "What if a mission is stuck?",
+      body: [
+        "Update the game first. Rockstar fixed blocked missions in every chapter on November 30, and three more on December 8.",
+        "Then load a save from before the mission. A fix often can't repair a mission that's already broken in your save.",
+      ],
+      cta: {
+        title: "Check the fixed missions",
+        text: "Every update, and what it repaired.",
+        href: "/news/gta-6-patch-notes",
+        label: "Update history",
+      },
+    },
+    {
       heading: "Optional missions you shouldn't skip",
       steps: [
         {
@@ -170,7 +249,10 @@ export const missionsPage: SitePage = {
       q: "How many missions are in GTA 6?",
       a: "91 required story missions. Lists that add optional missions reach 95 or more.",
     },
-    { q: "How many chapters are in GTA 6?", a: "Five." },
+    {
+      q: "How many chapters are in GTA 6?",
+      a: "Five.",
+    },
     {
       q: "Can you replay missions in GTA 6?",
       a: "No. Keep manual saves in separate slots if you want to see something again.",
@@ -189,12 +271,18 @@ export const missionsPage: SitePage = {
       kind: "confirmed",
       usage: "None directly. Rockstar hasn't published a mission list or a story length.",
     },
-    { kind: "observed", usage: "None of our own. We haven't tested this in the game." },
+    {
+      kind: "observed",
+      usage: "None of our own. We haven't tested this in the game.",
+    },
     {
       kind: "reported",
       usage: "Mission counts, chapter names, unlocks and times, from launch guides.",
     },
-    { kind: "speculation", usage: "None used. Where guides disagree, we show each number." },
+    {
+      kind: "speculation",
+      usage: "None used. Where guides disagree, we show each number.",
+    },
   ],
   sources: [
     {
@@ -229,7 +317,11 @@ export const missionsPage: SitePage = {
       label: "100% checklist",
       desc: "All 35 requirements to tick off",
     },
-    { href: "/gta-6-gameplay", label: "How GTA 6 plays", desc: "10 things to know first" },
+    {
+      href: "/gta-6-gameplay",
+      label: "How GTA 6 plays",
+      desc: "10 things to know first",
+    },
     {
       href: "/gta-6-characters",
       label: "Characters and cast",
@@ -246,5 +338,9 @@ export const missionsPage: SitePage = {
       desc: "Three unlock when you finish the story",
     },
   ],
-  breadcrumb: [{ label: "GTA 6 Missions" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 Missions",
+    },
+  ],
 };

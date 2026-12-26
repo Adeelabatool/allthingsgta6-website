@@ -121,13 +121,63 @@ export const lucia: WikiEntry = {
           ],
           [
             "Can she fight?",
-            "Yes. Her father taught her as a child. We found no published stats comparing her with Jason",
+            "Yes. Her father taught her as a child. Her stats have the same limits as Jason's",
           ],
           [
             "Do police recognise her?",
             "Yes, on her own and as a pair with Jason. See [how Heat works](/wiki/gangs/police-system)",
           ],
         ],
+      },
+    },
+    {
+      heading: "Is Lucia weaker than Jason?",
+      body: [
+        "No. Both have Strength, Cardio and Focus, with the same limits. Neither has a special power of their own.",
+      ],
+      after: [
+        "What does change is the feel. Guides describe Lucia as a faster fighter and Jason as a heavier one. She trains separately, so if you only play Jason for hours, she'll be behind when you need her.",
+      ],
+      table: {
+        head: ["Stat", "What it does", "How to raise it"],
+        rows: [
+          ["Strength", "More health", "Weights"],
+          ["Cardio", "More stamina", "Treadmill, exercise bike, punching bag"],
+          ["Focus", "Longer slow motion", "Shooting ranges, pool, fishing"],
+        ],
+      },
+    },
+    {
+      heading: "When does Lucia matter most?",
+      body: [
+        "She opens the game, drives the start of Chapter 2 and gets the first job from [Raul](/wiki/characters/raul-bautista) in Chapter 3. If you enjoy Jason more, still train her a little. Some missions decide for you who you play.",
+      ],
+    },
+    {
+      heading: "Things only Lucia can do",
+      list: [
+        "Andy's side jobs. Andy is her best friend.",
+        "Her own story missions, including the start of Chapter 2.",
+        "Make-up and nail art at Sara's Unisex Salon, for Ultimate Edition owners.",
+        "Use her free first registration. It's worth saving for a good car.",
+      ],
+      cta: {
+        title: "Pick a car worth keeping",
+        text: "See how registration works and what's fast.",
+        href: "/gta-6-vehicles",
+        label: "Vehicle guide",
+      },
+    },
+    {
+      heading: "Lucia at The Game Awards",
+      body: [
+        "Manni L. Perez won Best Performance on December 10, 2026, for playing Lucia. It was one of eight awards the game took that night.",
+      ],
+      cta: {
+        title: "See all the awards",
+        text: "Every category, and the one it lost.",
+        href: "/news/gta-6-game-awards-2026",
+        label: "Awards list",
       },
     },
     {
@@ -166,11 +216,31 @@ export const lucia: WikiEntry = {
     },
   ],
   related: [
-    { type: "characters", href: "/wiki/characters/jason", label: "Jason Duval" },
-    { type: "pillar", href: "/gta-6-characters", label: "GTA 6 characters and full cast" },
-    { type: "characters", href: "/wiki/characters/raul-bautista", label: "Raul Bautista" },
-    { type: "gangs", href: "/wiki/gangs/police-system", label: "How to lose the cops" },
-    { type: "pillar", href: "/gta-6-map", label: "GTA 6 map" },
+    {
+      type: "characters",
+      href: "/wiki/characters/jason",
+      label: "Jason Duval",
+    },
+    {
+      type: "pillar",
+      href: "/gta-6-characters",
+      label: "GTA 6 characters and full cast",
+    },
+    {
+      type: "characters",
+      href: "/wiki/characters/raul-bautista",
+      label: "Raul Bautista",
+    },
+    {
+      type: "gangs",
+      href: "/wiki/gangs/police-system",
+      label: "How to lose the cops",
+    },
+    {
+      type: "pillar",
+      href: "/gta-6-map",
+      label: "GTA 6 map",
+    },
   ],
   sources: [
     {

@@ -134,6 +134,46 @@ export const moneyPage: SitePage = {
       },
     },
     {
+      heading: "Hideouts with a known safe code",
+      body: [
+        "These are quick, because you don't need to search for the code or make noise opening the safe.",
+      ],
+      after: [
+        "One guide puts Sunrise RV Park at $23,800 or more, which is a lot for a place you can reach in Chapter 1. Expect strong security, and bring armour.",
+      ],
+      table: {
+        head: ["Hideout", "Where", "Code"],
+        rows: [
+          ["Illegal Sneaker Trade", "La Perle", "4124"],
+          ["Sunrise RV Park", "Grassrivers", "6769"],
+          ["Watson Bay Safehouse", "Watson Bay", "1819"],
+          ["Kingpin Bowling", "Port Gellhorn", "0300"],
+        ],
+      },
+      cta: {
+        title: "See all 39 hideouts",
+        text: "Every location and code we could find.",
+        href: "/wiki/gangs/main-gangs-overview",
+        label: "Hideout list",
+      },
+    },
+    {
+      heading: "What's worth buying, and when",
+      after: [
+        "Everything else can wait. Clothes, tattoos and car paint are fun, but they don't earn anything back.",
+      ],
+      table: {
+        head: ["Buy", "Price", "When"],
+        rows: [
+          ["Four good guns", "$3,600", "Before the end of Chapter 1"],
+          ["Body armour", "$250", "Before any hideout or bank"],
+          ["Cheapest garage", "$5,000", "Chapter 2, if you've found a car to keep"],
+          ["Suppressor", "About $900", "When you start clearing hideouts"],
+          ["Scooter Bros Premium", "$12,500", "Only if you lose cars often"],
+        ],
+      },
+    },
+    {
       heading: "Seven mistakes that cost you money",
       list: [
         "Carrying cash. Each lead can hold up to $20,000, and you lose it if you die or get arrested. Use an ATM after every job.",
@@ -143,6 +183,38 @@ export const moneyPage: SitePage = {
         "Damaging cars before you sell them.",
         "Registering cheap cars. The fee can cost more than the car earns.",
         "Going loud every time. A violent Criminal Profile can affect the ending.",
+      ],
+    },
+    {
+      heading: "A simple plan if you're broke",
+      after: [
+        "Repeat the last two steps, and you'll have enough for a garage before long. Then you can start keeping good cars.",
+      ],
+      steps: [
+        {
+          title: "Save the game",
+          text: "Use a new slot.",
+        },
+        {
+          title: "Rob two small stores",
+          text: "Wear a mask before you go in, and leave when the alarm starts.",
+        },
+        {
+          title: "Bank the cash",
+          text: "Use an ATM. You lose what you carry if you're caught.",
+        },
+        {
+          title: "Buy the $700 pistol and $700 shotgun",
+          text: "They're the best value guns in the game.",
+        },
+        {
+          title: "Clear one small hideout",
+          text: "Start with a front that has only a safe and a few guards.",
+        },
+        {
+          title: "Sell the loot to the right person",
+          text: "Drugs to Tyrone and jewels to Yasmani, once you reach Chapter 3.",
+        },
       ],
     },
     {
@@ -175,16 +247,28 @@ export const moneyPage: SitePage = {
       q: "Is there a money cheat in GTA 6?",
       a: "Yes. It gives $250,000 after you finish the story, but turns off saving and trophies for that session. See [all cheats](/gta-6-cheats).",
     },
-    { q: "Can you buy businesses in GTA 6?", a: "No. Garages are the only property you can buy." },
+    {
+      q: "Can you buy businesses in GTA 6?",
+      a: "No. Garages are the only property you can buy.",
+    },
     {
       q: "Do you lose money when you die?",
       a: "You lose the cash you're carrying. Banked money only takes a small fee.",
     },
   ],
   evidence: [
-    { kind: "confirmed", usage: "None directly. Rockstar hasn't published payouts." },
-    { kind: "observed", usage: "None of our own. We haven't tested this in the game." },
-    { kind: "reported", usage: "Payout ranges, unlocks and limits, from the guides listed below." },
+    {
+      kind: "confirmed",
+      usage: "None directly. Rockstar hasn't published payouts.",
+    },
+    {
+      kind: "observed",
+      usage: "None of our own. We haven't tested this in the game.",
+    },
+    {
+      kind: "reported",
+      usage: "Payout ranges, unlocks and limits, from the guides listed below.",
+    },
     {
       kind: "speculation",
       usage: "None used. Glitches are left out because patches can remove them.",
@@ -207,7 +291,10 @@ export const moneyPage: SitePage = {
       label: "GTA Culture - Fastest methods by chapter",
       url: "https://gtaculture.com/guides/how-to-make-money-gta-6",
     },
-    { label: "GTA Playbook - Chapters and unlocks", url: "https://gtaplaybook.com/gta6/chapters/" },
+    {
+      label: "GTA Playbook - Chapters and unlocks",
+      url: "https://gtaplaybook.com/gta6/chapters/",
+    },
   ],
   related: [
     {
@@ -225,13 +312,25 @@ export const moneyPage: SitePage = {
       label: "How to lose the cops",
       desc: "Keep what you stole",
     },
-    { href: "/gta-6-weapons", label: "Weapons and prices", desc: "Spend less, hit just as hard" },
-    { href: "/gta-6-vehicles", label: "Cars and bikes", desc: "What's worth keeping" },
+    {
+      href: "/gta-6-weapons",
+      label: "Weapons and prices",
+      desc: "Spend less, hit just as hard",
+    },
+    {
+      href: "/gta-6-vehicles",
+      label: "Cars and bikes",
+      desc: "What's worth keeping",
+    },
     {
       href: "/wiki/map/vice-city",
       label: "Vice City districts",
       desc: "Where the best buyers are",
     },
   ],
-  breadcrumb: [{ label: "How to Make Money in GTA 6" }],
+  breadcrumb: [
+    {
+      label: "How to Make Money in GTA 6",
+    },
+  ],
 };

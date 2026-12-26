@@ -106,6 +106,81 @@ export const viceCity: WikiEntry = {
       },
     },
     {
+      heading: "Every gang hideout in Vice City",
+      body: [
+        "There are more hideouts here than anywhere else. Use this list to plan a route by district.",
+      ],
+      table: {
+        head: ["District", "Hideouts"],
+        rows: [
+          ["La Perle", "Illegal Sneaker Trade, La Perle Trap House, Cigar Import Front"],
+          ["Rockridge", "Parlor Apartments, and JanJak's Garage on the border"],
+          ["Stockyard", "Sound4Sound Studio"],
+          ["Southside", "Kamar Devon Community Center, Southside Trap House"],
+          [
+            "Little Cuba and Balsero",
+            "Casa Guardia, Saber Shipping Yard, Saber Shipping Facility, Leonida Carrier Warehouse",
+          ],
+          ["Tequesta", "Slator Towing"],
+          ["Islands", "Chatfield Storage on Waxman Island, Vespucci Mansion"],
+          ["Ocean Beach", "Ocean Beach Lab"],
+        ],
+      },
+      cta: {
+        title: "Get the safe codes",
+        text: "All 39 hideouts in one table.",
+        href: "/wiki/gangs/main-gangs-overview",
+        label: "See the codes",
+      },
+    },
+    {
+      heading: "How to get around the city",
+      body: [
+        "Vice City is split by water, so a place that looks close can be a long drive over a bridge.",
+      ],
+      table: {
+        head: ["Way to travel", "Best for"],
+        rows: [
+          ["Metro and bus", "Cheap trips when you aren't in a hurry"],
+          ["Taxi or RydeMe", "Crossing the city fast. Pay $100 extra to skip the ride"],
+          ["Motorbike", "Traffic and narrow streets"],
+          ["Boat", "Starfish Island, Waxman Island and the beach side"],
+        ],
+      },
+      tip: "Leave a second car near the bridge before a robbery on Vice Beach. You may need to change vehicle on the way out.",
+    },
+    {
+      heading: "Garages in Vice City",
+      table: {
+        head: ["Garage", "District", "How to get it"],
+        rows: [
+          ["7th Avenue", "Salton", "$15,000"],
+          ["Bonita Court", "Washington Beach", "$42,500"],
+          ["Atlantic Court", "Ocean Beach", "$50,000"],
+          ["Thompson Court", "Ocean Beach", "Free, after Company Cars in Chapter 4"],
+          ["NE 15th Street", "Stockyard", "Free, from a later story mission"],
+          ["GTA+ garage", "Crosstown", "GTA+ members only"],
+        ],
+      },
+      tip: "Don't buy in Ocean Beach early. You get a free two-car garage there in Chapter 4.",
+    },
+    {
+      heading: "Fun things to do in the city",
+      list: [
+        "Shooting range: Griffin in Balsero, with 18 gold medals.",
+        "Golf: Leaf Links, nine holes.",
+        "Pool: Zotico's in Balsero.",
+        "Street races: nine, starting in Salton, La Perle, Ocean Beach and Gloriana Key.",
+        "A secret station: scan the poster in The Vault nightclub to unlock The Vault Radio.",
+      ],
+      cta: {
+        title: "See every activity",
+        text: "What each one needs for 100%.",
+        href: "/gta-6-activities",
+        label: "All activities",
+      },
+    },
+    {
       heading: "Vice City in 2002 vs GTA 6",
       table: {
         head: ["", "GTA: Vice City (2002)", "GTA 6"],
@@ -150,7 +225,10 @@ export const viceCity: WikiEntry = {
     },
   ],
   faq: [
-    { q: "What city is Vice City based on?", a: "Miami and Miami Beach, in Florida." },
+    {
+      q: "What city is Vice City based on?",
+      a: "Miami and Miami Beach, in Florida.",
+    },
     {
       q: "How many districts are in Vice City?",
       a: "We could confirm 14 by name, plus five islands. Some community maps list more small areas, such as Balsero.",
@@ -163,7 +241,10 @@ export const viceCity: WikiEntry = {
       q: "When do you get to Vice City in the story?",
       a: "Chapter 3 is based there, starting with the mission Welcome to Vice City.",
     },
-    { q: "Where does Lucia live in Vice City?", a: "One map lists her safehouse in Bayside." },
+    {
+      q: "Where does Lucia live in Vice City?",
+      a: "One map lists her safehouse in Bayside.",
+    },
   ],
   related: [
     {

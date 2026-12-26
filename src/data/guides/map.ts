@@ -160,6 +160,20 @@ export const mapPage: SitePage = {
       ],
     },
     {
+      heading: "How to cross the map without driving",
+      body: [
+        "You can't fast travel from the map screen. Take a taxi or a RydeMe, and pay $100 on top of the fare to skip the ride. Once switching opens in Chapter 2, changing to the other lead is free and can save you a long trip.",
+        "If you do drive, watch your fuel. The game warns you when the tank is half empty and marks the nearest station.",
+      ],
+    },
+    {
+      heading: "What the map doesn't show at first",
+      body: [
+        "Shops and hideouts appear as you explore. A hideout you haven't visited shows as a Robbery Opportunity, and its name appears once you've been there.",
+        "You can filter the shop list by type. For gun shops, hover over the icon to see how good the stock is.",
+      ],
+    },
+    {
       heading: "Where to get the official GTA 6 map",
       body: [
         "Rockstar gives it away free. Open the media page on the GTA VI site, find the Leonida map and cover art poster under Artwork, and choose the printable version. It's a zip file of about 45 MB, and you don't need to own the game.",
@@ -195,9 +209,18 @@ export const mapPage: SitePage = {
       usage:
         "Counties, regions and the map scale, from Rockstar's official map as described by the sites listed above.",
     },
-    { kind: "observed", usage: "Real-life matches, made by comparing the game with real places." },
-    { kind: "reported", usage: "Area measurements, each credited to the site that made it." },
-    { kind: "speculation", usage: "Disputed matches such as Mount Kalaga are marked as disputed." },
+    {
+      kind: "observed",
+      usage: "Real-life matches, made by comparing the game with real places.",
+    },
+    {
+      kind: "reported",
+      usage: "Area measurements, each credited to the site that made it.",
+    },
+    {
+      kind: "speculation",
+      usage: "Disputed matches such as Mount Kalaga are marked as disputed.",
+    },
   ],
   sources: [
     {
@@ -216,7 +239,10 @@ export const mapPage: SitePage = {
       label: "GTA 6 Basecamp - County list and PowerPyx measurement",
       url: "https://gta6basecamp.com/gta-6-map/",
     },
-    { label: "Beebom - GTA 6 map and GTA 5 comparison", url: "https://beebom.com/gta-6-map/" },
+    {
+      label: "Beebom - GTA 6 map and GTA 5 comparison",
+      url: "https://beebom.com/gta-6-map/",
+    },
     {
       label: "TheGTA6Map - Real-life locations",
       url: "https://thegta6map.com/articles/gta-6-real-life-locations",
@@ -232,18 +258,30 @@ export const mapPage: SitePage = {
       label: "GTA 6 locations",
       desc: "Shops, landmarks and named places",
     },
-    { href: "/wiki/map/vice-city", label: "Vice City", desc: "The main city in detail" },
+    {
+      href: "/wiki/map/vice-city",
+      label: "Vice City",
+      desc: "The main city in detail",
+    },
     {
       href: "/analysis/gta-6-map-vs-gta-5",
       label: "GTA 6 map vs GTA 5",
       desc: "How the two maps compare",
     },
-    { href: "/gta-6-characters", label: "GTA 6 characters", desc: "Who you meet in each region" },
+    {
+      href: "/gta-6-characters",
+      label: "GTA 6 characters",
+      desc: "Who you meet in each region",
+    },
     {
       href: "/wiki/gangs/police-system",
       label: "GTA 6 police system",
       desc: "How search areas and Heat work",
     },
   ],
-  breadcrumb: [{ label: "GTA 6 Map" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 Map",
+    },
+  ],
 };

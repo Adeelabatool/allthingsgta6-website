@@ -163,10 +163,69 @@ export const charactersPage: SitePage = {
       },
     },
     {
+      heading: "Who gives you work, and what do you get?",
+      body: [
+        "This is the useful way to look at the cast. Each of these people opens something in the game.",
+      ],
+      table: {
+        head: ["Character", "Chapter", "What they open"],
+        rows: [
+          ["Brian Heder", "1", "Your first smuggling jobs"],
+          ["Cal Hampton", "1", "Fishing challenges, a car and a garage"],
+          ["Kenton Rees", "1", "Treasure dives"],
+          ["Moses", "2", "Selling and registering cars"],
+          ["Bret Vogel", "2", "Hunting, for Jason only"],
+          ["Boobie Ike", "3", "An apartment, and Yasmani's jewelry jobs"],
+          ["Raul Bautista", "3", "Small banks and the big heists"],
+          ["Randy", "3", "Supercar orders and the key cloner"],
+          ["Yasmani", "3", "The best price for jewels and marked bills"],
+          ["Tyrone", "3", "The best price for drugs"],
+        ],
+      },
+      cta: {
+        title: "Compare what they pay",
+        text: "Which buyer to use for each kind of loot.",
+        href: "/gta-6-money",
+        label: "Money guide",
+      },
+    },
+    {
+      heading: "Are Jason and Lucia different to play?",
+      body: [
+        "Only a little. They share the same abilities and train their stats separately. The bigger difference is their own missions and side jobs.",
+      ],
+      after: [
+        "Their relationship also changes with the time they spend together. One guide says it can fall to its lowest level, but they never split up for good.",
+      ],
+      table: {
+        head: ["Lead", "Only they can do"],
+        rows: [
+          ["Jason", "Hunting for Bret"],
+          ["Lucia", "Andy's side jobs"],
+        ],
+      },
+    },
+    {
+      heading: "Which characters have their own page?",
+      list: [
+        "[Jason Duval](/wiki/characters/jason): age, height and the cop theory.",
+        "[Lucia Caminos](/wiki/characters/lucia): age, heritage and why she was in prison.",
+        "[Cal Hampton](/wiki/characters/cal-hampton): all five fishing challenges.",
+        "[Boobie Ike](/wiki/characters/boobie-ike): his missions and the laptop password.",
+        "[Raul Bautista](/wiki/characters/raul-bautista): his heists and what they pay.",
+      ],
+    },
+    {
       heading: "Do characters from older GTA games return?",
       body: [
         "At least one name does. The full cast list includes Jimmy De Santa, Michael's son from GTA 5, played by Danny Tamberelli.",
         "Jason, Lucia and the rest of the main group are new.",
+      ],
+    },
+    {
+      heading: "Characters you can meet early",
+      body: [
+        "If you've only just started, these are the people in Chapter 1: Jason, Brian, Cal, Donnie and Kenton Rees. Boobie Ike, Dre'Quan and Raul don't matter until Chapter 3, so don't worry if you haven't seen them yet.",
       ],
     },
     {
@@ -181,7 +240,10 @@ export const charactersPage: SitePage = {
       q: "How many characters are in GTA 6?",
       a: "The main cast has 57 credited roles. The full credits list more people in smaller parts.",
     },
-    { q: "How many playable characters are there?", a: "Two: Jason and Lucia." },
+    {
+      q: "How many playable characters are there?",
+      a: "Two: Jason and Lucia.",
+    },
     {
       q: "Is Jason a cop?",
       a: "No. He's a former soldier. See [where the cop theory came from](/wiki/characters/jason#is-jason-a-cop-or-a-fed).",
@@ -196,13 +258,22 @@ export const charactersPage: SitePage = {
     },
   ],
   evidence: [
-    { kind: "confirmed", usage: "Character descriptions from Rockstar's own profiles." },
+    {
+      kind: "confirmed",
+      usage: "Character descriptions from Rockstar's own profiles.",
+    },
     {
       kind: "observed",
       usage: "Ages and heights shown on in-game licences, as pictured by several outlets.",
     },
-    { kind: "reported", usage: "Actor names, from TheClick's copy of Rockstar's credits." },
-    { kind: "speculation", usage: "None used. Fan theories are named as theories." },
+    {
+      kind: "reported",
+      usage: "Actor names, from TheClick's copy of Rockstar's credits.",
+    },
+    {
+      kind: "speculation",
+      usage: "None used. Fan theories are named as theories.",
+    },
   ],
   sources: [
     {
@@ -238,12 +309,20 @@ export const charactersPage: SitePage = {
       label: "Raul Bautista",
       desc: "The bank robber many expected to be playable",
     },
-    { href: "/gta-6-map", label: "GTA 6 map", desc: "Where each circle operates" },
+    {
+      href: "/gta-6-map",
+      label: "GTA 6 map",
+      desc: "Where each circle operates",
+    },
     {
       href: "/wiki/gangs/police-system",
       label: "GTA 6 police system",
       desc: "Why Jason and Lucia should split up",
     },
   ],
-  breadcrumb: [{ label: "GTA 6 Characters" }],
+  breadcrumb: [
+    {
+      label: "GTA 6 Characters",
+    },
+  ],
 };

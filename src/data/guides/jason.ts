@@ -136,6 +136,66 @@ export const jason: WikiEntry = {
       },
     },
     {
+      heading: "Jason vs Lucia: who is better to play?",
+      body: [
+        "Neither. They have the same three stats and the same Focus ability, and each one levels up alone.",
+      ],
+      after: [
+        "So if Jason tires quickly at the start, it isn't his character. He simply needs cardio training.",
+      ],
+      table: {
+        head: ["Question", "Jason", "Lucia"],
+        rows: [
+          ["Fighting style", "Heavier hits", "Faster hits"],
+          ["Reported start", "Good strength, weak cardio and Focus", "No clear figures"],
+          ["Only they can do", "Bret's hunting jobs", "Andy's side jobs"],
+          ["Starting car", "A Vapid Ganado", "Her first registration is free"],
+          ["Own Criminal Profile?", "Yes", "Yes"],
+        ],
+      },
+    },
+    {
+      heading: "How to build Jason up early",
+      steps: [
+        {
+          title: "Use the free weights",
+          text: "They're behind his house in Key Lento. Strength raises his health.",
+        },
+        {
+          title: "Fix his cardio",
+          text: "Use a treadmill, exercise bike or punching bag at a gym. He's reported to start weak here.",
+        },
+        {
+          title: "Raise Focus the easy way",
+          text: "Fish from his dock and play pool at the Rusty Anchor.",
+        },
+        {
+          title: "Train little and often",
+          text: "Strength and cardio fade if you stop. Focus doesn't.",
+        },
+      ],
+    },
+    {
+      heading: "Where do you find Jason when you play as Lucia?",
+      body: [
+        "He's often near the current safehouse. Because switching is free, it's also a quick way to get home. Police can link the two of them, so don't bring them back together while the partner icon is lit.",
+      ],
+    },
+    {
+      heading: "Things only Jason can do",
+      list: [
+        "Hunt for Bret Vogel. All 15 Target Decks count toward 100%.",
+        "Wear Cal's hat and glasses, if you pick them up in Chapter 1.",
+        "Use the balcony meditation spot at his house during Chapter 1.",
+      ],
+      cta: {
+        title: "Start hunting",
+        text: "Where Bret lives and what he pays.",
+        href: "/gta-6-activities",
+        label: "All activities",
+      },
+    },
+    {
       heading: "Story spoilers: Jason's early chapters",
       body: [
         "Stop here if you haven't finished Chapter 3.",
@@ -145,7 +205,10 @@ export const jason: WikiEntry = {
     },
   ],
   faq: [
-    { q: "What is Jason's full name?", a: "Jason Duval. He's sometimes called Jay." },
+    {
+      q: "What is Jason's full name?",
+      a: "Jason Duval. He's sometimes called Jay.",
+    },
     {
       q: "Is Jason or Lucia the main character?",
       a: "Both. They are the only two playable leads. See [is there a third protagonist](/gta-6-characters#is-there-a-third-protagonist-in-gta-6).",
@@ -160,10 +223,26 @@ export const jason: WikiEntry = {
     },
   ],
   related: [
-    { type: "characters", href: "/wiki/characters/lucia", label: "Lucia Caminos" },
-    { type: "pillar", href: "/gta-6-characters", label: "GTA 6 characters and full cast" },
-    { type: "gangs", href: "/wiki/gangs/police-system", label: "How to lose the cops" },
-    { type: "pillar", href: "/gta-6-map", label: "GTA 6 map: the Keys and every county" },
+    {
+      type: "characters",
+      href: "/wiki/characters/lucia",
+      label: "Lucia Caminos",
+    },
+    {
+      type: "pillar",
+      href: "/gta-6-characters",
+      label: "GTA 6 characters and full cast",
+    },
+    {
+      type: "gangs",
+      href: "/wiki/gangs/police-system",
+      label: "How to lose the cops",
+    },
+    {
+      type: "pillar",
+      href: "/gta-6-map",
+      label: "GTA 6 map: the Keys and every county",
+    },
   ],
   sources: [
     {
@@ -194,6 +273,9 @@ export const jason: WikiEntry = {
       label: "TheClick - Cast list taken from Rockstar's credits",
       url: "https://www.theclick.gg/?p=120921",
     },
-    { label: "GTA Wiki - Jason Duval", url: "https://gta.fandom.com/wiki/Jason_Duval" },
+    {
+      label: "GTA Wiki - Jason Duval",
+      url: "https://gta.fandom.com/wiki/Jason_Duval",
+    },
   ],
 };
