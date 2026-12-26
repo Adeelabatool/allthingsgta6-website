@@ -31,7 +31,7 @@ function WikiIndex() {
           const entries = publicWiki().filter((w) => w.type === t.slug);
           if (entries.length === 0) return null;
           return (
-            <section key={t.slug}>
+            <section key={t.slug} id={t.slug} className="scroll-mt-32">
               <div className="flex items-baseline justify-between mb-3">
                 <h2 className="text-2xl font-extrabold">{t.label}</h2>
                 <span className="text-xs text-muted-foreground">{entries.length} entries</span>

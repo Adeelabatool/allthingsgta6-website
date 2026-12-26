@@ -24,7 +24,7 @@ export const Route = createFileRoute("/gta-6-vehicles")({
       path: "/gta-6-vehicles",
       title: "GTA 6 Vehicles — Cars, Bikes, SUVs & More",
       description:
-        "Every GTA 6 vehicle class: sports cars, SUVs, motorcycles, police vehicles — wiki coverage and comparator tool.",
+        "Every GTA 6 vehicle class: sports cars, SUVs, motorcycles, police vehicles — what is known about each.",
       crumbs: [{ name: "GTA 6 Vehicles", path: "/gta-6-vehicles" }],
     });
   },
@@ -49,16 +49,6 @@ function HubRoute() {
               label: w.name,
               desc: w.overview,
             })),
-        },
-        {
-          title: "Tools",
-          items: [
-            {
-              href: "/tools/vehicle-comparator",
-              label: "Vehicle Comparator",
-              desc: "Side-by-side spec tables.",
-            },
-          ],
         },
       ]}
     />

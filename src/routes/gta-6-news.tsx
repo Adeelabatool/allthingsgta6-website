@@ -61,11 +61,6 @@ export const Route = createFileRoute("/gta-6-news")({
               label: "Release Updates",
               desc: "Date confirmations, delays, windows.",
             },
-            {
-              href: "/news/category/community-reactions",
-              label: "Community Reactions",
-              desc: "Reddit, X, YouTube response reports.",
-            },
           ],
         },
       ]}

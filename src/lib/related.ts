@@ -35,13 +35,13 @@ export const ALWAYS_LIVE = new Set([
   "/tools",
   "/tools/countdown",
   "/tools/hype-calculator",
-  "/tools/map",
-  "/tools/vehicle-comparator",
   "/wiki",
 ]);
 
-export function isLinkTargetLive(href: string, now: Date = new Date()): boolean {
-  if (!href.startsWith("/")) return true; // external links are not ours to gate
+export function isLinkTargetLive(link: string, now: Date = new Date()): boolean {
+  if (!link.startsWith("/")) return true; // external links are not ours to gate
+  // A link to a section is live when its page is.
+  const href = link.split("#")[0];
   if (ALWAYS_LIVE.has(href)) return true;
 
   const page = pages.find((p) => p.path === href);

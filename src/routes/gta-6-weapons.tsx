@@ -50,21 +50,6 @@ function HubRoute() {
               desc: w.overview,
             })),
         },
-        {
-          title: "Related Analysis",
-          items: [
-            {
-              href: "/analysis/physics-system-predictions",
-              label: "Physics System Predictions",
-              desc: "Euphoria 2.0 and combat feel.",
-            },
-            {
-              href: "/analysis/ai-behavior-improvements",
-              label: "AI Behavior Improvements",
-              desc: "Smarter enemies and police.",
-            },
-          ],
-        },
       ]}
     />
   );

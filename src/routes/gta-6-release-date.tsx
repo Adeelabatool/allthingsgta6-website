@@ -90,15 +90,9 @@ function ReleaseDateHub() {
         <h2 className="text-2xl font-extrabold mb-3">Related Coverage</h2>
         <div className="grid gap-3 md:grid-cols-3">
           {[
-            { href: "/analysis/release-timeline-theory", label: "Release Timeline Theory" },
-            {
-              href: "/news/rockstar-confirms-gta-6-release-window",
-              label: "Rockstar Confirms Release Window",
-            },
-            { href: "/news/release-delay-rumor-explained", label: "Delay Rumor Explained" },
-            { href: "/news/pc-release-discussion", label: "Why PC Comes Later" },
-            { href: "/news/pre-order-rumors", label: "Pre-Order Rumors" },
-            { href: "/news/trailer-2-expectations", label: "Trailer 2 Expectations" },
+            { href: "/gta-6-price", label: "GTA 6 Price and Editions" },
+            { href: "/gta-6-platforms", label: "GTA 6 Platforms" },
+            { href: "/system-requirements", label: "PC and Console Requirements" },
           ].map((l) => (
             <a key={l.href} href={l.href} className="surface surface-hover p-4 block">
               <div className="font-semibold">{l.label}</div>

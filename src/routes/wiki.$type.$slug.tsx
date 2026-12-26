@@ -5,6 +5,7 @@ import { ArticleJsonLd } from "@/components/StructuredData";
 import { EvidenceStatusTable } from "@/components/Evidence";
 import { LastVerified } from "@/components/LastVerified";
 import { InlineText } from "@/components/InlineText";
+import { Contents, FaqList, GuideFigure, QuickAnswer, headingId } from "@/components/GuideParts";
 import { allWiki, wikiBySlug, publicWiki, wikiTypes, type WikiEntry } from "@/data/wiki";
 import { parsePublishAt } from "@/lib/publishing";
 import { SECTION_CRUMBS, articleHead, type Crumb } from "@/lib/seo";
@@ -82,7 +83,7 @@ function WikiEntryPage() {
       {/* Entity pages are evergreen reference, so Article rather than NewsArticle. */}
       <ArticleJsonLd
         type="Article"
-        headline={w.name}
+        headline={w.title ?? w.name}
         description={w.metaDescription ?? w.overview.slice(0, 155)}
         path={`/wiki/${w.type}/${w.slug}`}
         // Entities predating the lifecycle fields carry no publication date.
@@ -92,11 +93,17 @@ function WikiEntryPage() {
         sources={w.sources}
       />
       <article className="container-page py-10 grid gap-8 lg:grid-cols-[1fr_280px] max-w-6xl">
-        <div>
+        <div className="min-w-0">
           <Breadcrumbs trail={wikiTrail(w)} />
           <div className="mt-4 chip chip-neon">{w.type}</div>
-          <h1 className="heading-display text-4xl md:text-6xl mt-3">{w.name}</h1>
+          <h1
+            className={`heading-display mt-3 ${w.title ? "text-3xl md:text-5xl" : "text-4xl md:text-6xl"}`}
+          >
+            {w.title ?? w.name}
+          </h1>
           {w.lastVerified && <LastVerified date={w.lastVerified} />}
+
+          {w.quickAnswer ? <QuickAnswer text={w.quickAnswer} /> : null}
 
           {w.intro?.map((p, i) => (
             <p key={i} className="mt-4 text-foreground/90 leading-relaxed">
@@ -104,16 +111,28 @@ function WikiEntryPage() {
             </p>
           ))}
 
+          {w.showContents && w.sections?.length ? (
+            <Contents
+              headings={[...w.sections.map((s) => s.heading), ...(w.faq?.length ? ["FAQ"] : [])]}
+            />
+          ) : null}
+
           {w.sections?.length ? (
             w.sections.map((sec) => (
               <section key={sec.heading} className="mt-8">
-                <h2 className="text-xl md:text-2xl font-extrabold tracking-tight">{sec.heading}</h2>
+                <h2
+                  id={headingId(sec.heading)}
+                  className="scroll-mt-32 text-xl md:text-2xl font-extrabold tracking-tight"
+                >
+                  {sec.heading}
+                </h2>
                 {sec.body?.map((para, i) => (
                   <p key={i} className="mt-3 text-foreground/90 leading-relaxed">
                     <InlineText text={para} />
                   </p>
                 ))}
                 {sec.table ? <EntryTable table={sec.table} /> : null}
+                {sec.image ? <GuideFigure image={sec.image} /> : null}
               </section>
             ))
           ) : (
@@ -123,6 +142,8 @@ function WikiEntryPage() {
               <Section title="Role in GTA 6">{w.roleInGta6}</Section>
             </>
           )}
+
+          {w.faq?.length ? <FaqList items={w.faq} /> : null}
 
           {w.details?.length ? (
             <Section title="Details">
@@ -252,7 +273,7 @@ function EntryTable({
                   key={j}
                   className={`px-4 py-2.5 border-b border-border/50 ${j === 0 ? "font-semibold text-foreground" : "text-foreground/90"}`}
                 >
-                  {cell}
+                  <InlineText text={cell} />
                 </td>
               ))}
             </tr>

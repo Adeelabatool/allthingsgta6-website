@@ -1,3 +1,5 @@
+import { charactersPage } from "@/data/guides/characters";
+import { mapPage } from "@/data/guides/map";
 import type { EvidenceRow } from "@/lib/evidence";
 import { publicEntry, publicOnly, type PendingRevision, type Publishable } from "@/lib/publishing";
 
@@ -23,6 +25,9 @@ export interface ArticleImage {
   alt: string;
   /** Shown under the image, e.g. to credit the publisher. */
   credit?: string;
+  /** Set both for our own charts: they are then shown whole instead of cropped. */
+  width?: number;
+  height?: number;
 }
 
 export interface PageSection {
@@ -35,6 +40,11 @@ export interface PageSection {
   image?: ArticleImage;
 }
 
+export interface Faq {
+  q: string;
+  a: string;
+}
+
 export interface SitePage extends Publishable {
   /** Route path, e.g. "/gta-6-map". This is the canonical URL. */
   path: string;
@@ -43,6 +53,11 @@ export interface SitePage extends Publishable {
   seoTitle: string;
   metaDescription: string;
   primaryKeyword: string;
+  /** Two or three sentences that fully answer the title. Shown in its own box. */
+  quickAnswer?: string;
+  /** Adds an "In this guide" list of jump links. */
+  showContents?: boolean;
+  faq?: Faq[];
   /** Direct-answer paragraphs above the first heading. */
   intro: string[];
   sections: PageSection[];
@@ -188,6 +203,10 @@ export const pages: SitePage[] = [
     ],
     related: [
       {
+        href: "/gta-6-characters",
+        label: "GTA 6 characters and full cast",
+      },
+      {
         href: "/gta-6-gameplay",
         label: "GTA 6 Gameplay",
       },
@@ -207,182 +226,7 @@ export const pages: SitePage[] = [
       },
     ],
   },
-  {
-    path: "/gta-6-characters",
-    status: "scheduled",
-    publishAt: "2026-09-14T13:00:00Z",
-    title: "GTA 6 Characters: Every Confirmed Character",
-    seoTitle: "GTA 6 Characters: Full Cast and Is There a Third Protagonist?",
-    metaDescription:
-      "Jason Duval and Lucia Caminos lead GTA 6. Meet Cal Hampton, Boobie Ike, Dre’Quan Priest, Real Dimez, Raul Bautista and Brian Heder. Is there a third protagonist?",
-    primaryKeyword: "GTA 6 characters",
-    intro: [
-      "GTA 6 centers on Jason Duval and Lucia Caminos, and Rockstar has introduced a broader cast connected to crime, music, nightlife and life across Leonida.",
-      "This page includes characters Rockstar has officially revealed through its site, trailers, clips and screenshots. Rumored names from leaks are not mixed into the confirmed list.",
-    ],
-    sections: [
-      {
-        heading: "Main protagonists",
-        body: [
-          "Jason Duval: Jason grew up around criminals, served in the Army and later found himself working around drug runners in the Leonida Keys. He wants an easier life, but his relationship and criminal partnership with Lucia pull him toward something bigger.",
-          "Lucia Caminos: Lucia learned to fight from her father and spent time in the Leonida Penitentiary after fighting for her family. She wants the better life her mother once dreamed about and is prepared to take risks to get it.",
-          "Read the full profiles of [Jason Duval](/wiki/characters/jason) and [Lucia Caminos](/wiki/characters/lucia).",
-        ],
-      },
-      {
-        heading: "Is there a third protagonist in GTA 6?",
-        body: [
-          "Rockstar's GTA VI website and character profiles present Jason and Lucia as the story's two leads, and none of them names a third playable protagonist.",
-          "Fans most often suggest [Raul Bautista](/wiki/characters/raul-bautista). Rockstar's own profile describes him as an experienced bank robber who recruits people for bigger, riskier jobs. It doesn't describe him as a playable character.",
-        ],
-      },
-      {
-        heading: "Supporting characters",
-        body: [
-          "Cal Hampton: Cal is Jason's friend and another associate of Brian. Rockstar describes him as happiest at home, drinking beer and listening to Coast Guard communications while diving into online conspiracy thinking.",
-          "Boobie Ike: Boobie is tied to Vice City's nightlife and business world. His profile links him with clubs, local influence and Dre'Quan Priest's music ambitions.",
-          "Dre'Quan Priest: Dre'Quan has long wanted a career in music and now works toward building his Only Raw Records ambitions around Vice City's scene.",
-          "Real Dimez: Real Dimez are a music duo connected with Dre'Quan and the city's entertainment culture.",
-          "Raul Bautista: Raul is an experienced bank robber who looks for people willing to accept bigger risks for bigger rewards. Rockstar describes him as confident, charming and increasingly reckless.",
-          "Brian Heder: Brian is connected with Jason and the Keys, helping anchor the story's early criminal network outside central Vice City.",
-        ],
-      },
-      {
-        heading: "Why this cast matters",
-        body: [
-          "The supporting characters are not all part of one gang. They occupy different corners of Leonida: drugs, robberies, nightlife, music and local business.",
-          "That breadth suggests Jason and Lucia's story will cross multiple social circles rather than follow a single criminal organization from start to finish.",
-        ],
-      },
-      {
-        heading: "Who voices the GTA 6 characters?",
-        body: [
-          "Rockstar's official GTA VI character profiles do not list voice actors. Fans are very good at matching voices, but repeated speculation is still speculation, so performer names are left off this page until an official source or the game's credits can be checked.",
-        ],
-      },
-      {
-        heading: "Are there more characters?",
-        body: [
-          "This page covers the characters Rockstar introduced in its official GTA VI material. Rockstar has not published a full cast list, so these eight profiles are not the entire cast. Further characters will be added here once they can be verified from official sources.",
-        ],
-      },
-      {
-        heading: "The confirmed cast",
-        body: [
-          "Rockstar’s official character set includes Jason Duval, Lucia Caminos, Cal Hampton, Boobie Ike, Dre’Quan Priest, Real Dimez, Raul Bautista and Brian Heder. Rockstar's media library has dedicated clips and screenshots for these characters.",
-        ],
-      },
-      {
-        heading: "Relationship graph",
-        body: [
-          "Jason and Lucia form the central protagonist pair. Jason is connected to Brian Heder through work and housing, and Cal Hampton is described as Jason’s friend and a fellow Brian associate. Boobie Ike partners with Dre’Quan Priest around Only Raw Records; Dre’Quan has signed Real Dimez. Raul Bautista operates as a seasoned bank robber looking for talent and higher-risk scores.",
-          "Together, these links show the separate criminal and business networks the story moves between.",
-        ],
-      },
-      {
-        heading: "Character network table: story function",
-        body: [
-          "Jason and Lucia: core narrative and playable partnership. Brian: Keys drug-running network and Jason’s early employer/landlord connection. Cal: friend/associate and conspiracy-minded information node. Boobie: established Vice City entrepreneur. Dre’Quan: music-business hustler. Real Dimez: social-media-savvy rap duo. Raul: professional robbery specialist.",
-        ],
-      },
-      {
-        heading: "What is not yet confirmed about the cast",
-        body: [
-          "Rockstar has not published the full cast list, a voice-actor roster, every gang/faction or the full mission relationships among these characters. The eight named profiles are not the entire game cast.",
-        ],
-      },
-      {
-        heading: "Supporting character mini-dossiers",
-        body: [
-          "Brian Heder is a veteran Keys drug runner who lets Jason live at one of his properties in exchange for local work. Cal Hampton is Jason’s friend and fellow Brian associate who monitors Coast Guard communications and leans into conspiracy culture. Boobie Ike is a Vice City entrepreneur whose empire spans real estate, a strip club and a recording studio.",
-          "Dre’Quan Priest is a hustler focused on breaking into music and has signed Real Dimez to Only Raw Records. Real Dimez - Bae-Luxe and Roxy - are a rap duo with a strong social-media identity and an earlier hit with DWNPLY. Raul Bautista is a seasoned bank robber who seeks talent for high-risk scores. These official roles create distinct subclusters instead of a flat cast list.",
-        ],
-      },
-      {
-        heading: "Organizations and affiliations",
-        body: [
-          "Only Raw Records is the clearest named organization connecting multiple supporting characters: Boobie is invested in the partnership, Dre’Quan is building the label, and Real Dimez are signed artists. Brian’s Keys operation forms another network around Jason and Cal. Raul’s robbery crew is a third criminal node whose exact membership is not yet fully disclosed.",
-        ],
-      },
-      {
-        heading: "Spoilers on this page",
-        body: [
-          "This page sticks to Rockstar's promotional material, so it is spoiler-light. If story details from the released game are added later, they will go in a clearly labelled spoiler section below the cast summary.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-    ],
-    evidence: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "Rockstar Games - Only in Leonida: People & Places",
-        url: "https://www.rockstargames.com/VI/only-in-leonida",
-      },
-      {
-        label: "Rockstar Games - GTA VI Screenshots",
-        url: "https://www.rockstargames.com/VI/downloads/screenshots",
-      },
-      {
-        label: "Rockstar Games - GTA VI Videos",
-        url: "https://www.rockstargames.com/VI/media/videos",
-      },
-      {
-        label: "PC Gamer - GTA 6 Characters",
-        url: "https://www.pcgamer.com/games/action/grand-theft-auto/gta6-characters/",
-      },
-    ],
-    related: [
-      {
-        href: "/wiki/characters/jason",
-        label: "Jason Duval",
-      },
-      {
-        href: "/wiki/characters/lucia",
-        label: "Lucia Caminos",
-      },
-      {
-        href: "/wiki/characters/cal-hampton",
-        label: "Cal Hampton",
-      },
-      {
-        href: "/wiki/characters/boobie-ike",
-        label: "Boobie Ike",
-      },
-      {
-        href: "/wiki/characters/raul-bautista",
-        label: "Raul Bautista",
-      },
-    ],
-    lastVerified: "2026-11-20",
-    breadcrumb: [
-      {
-        label: "GTA 6 Characters: Every Confirmed Character",
-      },
-    ],
-  },
+  charactersPage,
   {
     path: "/gta-6-gameplay",
     status: "scheduled",
@@ -464,8 +308,8 @@ export const pages: SitePage[] = [
       {
         heading: "Police and wanted response",
         body: [
-          "The footage and contemporary analysis point to a more descriptive police response: authorities may receive information about character appearance, vehicle and whether Jason and Lucia are together. A six-star wanted display is also observed in coverage of the Extended Look.",
-          "Our [police and wanted-level guide](/wiki/gangs/police-system) covers this in more detail.",
+          "GTA 6 has six wanted stars and a Heat system that records what police know about you: your look, clothes, car, weapon and partner. You lose them by breaking line of sight and changing whatever they recognised.",
+          "Our [police and wanted-level guide](/wiki/gangs/police-system) lists every icon and how to clear it.",
         ],
       },
       {
@@ -557,6 +401,14 @@ export const pages: SitePage[] = [
       },
     ],
     related: [
+      {
+        href: "/gta-6-characters",
+        label: "GTA 6 characters and full cast",
+      },
+      {
+        href: "/gta-6-map",
+        label: "GTA 6 map: size, counties and cities",
+      },
       {
         href: "/gta-6-vehicles",
         label: "GTA 6 Vehicles",
@@ -711,6 +563,10 @@ export const pages: SitePage[] = [
       },
     ],
     related: [
+      {
+        href: "/gta-6-characters",
+        label: "GTA 6 characters and full cast",
+      },
       {
         href: "/gta-6-map",
         label: "GTA 6 Map",
@@ -893,6 +749,10 @@ export const pages: SitePage[] = [
     ],
     related: [
       {
+        href: "/gta-6-characters",
+        label: "GTA 6 characters and full cast",
+      },
+      {
         href: "/gta-6-map",
         label: "GTA 6 Map",
       },
@@ -912,281 +772,7 @@ export const pages: SitePage[] = [
       },
     ],
   },
-  {
-    path: "/gta-6-map",
-    status: "scheduled",
-    publishAt: "2026-09-07T13:00:00Z",
-    title: "GTA 6 Map: Size, Regions and Cities of Leonida",
-    seoTitle: "GTA 6 Map: Size, Regions and Cities of Leonida Explained",
-    metaDescription:
-      "How big is the GTA 6 map? Rockstar hasn't published an official square-mile figure. What's been reported about its size, plus every confirmed region and city.",
-    primaryKeyword: "GTA 6 map",
-    intro: [
-      "GTA 6 is set in the fictional state of [Leonida](/gta-6-leonida), with Vice City as its central urban setting. Rockstar has named six headline regions: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park.",
-      "How big is it? Rockstar has not published an official square-mile or square-kilometre measurement. Press reports from a visit to Rockstar North describe Leonida as roughly twice the size of GTA V's map. That is third-party reporting, not an official Rockstar measurement.",
-      "This page covers the map's size and regions. For a list of named cities and landmarks, see our [GTA 6 locations guide](/gta-6-locations).",
-    ],
-    sections: [
-      {
-        heading: "Confirmed GTA 6 regions",
-        table: {
-          head: ["Location", "What Rockstar has shown"],
-          rows: [
-            ["Vice City", "Main urban center; modern Miami-inspired city"],
-            ["Leonida Keys", "Tropical island chain and coastal roads"],
-            ["Grassrivers", "Wetlands inspired by South Florida ecosystems"],
-            ["Port Gellhorn", "Coastal community/region"],
-            ["Ambrosia", "Industrial/smaller-town Leonida setting"],
-            ["Mount Kalaga National Park", "Northern wilderness and outdoor region"],
-          ],
-        },
-      },
-      {
-        heading: "Vice City",
-        body: [
-          "Vice City is GTA 6's headline location, returning decades after its earlier versions in the franchise.",
-          "This is not simply a remaster of the 2002 map. Rockstar is building a modern metropolitan region shaped by beaches, towers, nightlife, highways, ports, social-media culture and suburban sprawl.",
-          "Our [Vice City guide](/wiki/map/vice-city) covers the city in more detail.",
-        ],
-      },
-      {
-        heading: "Leonida Keys",
-        body: [
-          "Official character material places Jason in the Keys, where he works around local drug runners. Screenshots show bridges, marinas, tropical water and low-rise communities.",
-          "The region gives GTA 6 a natural reason to make boats, diving and coastal travel more important.",
-        ],
-      },
-      {
-        heading: "Grassrivers",
-        body: [
-          "Grassrivers is Rockstar's wetland region and an obvious satire/interpretation of the Florida Everglades.",
-          "Alligators, airboats, marshes and wildlife imagery give it a completely different travel rhythm from downtown Vice City.",
-        ],
-      },
-      {
-        heading: "Port Gellhorn",
-        body: [
-          "Port Gellhorn appears to represent a rougher coastal city or town outside Vice City's glamour. Rockstar's location art suggests older commercial strips, waterfront infrastructure and a less polished side of Leonida.",
-        ],
-      },
-      {
-        heading: "Ambrosia",
-        body: [
-          "Ambrosia expands the state beyond tourism and beaches. Official art points toward industry and a small-town or working-class environment, which could help missions feel geographically distinct.",
-        ],
-      },
-      {
-        heading: "Mount Kalaga National Park",
-        body: [
-          "Mount Kalaga adds wilderness, elevation and outdoor exploration to a state otherwise associated with flat South Florida imagery.",
-          "Rockstar's official location list is important here: GTA 6's Leonida is an exaggerated fictional state, not a one-to-one recreation of real Florida geography.",
-        ],
-      },
-      {
-        heading: "How big is the GTA 6 map?",
-        body: [
-          "Short answer: Rockstar has not published an official measurement of the GTA 6 map. The most widely repeated comparison, that Leonida is roughly twice the size of GTA V's map, comes from press reporting, not from a Rockstar size figure.",
-          "Rockstar calls GTA VI the biggest and most immersive evolution of the series. The table below separates what Rockstar has stated from what has been reported and what fans have estimated.",
-        ],
-        table: {
-          head: ["Claim", "Status", "Where it comes from"],
-          rows: [
-            [
-              "Official square-mile or square-kilometre size",
-              "Not published",
-              "Rockstar has not released a map measurement",
-            ],
-            [
-              "Leonida is roughly twice the size of GTA V's map",
-              "Reported (third party)",
-              "TweakTown, October 2026, citing Edge magazine's visit to Rockstar North",
-            ],
-            [
-              "Total landmass nearly as large as the playable maps of GTA IV, GTA V and Red Dead Redemption 2 combined",
-              "Reported (third party)",
-              "TweakTown, October 2026, paraphrasing the same Edge report",
-            ],
-            [
-              "Exact area figures from fan maps",
-              "Community estimate",
-              "Reconstructions from footage; figures vary and none is official",
-            ],
-          ],
-        },
-      },
-      {
-        heading: "Comparing the GTA 6 map with GTA V",
-        body: [
-          "GTA V's Los Santos and Blaine County map is a useful reference point, but a simple multiplier such as “twice as large” depends on what is being measured: total land area, drivable area, water or built-up space. Until Rockstar publishes a measurement, treat any multiplier as reported rather than official.",
-          "The firmer comparison is the world's composition: GTA VI spans several named regions across a whole state, rather than one city and its surrounding county.",
-        ],
-      },
-      {
-        heading: "Cities and towns in GTA 6",
-        body: [
-          "Of Rockstar's six headline regions, only Vice City is presented as a major city. The other five are different kinds of places: coastal and industrial communities, an island chain, wetlands and a national park.",
-        ],
-        table: {
-          head: ["Place", "What kind of place it is", "Status"],
-          rows: [
-            ["Vice City", "Main city; modern, Miami-inspired metropolis", "Confirmed"],
-            [
-              "Port Gellhorn",
-              "Rougher coastal community outside Vice City's glamour",
-              "Region confirmed; character observed from official art",
-            ],
-            [
-              "Ambrosia",
-              "Industrial, smaller-town, working-class setting",
-              "Region confirmed; character observed from official art",
-            ],
-            [
-              "Leonida Keys",
-              "Island chain with bridges, marinas and low-rise communities",
-              "Region confirmed; details observed in screenshots",
-            ],
-            ["Grassrivers", "Wetlands, not a town", "Confirmed"],
-            ["Mount Kalaga National Park", "Wilderness, not a town", "Confirmed"],
-          ],
-        },
-      },
-      {
-        heading: "Is Vice City the whole GTA 6 map?",
-        body: [
-          "No. Vice City is the headline location, but it is one of six named regions. The rest of Leonida adds the Keys, the Grassrivers wetlands, Port Gellhorn, Ambrosia and Mount Kalaga National Park around it.",
-        ],
-      },
-      {
-        heading: "Is the GTA 6 map based on Florida?",
-        body: [
-          "Loosely. Leonida is Rockstar's fictional, Florida-inspired state: Vice City is a modern, Miami-inspired city, and Grassrivers reads as Rockstar's take on the Everglades.",
-          "It is not a one-to-one recreation of real Florida geography. Mount Kalaga's wilderness and elevation, for example, have no direct South Florida equivalent.",
-        ],
-      },
-      {
-        heading: "Region-by-region gameplay contrast",
-        body: [
-          "Vice City is the dense urban and cultural anchor. Leonida Keys provide tropical islands, bridges, marinas and a smuggling context linked to Jason and Brian Heder. Grassrivers provide wetlands and wildlife. Port Gellhorn presents a rougher coastal environment. Ambrosia adds an industrial interior economy. Mount Kalaga National Park introduces wilderness, hunting/fishing imagery and northern escape terrain.",
-          "This diversity matters more than an unverified square-mile number. It tells users what kinds of play spaces Rockstar is building and why the world may feel larger in practice even before exact dimensions are known.",
-        ],
-      },
-      {
-        heading: "Official sublocations and named entities",
-        body: [
-          "The official media and edition material already exposes smaller place and business names such as Leonida Penitentiary, Rideout Customs Mod Shop, Sara’s Unisex Salon, Stock 305 Clothing Store, Electric Fang Tattoo Parlor, One-Eyed Willie’s Mod Shop and the PTT Youngin$ location. Rockstar has not yet placed every one of these within a specific region.",
-          "Our [GTA 6 locations guide](/gta-6-locations) lists these named places in one index.",
-        ],
-      },
-      {
-        heading: "Rockstar's official screenshots",
-        body: [
-          "Rockstar’s official media library includes dozens of GTA VI screenshots, with dedicated image sets for major characters and regions, plus location postcards and artwork. Rockstar added a launch gallery on November 5, 2026. Those first-party images are the most reliable way to see what each region looks like, ahead of community map reconstructions.",
-        ],
-      },
-      {
-        heading: "Character geography adds another map layer",
-        body: [
-          "Jason is tied to the Leonida Keys and Brian Heder’s smuggling network. Lucia is tied to Leonida Penitentiary and the broader Vice City story. Boobie Ike, Dre’Quan Priest and Real Dimez are strongly connected to Vice City’s nightlife and music economy. Those relationships help readers understand where narrative networks may cluster even before a final map is released.",
-          "A character can be associated with a region without Rockstar having published the precise address of a business or safehouse, so these links describe where each story network sits, not exact map positions.",
-        ],
-      },
-      {
-        heading: "Is the leaked GTA 6 map official?",
-        body: [
-          "No. A leak can come from genuine development material without being the final map, and development builds change. Place names from leaked or reconstructed maps are not added to the confirmed region table on this page.",
-          "Official named regions and Rockstar's own footage are the reliable layer. Community maps are useful for discussion, but treat them as reconstructions.",
-        ],
-      },
-      {
-        heading: "How to read the evidence labels",
-        body: [
-          "Confirmed means Rockstar Games, Take-Two or an official platform/store source states the fact directly. Observed means the detail is plainly visible in official footage or screenshots but has not been formally named or explained. Reported means a reputable outlet adds context that is not yet in Rockstar’s public documentation. Speculation means an interpretation or prediction and should never be mixed into the confirmed table.",
-        ],
-      },
-      {
-        heading: "What is still not confirmed",
-        body: [
-          "Rockstar has not published an official measurement of the map or the region placement of every named business. Where the evidence stops, this page says “not published” or “not confirmed” rather than turning an estimate into a fact.",
-        ],
-      },
-      {
-        heading: "Bottom line",
-        body: [
-          "The GTA 6 map is a state-scale world centred on Vice City. The confirmed regions cover dense city streets, islands, wetlands, industrial areas, coastal communities and national-park wilderness. Reports put it at roughly twice the size of GTA V's map, but Rockstar has not published an official measurement.",
-        ],
-      },
-    ],
-    evidence: [
-      {
-        kind: "confirmed",
-        usage: "Primary-source facts are stated directly and dated.",
-      },
-      {
-        kind: "observed",
-        usage:
-          "Details visible in official footage are described as observations, not automatically named features.",
-      },
-      {
-        kind: "reported",
-        usage: "Third-party context is attributed and kept separate from Rockstar confirmation.",
-      },
-      {
-        kind: "speculation",
-        usage: "Open questions are identified instead of converted into facts.",
-      },
-    ],
-    sources: [
-      {
-        label: "Rockstar Games - Only in Leonida: People & Places",
-        url: "https://www.rockstargames.com/VI/only-in-leonida",
-      },
-      {
-        label: "Rockstar Games - GTA VI Screenshots",
-        url: "https://www.rockstargames.com/VI/downloads/screenshots",
-      },
-      {
-        label: "PC Gamer - GTA 6 Map",
-        url: "https://www.pcgamer.com/games/grand-theft-auto/gta6-map/",
-      },
-      {
-        label: "GTABase - GTA 6 Map",
-        url: "https://www.gtabase.com/gta-6/map/",
-      },
-      {
-        label: "GamesRadar - GTA 6 Locations",
-        url: "https://www.gamesradar.com/games/grand-theft-auto/gta-6-locations/",
-      },
-      {
-        label:
-          "TweakTown - GTA 6's map is roughly twice GTA 5's (reporting Edge magazine, October 2026)",
-        url: "https://www.tweaktown.com/news/114382/gta-6s-map-is-roughly-twice-gta-5s-and-almost-as-big-as-gta-4-gta-5-and-rdr2-combined/index.html",
-      },
-    ],
-    related: [
-      {
-        href: "/gta-6-locations",
-        label: "GTA 6 Locations",
-      },
-      {
-        href: "/wiki/map/vice-city",
-        label: "Vice City",
-      },
-      {
-        href: "/gta-6-leonida",
-        label: "Leonida",
-      },
-      {
-        href: "/analysis/gta-6-map-vs-gta-5",
-        label: "GTA 6 map vs GTA 5: how Leonida compares",
-      },
-    ],
-    lastVerified: "2026-11-20",
-    breadcrumb: [
-      {
-        label: "GTA 6 Map: Size, Regions and Cities of Leonida",
-      },
-    ],
-  },
+  mapPage,
   {
     path: "/gta-6-online",
     status: "scheduled",
@@ -1322,6 +908,10 @@ export const pages: SitePage[] = [
       },
     ],
     related: [
+      {
+        href: "/gta-6-characters",
+        label: "GTA 6 characters and full cast",
+      },
       {
         href: "/gta-6-gameplay",
         label: "GTA 6 Gameplay",
@@ -1714,6 +1304,12 @@ export const pages: SitePage[] = [
         ],
       },
       {
+        heading: "Is there a GTA 6 Collector's Edition?",
+        body: [
+          "No. Rockstar sells two editions: Standard at $79.99 and Ultimate at $99.99 in the US. Shop listings that appeared briefly in March 2026 showed a $149.99 Collector's Edition and a $69.99 Standard Edition, but both turned out to be wrong.",
+        ],
+      },
+      {
         heading: "Bottom line",
         body: [
           "The official US starting price is $79.99, not $100. Ultimate is $99.99.",
@@ -1960,6 +1556,14 @@ export const pages: SitePage[] = [
     ],
     related: [
       {
+        href: "/gta-6-characters",
+        label: "GTA 6 characters and full cast",
+      },
+      {
+        href: "/gta-6-map",
+        label: "GTA 6 map: size, counties and cities",
+      },
+      {
         href: "/gta-6-platforms",
         label: "GTA 6 Platforms",
       },
@@ -2140,6 +1744,18 @@ export const pages: SitePage[] = [
     ],
     related: [
       {
+        href: "/wiki/characters/jason",
+        label: "Jason Duval: age, height, actor",
+      },
+      {
+        href: "/wiki/characters/lucia",
+        label: "Lucia Caminos: age, ethnicity, actress",
+      },
+      {
+        href: "/gta-6-characters",
+        label: "GTA 6 characters and full cast",
+      },
+      {
         href: "/analysis/trailer-1-breakdown",
         label: "Trailer 1 Breakdown",
       },
@@ -2181,7 +1797,10 @@ export const pages: SitePage[] = [
           rows: [
             ["US price", "$99.99"],
             ["Full GTA 6 game", "Yes"],
-            ["Vintage Vice City Pack", "Included with pre-orders and purchases made before November 20, 2026"],
+            [
+              "Vintage Vice City Pack",
+              "Included with pre-orders and purchases made before November 20, 2026",
+            ],
             ["Free GTA+ month", "Included with qualifying digital pre-orders"],
             ["Ultimate Edition Upgrade", "Yes"],
             ["Released", "November 19, 2026"],
@@ -2262,9 +1881,7 @@ export const pages: SitePage[] = [
       },
       {
         heading: "What is still not confirmed",
-        body: [
-          "Rockstar has not announced any Ultimate-only missions or story content.",
-        ],
+        body: ["Rockstar has not announced any Ultimate-only missions or story content."],
       },
     ],
     evidence: [
@@ -2339,6 +1956,25 @@ export const pages: SitePage[] = [
       "GTA 6 is out, but this list still covers only vehicles from Rockstar's official material. Our rule is simple: a vehicle belongs here when it appears in official Rockstar material or is named in official edition content.",
     ],
     sections: [
+      {
+        heading: "GTA 6 motorcycles",
+        body: [
+          "GTA 6 has 29 bikes in its Progress menu, according to PowerPyx's post-launch count. Most turn up at random around the map, and riding one once adds it to your list.",
+          "The table shows some of the models GTABase lists. It isn't the full 29.",
+        ],
+        table: {
+          head: ["Maker", "Models"],
+          rows: [
+            ["Dinka", "Double-T, Enduro"],
+            ["Maibatsu", "Manchez, Sanchez"],
+            ["Nagasaki", "Carbon RS"],
+            ["Pegassi", "Bati 801, Faggio"],
+            ["Western", "Cliffhanger, Nightblade, Sovereign, Zombie Chopper"],
+            ["LCC", "Avarus"],
+            ["Principe", "Alvino V1, Lectro"],
+          ],
+        },
+      },
       {
         heading: "Vehicle categories already visible",
         body: [
@@ -2509,9 +2145,7 @@ export const pages: SitePage[] = [
       },
       {
         heading: "What is still not confirmed",
-        body: [
-          "The full in-game vehicle list, stats and prices have not been verified here yet.",
-        ],
+        body: ["The full in-game vehicle list, stats and prices have not been verified here yet."],
       },
     ],
     evidence: [
@@ -2535,6 +2169,14 @@ export const pages: SitePage[] = [
     ],
     sources: [
       {
+        label: "PowerPyx - All bikes (motorcycles)",
+        url: "https://www.powerpyx.com/gta-6-all-bikes-motorcycles/",
+      },
+      {
+        label: "GTABase - GTA 6 motorcycles list",
+        url: "https://www.gtabase.com/gta-6/vehicles/best-motorcycles/",
+      },
+      {
         label: "Rockstar Games - GTA VI Ultimate Edition",
         url: "https://www.rockstargames.com/VI/ultimate-edition",
       },
@@ -2556,6 +2198,10 @@ export const pages: SitePage[] = [
       },
     ],
     related: [
+      {
+        href: "/wiki/gangs/police-system",
+        label: "GTA 6 police system: stars, Heat and how to escape",
+      },
       {
         href: "/gta-6-gameplay",
         label: "GTA 6 Gameplay",

@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { redirectTarget } from "./lib/redirects";
 import { renderSitemap } from "./lib/sitemap";
 
 type ServerEntry = {
@@ -85,8 +86,18 @@ function sitemapResponse(): Response {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      if (new URL(request.url).pathname === "/sitemap.xml") {
+      const url = new URL(request.url);
+      if (url.pathname === "/sitemap.xml") {
         return sitemapResponse();
+      }
+
+      // Merged pages answer before routing, so the old URL never renders a 404.
+      const target = redirectTarget(url.pathname);
+      if (target) {
+        return new Response(null, {
+          status: 301,
+          headers: { location: `${url.origin}${target}${url.search}` },
+        });
       }
 
       const handler = await getServerEntry();

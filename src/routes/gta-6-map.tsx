@@ -54,28 +54,9 @@ function HubRoute() {
           title: "Analysis",
           items: [
             {
-              href: "/analysis/map-realism-analysis",
-              label: "Map Realism Analysis",
-              desc: "How close is Leonida to real Florida?",
-            },
-            {
               href: "/analysis/trailer-1-breakdown",
               label: "Trailer 1 Breakdown",
               desc: "Density, lighting, scale.",
-            },
-          ],
-        },
-        {
-          title: "News",
-          items: [{ href: "/news/map-speculation-update", label: "Map Speculation Update" }],
-        },
-        {
-          title: "Tools",
-          items: [
-            {
-              href: "/tools/map",
-              label: "Interactive Map Tool",
-              desc: "Click landmarks to explore.",
             },
           ],
         },

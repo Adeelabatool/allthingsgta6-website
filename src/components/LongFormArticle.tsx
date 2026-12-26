@@ -4,6 +4,7 @@ import { ArticleJsonLd } from "@/components/StructuredData";
 import { EvidenceStatusTable } from "@/components/Evidence";
 import { LastVerified } from "@/components/LastVerified";
 import { InlineText } from "@/components/InlineText";
+import { Contents, FaqList, GuideFigure, QuickAnswer, headingId } from "@/components/GuideParts";
 import type { PageSection, SitePage } from "@/data/pages";
 import { publishedTimestamp } from "@/lib/publishing";
 import { liveLinks } from "@/lib/related";
@@ -29,6 +30,8 @@ export function LongFormArticle({ page }: { page: SitePage }) {
         <Breadcrumbs trail={[{ name: page.title, path: page.path }]} />
         <h1 className="heading-display text-3xl md:text-5xl mt-4">{page.title}</h1>
 
+        {page.quickAnswer ? <QuickAnswer text={page.quickAnswer} /> : null}
+
         {page.intro.map((p, i) => (
           <p
             key={i}
@@ -44,9 +47,20 @@ export function LongFormArticle({ page }: { page: SitePage }) {
 
         {page.lastVerified && <LastVerified date={page.lastVerified} />}
 
+        {page.showContents ? (
+          <Contents
+            headings={[
+              ...page.sections.map((s) => s.heading),
+              ...(page.faq?.length ? ["FAQ"] : []),
+            ]}
+          />
+        ) : null}
+
         {page.sections.map((s) => (
           <Section key={s.heading} section={s} />
         ))}
+
+        {page.faq?.length ? <FaqList items={page.faq} /> : null}
 
         {page.sources?.length ? (
           <section className="mt-10">
@@ -107,7 +121,12 @@ export function LongFormArticle({ page }: { page: SitePage }) {
 function Section({ section }: { section: PageSection }) {
   return (
     <section className="mt-8">
-      <h2 className="text-xl md:text-2xl font-extrabold tracking-tight">{section.heading}</h2>
+      <h2
+        id={headingId(section.heading)}
+        className="scroll-mt-32 text-xl md:text-2xl font-extrabold tracking-tight"
+      >
+        {section.heading}
+      </h2>
       {section.body?.map((p, i) => (
         <p key={i} className="mt-3 text-foreground/90 leading-relaxed">
           <InlineText text={p} />
@@ -136,7 +155,7 @@ function Section({ section }: { section: PageSection }) {
                       key={j}
                       className={`px-4 py-2.5 border-b border-border/50 ${j === 0 ? "font-semibold text-foreground" : "text-foreground/90"}`}
                     >
-                      {cell}
+                      <InlineText text={cell} />
                     </td>
                   ))}
                 </tr>
@@ -145,7 +164,9 @@ function Section({ section }: { section: PageSection }) {
           </table>
         </div>
       ) : null}
-      {section.image ? (
+      {section.image?.width ? (
+        <GuideFigure image={section.image} />
+      ) : section.image ? (
         <figure className="mt-4">
           <img
             src={section.image.url}

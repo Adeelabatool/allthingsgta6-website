@@ -30,6 +30,39 @@ const HOME_SCHEMA = {
   ],
 };
 
+const START_HERE = [
+  {
+    href: "/wiki/gangs/police-system",
+    title: "How to lose the cops in GTA 6",
+    desc: "Six stars, every Heat icon and how to clear it.",
+  },
+  {
+    href: "/gta-6-map",
+    title: "GTA 6 map: size, counties and cities",
+    desc: "All five counties, and why size figures differ.",
+  },
+  {
+    href: "/gta-6-characters",
+    title: "GTA 6 characters and full cast",
+    desc: "Who everyone is, who plays them and who is playable.",
+  },
+  {
+    href: "/wiki/characters/jason",
+    title: "Jason Duval: age, height and is he a cop?",
+    desc: "Every fact with its source.",
+  },
+  {
+    href: "/wiki/characters/lucia",
+    title: "Lucia Caminos: age, ethnicity and why she was in jail",
+    desc: "What the game confirms, and what is still unclear.",
+  },
+  {
+    href: "/gta-6-gameplay",
+    title: "GTA 6 gameplay",
+    desc: "Switching characters, robberies, driving and activities.",
+  },
+];
+
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
@@ -49,7 +82,7 @@ function Index() {
   const visibleWiki = publicWiki();
   const latest = visibleNews.slice(0, 9);
   const featured = publicAnalyses().slice(0, 3);
-  const wikiHighlights = ["jason", "lucia", "vice-city", "sports-cars-overview", "guns-overview"]
+  const wikiHighlights = ["jason", "lucia", "police-system", "vice-city", "raul-bautista"]
     .map((slug) => visibleWiki.find((w) => w.slug === slug))
     .filter(Boolean) as typeof visibleWiki;
 
@@ -129,6 +162,19 @@ function Index() {
         </div>
       </section>
 
+      {/* Start Here: the guides most readers search for */}
+      <Section title="Start Here" subtitle="The questions GTA 6 players ask most">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {START_HERE.map((g) => (
+            <a key={g.href} href={g.href} className="surface surface-hover p-5 block">
+              <h3 className="font-bold text-lg leading-tight">{g.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{g.desc}</p>
+              <div className="mt-3 text-accent text-sm">Read the guide →</div>
+            </a>
+          ))}
+        </div>
+      </Section>
+
       {/* Featured Analysis */}
       <Section title="Featured Analysis" subtitle="Editorial deep-dives" href="/analysis">
         <div className="grid gap-4 md:grid-cols-3">
@@ -188,7 +234,7 @@ function Index() {
 
       {/* Tools Preview */}
       <Section title="Interactive Tools" subtitle="Engage with the data" href="/tools">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           <ToolCard
             href="/tools/countdown"
             title="Release Countdown"
@@ -200,12 +246,6 @@ function Index() {
             title="Hype Calculator"
             desc="Quantify your anticipation."
             icon="📈"
-          />
-          <ToolCard
-            href="/tools/vehicle-comparator"
-            title="Vehicle Comparator"
-            desc="Side-by-side spec tables."
-            icon="🏎️"
           />
         </div>
       </Section>
@@ -316,7 +356,10 @@ function HeroCountdown() {
         <p className="mt-2 text-sm text-muted-foreground">
           Available on PlayStation 5 and Xbox Series X|S.
         </p>
-        <Link to="/gta-6-release-date" className="mt-4 inline-block text-sm text-accent hover:underline">
+        <Link
+          to="/gta-6-release-date"
+          className="mt-4 inline-block text-sm text-accent hover:underline"
+        >
           Release date, platforms and editions →
         </Link>
       </div>

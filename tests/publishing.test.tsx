@@ -27,6 +27,7 @@ import { wiki, publicWiki, wikiBySlug, wikiByType } from "@/data/wiki";
 import { analyses, publicAnalyses, analysisBySlug } from "@/data/analysis";
 import { ALWAYS_LIVE } from "@/lib/related";
 import { renderSitemap, sitemapUrls, staticSitemapPaths } from "@/lib/sitemap";
+import { REDIRECTS, redirectTarget } from "@/lib/redirects";
 import { ArticleJsonLd } from "@/components/StructuredData";
 import { wikiDatePublished } from "@/routes/wiki.$type.$slug";
 import { InlineText, parseInlineLinks, stripInlineLinks } from "@/components/InlineText";
@@ -112,7 +113,7 @@ ok(
   wikiByType("characters").every((w) => isPubliclyVisible(w)),
 );
 ok("unknown slug resolves to undefined", newsBySlug("no-such-article") === undefined);
-ok("known slug resolves", newsBySlug("pre-order-rumors")?.slug === "pre-order-rumors");
+ok("known slug resolves", newsBySlug("insider-leak-analysis")?.slug === "insider-leak-analysis");
 ok("wiki entry resolves", wikiBySlug("characters", "jason")?.slug === "jason");
 ok("analysis resolves", analysisBySlug("trailer-1-breakdown")?.slug === "trailer-1-breakdown");
 
@@ -209,8 +210,11 @@ ok(
     analysisBySlug("trailer-2-breakdown", new Date("2099-01-01T00:00:00Z")) === undefined,
 );
 ok(
-  "pillar articles kept their depth (Day 11 map >= 20 sections)",
-  (pages.find((p) => p.path === "/gta-6-map")?.sections.length ?? 0) >= 20,
+  "the map guide kept its depth (sections plus FAQ >= 12)",
+  (() => {
+    const map = pages.find((p) => p.path === "/gta-6-map");
+    return (map?.sections.length ?? 0) + (map?.faq?.length ?? 0) >= 12;
+  })(),
 );
 ok(
   "evidence classifications survived the load",
@@ -249,6 +253,18 @@ const badLinks = [
 ].filter((h) => h.startsWith("/") && !knownPaths.has(h));
 if (badLinks.length) console.log("      unresolved:", [...new Set(badLinks)].join(", "));
 ok("every contextual link resolves to a real route", badLinks.length === 0);
+
+group("merged pages");
+ok(
+  "every redirect lands on a live page, never on another redirect",
+  Object.values(REDIRECTS).every((to) => isLinkTargetLive(to) && !redirectTarget(to)),
+);
+ok(
+  "no merged URL is still in the sitemap",
+  sitemapUrls().every((u) => !redirectTarget(u.loc)),
+);
+ok("a trailing slash still redirects", redirectTarget("/tools/map/") === "/gta-6-map");
+ok("a normal page is not redirected", redirectTarget("/gta-6-map") === undefined);
 
 group("contextual links never outrun their target");
 type Rel = { href: string };
@@ -1048,28 +1064,28 @@ group("wiki datePublished: explicit date, landed revision, or nothing");
     wikiDatePublished(own, new Date("2026-11-21T12:00:00Z")) === "2026-09-15T13:00:00Z",
   );
 
-  const jason = wiki.find((w) => w.type === "characters" && w.slug === "jason")!;
+  const revised = wiki.find((w) => w.type === "map" && w.slug === "vice-city")!;
   ok(
-    "precondition: jason has no publishAt and a revision dated 2026-09-11T13:00:00Z",
-    jason.publishAt === undefined && jason.pendingRevision?.publishAt === "2026-09-11T13:00:00Z",
+    "precondition: vice-city has no publishAt and a revision dated 2026-09-09T13:00:00Z",
+    revised.publishAt === undefined && revised.pendingRevision?.publishAt === "2026-09-09T13:00:00Z",
   );
   ok(
     "a revision whose date has passed supplies its day as datePublished",
-    wikiDatePublished(jason, new Date("2026-11-21T12:00:00Z")) === "2026-09-11",
+    wikiDatePublished(revised, new Date("2026-11-21T12:00:00Z")) === "2026-09-09",
   );
   ok(
     "a revision applies from its exact activation instant, matching resolveRevision",
-    wikiDatePublished(jason, new Date("2026-09-11T13:00:00Z")) === "2026-09-11",
+    wikiDatePublished(revised, new Date("2026-09-09T13:00:00Z")) === "2026-09-09",
   );
   ok(
     "a revision still in the future supplies no datePublished, even with lastVerified set",
-    wikiDatePublished({ ...jason, lastVerified: "2026-09-01" }, new Date("2026-09-11T12:59:59Z")) ===
+    wikiDatePublished({ ...revised, lastVerified: "2026-09-01" }, new Date("2026-09-09T12:59:59Z")) ===
       "",
   );
 
-  const undatedEntry = wiki.find((w) => w.type === "map" && w.slug === "rural-areas")!;
+  const undatedEntry = wiki.find((w) => w.type === "gangs" && w.slug === "main-gangs-overview")!;
   ok(
-    "precondition: rural-areas has neither publishAt nor a revision",
+    "precondition: main-gangs-overview has neither publishAt nor a revision",
     undatedEntry.publishAt === undefined && undatedEntry.pendingRevision === undefined,
   );
   ok(

@@ -59,7 +59,7 @@ function SystemReqsPage() {
           {[
             { href: "/gta-6-release-date", label: "Release Date Hub" },
             { href: "/analysis/engine-analysis", label: "Engine Analysis: RAGE 9" },
-            { href: "/news/pc-release-discussion", label: "Why PC Comes Later" },
+            { href: "/gta-6-platforms", label: "GTA 6 Platforms" },
           ].map((l) => (
             <Link key={l.href} to={l.href} className="surface surface-hover p-4 block">
               <div className="font-semibold">{l.label}</div>

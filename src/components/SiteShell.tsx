@@ -14,6 +14,7 @@ const pillarNav = [
   { to: "/gta-6-release-date", label: "Release Date" },
   { to: "/gta-6-map", label: "Map" },
   { to: "/gta-6-characters", label: "Characters" },
+  { to: "/wiki/gangs/police-system", label: "Police & Heat" },
   { to: "/gta-6-vehicles", label: "Vehicles" },
   { to: "/gta-6-weapons", label: "Weapons" },
 ];

@@ -39,8 +39,6 @@ import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as ToolsCountdownRouteImport } from './routes/tools.countdown'
 import { Route as ToolsHypeCalculatorRouteImport } from './routes/tools.hype-calculator'
-import { Route as ToolsMapRouteImport } from './routes/tools.map'
-import { Route as ToolsVehicleComparatorRouteImport } from './routes/tools.vehicle-comparator'
 import { Route as WikiIndexRouteImport } from './routes/wiki.index'
 import { Route as NewsCategoryCategoryRouteImport } from './routes/news.category.$category'
 import { Route as WikiTypeSlugRouteImport } from './routes/wiki.$type.$slug'
@@ -195,16 +193,6 @@ const ToolsHypeCalculatorRoute = ToolsHypeCalculatorRouteImport.update({
   path: '/hype-calculator',
   getParentRoute: () => ToolsRoute,
 } as any)
-const ToolsMapRoute = ToolsMapRouteImport.update({
-  id: '/map',
-  path: '/map',
-  getParentRoute: () => ToolsRoute,
-} as any)
-const ToolsVehicleComparatorRoute = ToolsVehicleComparatorRouteImport.update({
-  id: '/vehicle-comparator',
-  path: '/vehicle-comparator',
-  getParentRoute: () => ToolsRoute,
-} as any)
 const WikiIndexRoute = WikiIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -249,8 +237,6 @@ export interface FileRoutesByFullPath {
   '/news/$slug': typeof NewsSlugRoute
   '/tools/countdown': typeof ToolsCountdownRoute
   '/tools/hype-calculator': typeof ToolsHypeCalculatorRoute
-  '/tools/map': typeof ToolsMapRoute
-  '/tools/vehicle-comparator': typeof ToolsVehicleComparatorRoute
   '/analysis/': typeof AnalysisIndexRoute
   '/news/': typeof NewsIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -282,8 +268,6 @@ export interface FileRoutesByTo {
   '/news/$slug': typeof NewsSlugRoute
   '/tools/countdown': typeof ToolsCountdownRoute
   '/tools/hype-calculator': typeof ToolsHypeCalculatorRoute
-  '/tools/map': typeof ToolsMapRoute
-  '/tools/vehicle-comparator': typeof ToolsVehicleComparatorRoute
   '/analysis': typeof AnalysisIndexRoute
   '/news': typeof NewsIndexRoute
   '/tools': typeof ToolsIndexRoute
@@ -320,8 +304,6 @@ export interface FileRoutesById {
   '/news/$slug': typeof NewsSlugRoute
   '/tools/countdown': typeof ToolsCountdownRoute
   '/tools/hype-calculator': typeof ToolsHypeCalculatorRoute
-  '/tools/map': typeof ToolsMapRoute
-  '/tools/vehicle-comparator': typeof ToolsVehicleComparatorRoute
   '/analysis/': typeof AnalysisIndexRoute
   '/news/': typeof NewsIndexRoute
   '/tools/': typeof ToolsIndexRoute
@@ -359,8 +341,6 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/tools/countdown'
     | '/tools/hype-calculator'
-    | '/tools/map'
-    | '/tools/vehicle-comparator'
     | '/analysis/'
     | '/news/'
     | '/tools/'
@@ -392,8 +372,6 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/tools/countdown'
     | '/tools/hype-calculator'
-    | '/tools/map'
-    | '/tools/vehicle-comparator'
     | '/analysis'
     | '/news'
     | '/tools'
@@ -429,8 +407,6 @@ export interface FileRouteTypes {
     | '/news/$slug'
     | '/tools/countdown'
     | '/tools/hype-calculator'
-    | '/tools/map'
-    | '/tools/vehicle-comparator'
     | '/analysis/'
     | '/news/'
     | '/tools/'
@@ -677,20 +653,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsHypeCalculatorRouteImport
       parentRoute: typeof ToolsRoute
     }
-    '/tools/map': {
-      id: '/tools/map'
-      path: '/map'
-      fullPath: '/tools/map'
-      preLoaderRoute: typeof ToolsMapRouteImport
-      parentRoute: typeof ToolsRoute
-    }
-    '/tools/vehicle-comparator': {
-      id: '/tools/vehicle-comparator'
-      path: '/vehicle-comparator'
-      fullPath: '/tools/vehicle-comparator'
-      preLoaderRoute: typeof ToolsVehicleComparatorRouteImport
-      parentRoute: typeof ToolsRoute
-    }
     '/wiki/': {
       id: '/wiki/'
       path: '/'
@@ -746,16 +708,12 @@ const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
 interface ToolsRouteChildren {
   ToolsCountdownRoute: typeof ToolsCountdownRoute
   ToolsHypeCalculatorRoute: typeof ToolsHypeCalculatorRoute
-  ToolsMapRoute: typeof ToolsMapRoute
-  ToolsVehicleComparatorRoute: typeof ToolsVehicleComparatorRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
 }
 
 const ToolsRouteChildren: ToolsRouteChildren = {
   ToolsCountdownRoute: ToolsCountdownRoute,
   ToolsHypeCalculatorRoute: ToolsHypeCalculatorRoute,
-  ToolsMapRoute: ToolsMapRoute,
-  ToolsVehicleComparatorRoute: ToolsVehicleComparatorRoute,
   ToolsIndexRoute: ToolsIndexRoute,
 }
 

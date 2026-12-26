@@ -43,8 +43,6 @@ const STATIC_PAGES: [path: string, changefreq: string, priority: string][] = [
   ["/tools", "monthly", "0.6"],
   ["/tools/countdown", "monthly", "0.6"],
   ["/tools/hype-calculator", "monthly", "0.5"],
-  ["/tools/map", "monthly", "0.5"],
-  ["/tools/vehicle-comparator", "monthly", "0.5"],
   ["/about", "monthly", "0.5"],
 ];
 
