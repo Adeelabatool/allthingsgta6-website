@@ -24,6 +24,7 @@ export const ALWAYS_LIVE = new Set([
   "/",
   "/about",
   "/contact",
+  "/privacy",
   "/analysis",
   "/gta-6-characters",
   "/gta-6-map",
