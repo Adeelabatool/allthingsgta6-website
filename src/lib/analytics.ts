@@ -1,9 +1,13 @@
 /**
- * Google Analytics 4, loaded only after the visitor agrees.
+ * Google Tag Manager, loaded only after the visitor agrees.
  *
- * Until GA4_ID is set, nothing here runs: no banner, no script, no cookies.
+ * The container already holds the GA4 property below, so the property must not
+ * be added a second time: that would count every visit twice. GA4_ID is only
+ * used to switch measuring off again. With GTM_ID empty nothing here runs: no
+ * banner, no script, no cookies.
  */
-export const GA4_ID: string = "";
+export const GTM_ID: string = "GTM-W3JQL4BD";
+const GA4_ID = "G-6WNFM2H8QX";
 
 const KEY = "atg6-cookie-choice";
 export type CookieChoice = "accepted" | "declined";
@@ -34,9 +38,9 @@ export function saveChoice(choice: CookieChoice) {
 }
 
 export function startAnalytics() {
-  if (!GA4_ID) return;
+  if (!GTM_ID) return;
   window[`ga-disable-${GA4_ID}`] = false;
-  if (document.getElementById("ga4")) return;
+  if (document.getElementById("gtm")) return;
   window.dataLayer = window.dataLayer ?? [];
   // gtag reads the live `arguments` object, so this can't be an arrow function.
   function gtag(..._args: unknown[]) {
@@ -50,17 +54,16 @@ export function startAnalytics() {
     analytics_storage: "granted",
   });
   gtag("js", new Date());
-  gtag("config", GA4_ID);
   const s = document.createElement("script");
-  s.id = "ga4";
+  s.id = "gtm";
   s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
   document.head.appendChild(s);
 }
 
 /** Stops measuring and removes the cookies Google Analytics has set. */
 export function stopAnalytics() {
-  if (!GA4_ID) return;
+  if (!GTM_ID) return;
   window[`ga-disable-${GA4_ID}`] = true;
   const domain = location.hostname.replace(/^www\./, "");
   for (const c of document.cookie.split(";")) {

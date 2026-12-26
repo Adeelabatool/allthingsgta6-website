@@ -31,7 +31,7 @@ const sections: PageSection[] = [
     heading: "Cookies and Google Analytics",
     body: [
       "The first time you visit, we ask if we can use Google Analytics cookies. If you press Decline, or don't answer, Google Analytics doesn't load at all.",
-      "If you press Accept, it tells us things like which pages are read, how long for, the type of device and the rough area a visit came from. We use this to improve the guides. We've turned off its advertising features.",
+      "If you press Accept, it loads through Google Tag Manager. It tells us things like which pages are read, how far people scroll, which outside links they press, the type of device and the rough area a visit came from. We use this to improve the guides. We've turned off its advertising features.",
       "To change your mind, press Cookie settings at the bottom of any page. If you switch to Decline, we stop measuring and remove the cookies.",
     ],
     table: {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  GA4_ID,
+  GTM_ID,
   readChoice,
   saveChoice,
   startAnalytics,
@@ -12,7 +12,7 @@ const OPEN_EVENT = "atg6-cookie-settings";
 
 /** Footer button that lets a visitor change their mind. */
 export function CookieSettingsButton() {
-  if (!GA4_ID) return null;
+  if (!GTM_ID) return null;
   return (
     <button
       type="button"
@@ -29,7 +29,7 @@ export function CookieBanner() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!GA4_ID) return;
+    if (!GTM_ID) return;
     const choice = readChoice();
     if (choice === "accepted") startAnalytics();
     if (choice === null) setOpen(true);
@@ -38,7 +38,7 @@ export function CookieBanner() {
     return () => window.removeEventListener(OPEN_EVENT, reopen);
   }, []);
 
-  if (!GA4_ID || !open) return null;
+  if (!GTM_ID || !open) return null;
 
   const choose = (choice: CookieChoice) => {
     saveChoice(choice);
