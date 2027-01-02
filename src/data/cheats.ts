@@ -319,7 +319,7 @@ export const CHEATS: {
     group: "World",
     name: "Cycle Weather",
     code: "↓→↑↓→↑→",
-    unlock: "Reveal the whole map",
+    unlock: "Reveal the whole map, or finish the story (sources disagree)",
     agreed: true,
   },
   {

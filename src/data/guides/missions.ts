@@ -339,7 +339,7 @@ export const missionsPage: SitePage = {
     {
       href: "/gta-6-cheats",
       label: "All 61 cheats",
-      desc: "Three unlock when you finish the story",
+      desc: "They only work after the ending",
     },
   ],
   breadcrumb: [
